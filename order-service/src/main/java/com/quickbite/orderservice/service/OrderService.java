@@ -1,7 +1,9 @@
 package com.quickbite.orderservice.service;
 
-import org.springframework.stereotype.Service;
+import com.quickbite.orderservice.dto.Dtos.*;
+import jakarta.validation.Valid;
 
-@Service
-public class OrderService {
+public interface OrderService {
+
+    OrderResponse place(Long customerId, @Valid PlaceOrderRequest request);
 }
