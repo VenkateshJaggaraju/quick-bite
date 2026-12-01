@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WorkspaceSettings">
+    <project name="user" path="$PROJECT_DIR$/../UserServiceApplication 2" />
+    <project name="common" path="$PROJECT_DIR$/../common" />
+    <project name="order-service" path="$PROJECT_DIR$/../order-service" />
+    <option name="workspace" value="true" />
+  </component>
+</project>
