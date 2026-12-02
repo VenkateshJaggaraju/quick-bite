@@ -39,9 +39,11 @@ public class OrderServiceImpl implements OrderService {
                     .items()
                     .forEach(item ->
                             events.add(new Events.Item(item.menuItemId(),
-                                    item.name(),
-                                    item.unitPrice(),
-                                    item.quantity()))
+                                                        item.name(),
+                                                        item.unitPrice(),
+                                                        item.quantity()
+                                    )
+                            )
                     );
         } else {
 

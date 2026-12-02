@@ -1,6 +1,5 @@
 package com.quickbite.orderservice.service.impl;
 
-import com.quickbite.orderservice.dto.Dtos;
 import com.quickbite.orderservice.dto.Dtos.*;
 import com.quickbite.orderservice.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +22,7 @@ public class CartServiceImpl implements CartService {
     @Autowired
     private ObjectMapper json;
 
-    //convert Long into a unique string identifier
+    //convert Long into a unique string identifier(e.g., key -> cart:101)
     private String key(Long customerId){
         return "cart:"+customerId;
     }
