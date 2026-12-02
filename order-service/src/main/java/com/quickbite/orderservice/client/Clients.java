@@ -1,0 +1,88 @@
+package com.quickbite.orderservice.client;
+
+import com.quickbite.common.common.ApiException;
+import com.quickbite.orderservice.dto.Dtos.*;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * Synchronous calls only where an immediate answer is required. Everything else goes through RabbitMQ.
+ */
+public final class Clients {
+
+    private Clients(){
+    }
+
+    public record RestaurantInfo(Long id,
+                                 Long ownerId,
+                                 String name,
+                                 boolean open,
+                                 boolean approved){
+    }
+
+    public record ValidateRequest(Long restaurantId,
+                                  List<Long> menuItemIds){
+    }
+
+    public record ValidatedItem(Long menuItemId,
+                                String name,
+                                BigDecimal price,
+                                boolean available){
+    }
+
+    @FeignClient(name = "restaurant-service", fallback = RestaurantFallback.class)
+    public interface RestaurantClient {
+        @GetMapping("/internal/restaurants/{id}")
+        RestaurantInfo get(@PathVariable Long id);
+    }
+
+    @FeignClient(name = "menu-service", fallback = MenuFallback.class)
+    public interface MenuClient {
+        @PostMapping("/internal/menu-items/validate")
+        List<ValidatedItem> validate(@RequestBody ValidateRequest request);
+    }
+
+    @FeignClient(name = "payment-service", fallback = PaymentFallback.class)
+    public interface PaymentClient {
+        @PostMapping("/internal/payments/initiate")
+        PaymentResponse initiate(@RequestBody InitiatePaymentRequest request);
+    }
+
+    @Component
+    static class RestaurantFallback implements RestaurantClient {
+
+        @Override
+        public RestaurantInfo get(Long id) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Restaurant service unavailable");
+        }
+    }
+
+    @Component
+    static class MenuFallback implements MenuClient {
+
+        @Override
+        public List<ValidatedItem> validate(ValidateRequest request) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Menu service unavailable");
+        }
+    }
+
+    @Component
+    static class PaymentFallback implements PaymentClient {
+
+        @Override
+        public PaymentResponse initiate(InitiatePaymentRequest request) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Payment service unavailable");
+        }
+    }
+}

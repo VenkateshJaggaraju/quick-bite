@@ -1,6 +1,7 @@
 package com.quickbite.orderservice.service.impl;
 
 import com.quickbite.common.common.ApiException;
+import com.quickbite.common.common.Events;
 import com.quickbite.orderservice.dto.Dtos.*;
 import com.quickbite.orderservice.service.CartService;
 import com.quickbite.orderservice.service.OrderService;
@@ -32,6 +33,19 @@ public class OrderServiceImpl implements OrderService {
         }
 
         List<Events.Item> events = new ArrayList<>();
+
+        if(skipValidation) {
+                cart
+                    .items()
+                    .forEach(item ->
+                            events.add(new Events.Item(item.menuItemId(),
+                                    item.name(),
+                                    item.unitPrice(),
+                                    item.quantity()))
+                    );
+        } else {
+
+        }
 
         return null;
     }
