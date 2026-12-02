@@ -25,7 +25,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
-    public OrderResponse place(Long customerId, PlaceOrderRequest request) {
+    public OrderResponse placeOrder(Long customerId, PlaceOrderRequest request) {
         CartResponse cart = cartService.get(customerId);
 
         if(cart.items().isEmpty()){

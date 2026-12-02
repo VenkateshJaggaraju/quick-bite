@@ -5,5 +5,5 @@ import jakarta.validation.Valid;
 
 public interface OrderService {
 
-    OrderResponse place(Long customerId, @Valid PlaceOrderRequest request);
+    OrderResponse placeOrder(Long customerId, @Valid PlaceOrderRequest request);
 }

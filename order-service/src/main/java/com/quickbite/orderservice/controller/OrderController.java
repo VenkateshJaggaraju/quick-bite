@@ -20,8 +20,8 @@ public class OrderController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('CUSTOMER')")
-    public OrderResponse place(@AuthenticationPrincipal AuthUser user,
+    public OrderResponse placeOrder(@AuthenticationPrincipal AuthUser user,
                                @Valid @RequestBody PlaceOrderRequest request){
-        return orderService.place(user.id(), request);
+        return orderService.placeOrder(user.id(), request);
     }
 }
