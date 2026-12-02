@@ -65,8 +65,10 @@ public class CartServiceImpl implements CartService {
                                 .values(key(customerId))
                                 .stream()
                                 .map(this::read)
-                                .sorted(Comparator.comparing(CartItem::menuItemId))
+                                .sorted(Comparator.comparing(CartItem::menuItemId)) //It sorts all CartItem objects based on their menuItemId in ascending order.
                                 .toList();
+
+//      CartItem::menuItemId equivalent to item -> item.menuItemId()
 
         BigDecimal subtotal = items
                                 .stream()
