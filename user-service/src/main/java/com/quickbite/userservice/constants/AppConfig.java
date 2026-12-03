@@ -24,8 +24,8 @@ public class AppConfig {
                                 @Value("${quickbite.admin.password}") String password){
         return args -> {
             if (!userRepository.existsByEmailIgnoreCase(email)) {
-                Users user = new Users();
 
+                Users user = new Users();
                 user.setEmail(email);
                 user.setPasswordHash(encoder.encode(password));
                 user.setFullName("Platform Admin");

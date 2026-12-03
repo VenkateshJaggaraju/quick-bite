@@ -34,7 +34,8 @@ public class JwtService {
                 .claim("role", role)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now
-                        .plus(Duration.ofMinutes(accessMinutes)))
+                                        .plus(Duration.ofMinutes(accessMinutes))
+                        )
                 )
                 .signWith(key)
                 .compact();
