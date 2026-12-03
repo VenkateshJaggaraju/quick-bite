@@ -1,4 +1,65 @@
 package com.quickbite.userservice.service.impl;
 
-public class AuthServiceImpl {
+import com.quickbite.common.common.ApiException;
+import com.quickbite.userservice.constants.Role;
+import com.quickbite.userservice.dto.Dtos.*;
+import com.quickbite.userservice.mapper.UserMapper;
+import com.quickbite.userservice.model.RefreshToken;
+import com.quickbite.userservice.model.Users;
+import com.quickbite.userservice.repo.RefreshTokenRepository;
+import com.quickbite.userservice.repo.UserRepository;
+import com.quickbite.userservice.service.AuthService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Locale;
+import java.util.UUID;
+
+@Service
+public class AuthServiceImpl implements AuthService {
+
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private RefreshTokenRepository refreshTokenRepository;
+
+    @Autowired
+    private PasswordEncoder encoder;
+
+    @Autowired
+    private UserMapper userMapper;
+
+    @Value("7")
+    private long refreshDays;
+
+    @Override
+    public AuthResponse register(RegisterRequest request) {
+
+        if(request.role() == Role.ADMIN)
+            throw ApiException.forbidden("Cannot self-register as admin");
+
+        if (userRepository.existsByEmailIgnoreCase(request.email()))
+            throw ApiException.conflict("Email already registered");
+
+        Users user = userMapper.toEntity(request);
+        user.setEmail(request.email().toLowerCase());
+        user.setPasswordHash(encoder.encode(request.password()));
+        return issue(userRepository.save(user));
+    }
+
+    private AuthResponse issue(Users user) {
+
+        RefreshToken token = new RefreshToken();
+        token.setToken(UUID.randomUUID().toString());
+        token.setUserId(user.getId());
+        token.setExpiresAt(Instant.now()
+                .plus(Duration.ofDays(refreshDays))
+        );
+        refreshTokenRepository.save(token);
+        return new AuthResponse();
+    }
 }
