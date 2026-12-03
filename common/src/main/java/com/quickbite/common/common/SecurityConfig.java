@@ -77,3 +77,12 @@ public class SecurityConfig {
 
 //3. File removed
 //common/src/main/java/com/quickbite/common/HeaderAuthFilter.java
+
+
+// MULTI-ADMIN CHANGES
+//Included changes
+//File location	Change
+//user-service/.../dto/Dtos.java	Added AdminCreateRequest; fixed existing password validation typo
+//user-service/.../service/UserService.java	Added Admin creation logic with BCrypt password encoding
+//user-service/.../web/UserController.java	Added protected POST /api/admin/users
+//MULTI_ADMIN_CHANGELOG.md	Change summary, endpoint usage, and sample request
