@@ -31,7 +31,7 @@ spring:
   cloud.openfeign.circuitbreaker.enabled: true
 
 eureka:
-  client.service-url.defaultZone: ${EUREKA_URL}
+  client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
   instance.prefer-ip-address: true
 
 resilience4j:

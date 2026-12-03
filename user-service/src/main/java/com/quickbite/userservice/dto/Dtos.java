@@ -1,0 +1,57 @@
+package com.quickbite.userservice.dto;
+
+
+import com.quickbite.userservice.constants.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import org.antlr.v4.runtime.misc.NotNull;
+
+public final class Dtos {
+    private Dtos() {
+    }
+
+    public record RegisterRequest(@Email @NotBlank String email,
+                                  @Size(min = 8, max = 72) String password,
+                                  @NotBlank String fullName,
+                                  String phone,
+                                  @NotNull Role role) {
+    }
+
+    public record LoginRequest(@Email @NotBlank String email,
+                               @NotBlank String password) {
+    }
+
+    public record RefreshRequest(@NotBlank String refreshToken) {
+    }
+
+    public record ForgotPasswordRequest(@Email @NotBlank String email) {
+    }
+
+    public record ResetPasswordRequest(@NotBlank String token,
+                                       @Size(min = 8, max = 72) String newPassword) {
+    }
+
+    public record UpdateProfileRequest(@NotBlank String fullName) {
+    }
+
+    public record PhoneRequest(@Pattern(regexp = "^\\+?[0-9]{7,15}$") String phone) {
+    }
+
+    public record StatusRequest(boolean active) {
+    }
+
+    public record UserResponse(Long id,
+                               String email,
+                               String fullName,
+                               String phone,
+                               Role role,
+                               boolean active) {
+    }
+
+    public record AuthResponse(String accessToken,
+                               String refreshToken,
+                               UserResponse user) {
+    }
+}

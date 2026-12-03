@@ -7,8 +7,12 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
+
+//CAUTION
+//File removed
+//common/src/main/java/com/quickbite/common/HeaderAuthFilter.java
+//This was the old filter that authenticated requests using Gateway-forwarded X-User-Id and X-User-Role headers.
 
 @Configuration
 @EnableWebSecurity
@@ -18,13 +22,13 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
+        QuickBiteJwtAuthenticationConvertor jwtAuthenticationConvertor = new QuickBiteJwtAuthenticationConvertor();
+
         return http
                 .csrf(csrf -> csrf.disable())
-
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-
                 .authorizeHttpRequests(auth -> auth
 
                         // Public authentication endpoints
@@ -40,42 +44,36 @@ public class SecurityConfig {
                         ).permitAll()
 
                         // Everything else requires a valid JWT
-                        .anyRequest().authenticated()
+                        .anyRequest()
+                        .authenticated()
                 )
-
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt
-                                .jwtAuthenticationConverter(
-                                        jwtAuthenticationConverter()
-                                )
+                                .jwtAuthenticationConverter(jwtAuthenticationConvertor)
                         )
                 )
-
                 .build();
     }
-
-    @Bean
-    JwtAuthenticationConverter jwtAuthenticationConverter() {
-
-        JwtAuthenticationConverter converter =
-                new JwtAuthenticationConverter();
-
-        converter.setJwtGrantedAuthoritiesConverter(jwt -> {
-            String role = jwt.getClaimAsString("role");
-
-            if (role == null || role.isBlank()) {
-                return java.util.List.of();
-            }
-
-            return java.util.List.of(
-                    new org.springframework.security.core.authority.SimpleGrantedAuthority(
-                            "ROLE_" + role
-                    )
-            );
-        });
-
-        converter.setPrincipalClaimName("sub");
-
-        return converter;
-    }
 }
+
+//I changed 4 existing files, added 7 new files, and removed the old HeaderAuthFilter.java.
+
+//1. Existing files modified
+//File	Location	What changed
+//SecurityConfig.java	common/src/main/java/com/quickbite/common/	Replaced old header-based authentication config with OAuth2 Resource Server JWT security
+//pom.xml	common/	Added OAuth2 Resource Server dependency
+//AuthService.java	user-service/src/main/java/com/quickbite/user/service/	Login now uses AuthenticationManager instead of manually authenticating
+//JwtAuthFilter.java	api-gateway/src/main/java/com/quickbite/gateway/	Updated Gateway behavior to forward Bearer JWT rather than identity headers
+
+//2. New files added
+//File	Location	Purpose
+//JwtDecoderConfig.java	common/src/main/java/com/quickbite/common/	JWT signature validation
+//QuickBiteJwtAuthenticationConverter.java	common/src/main/java/com/quickbite/common/	Converts JWT claims to QuickBite authentication
+//QuickBiteJwtAuthenticationToken.java	common/src/main/java/com/quickbite/common/	Preserves your AuthUser principal
+//UserServiceSecurityConfig.java	user-service/src/main/java/com/quickbite/user/config/	Configures AuthenticationManager and AuthenticationProvider
+//QuickBiteUserDetails.java	user-service/src/main/java/com/quickbite/user/security/	Spring Security user representation
+//QuickBiteUserDetailsService.java	user-service/src/main/java/com/quickbite/user/security/	Loads user from database by email
+//SECURITY_OAUTH2_HYBRID_MIGRATION.md	Project root	Migration notes and testing instructions
+
+//3. File removed
+//common/src/main/java/com/quickbite/common/HeaderAuthFilter.java
