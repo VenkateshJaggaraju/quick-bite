@@ -3,10 +3,15 @@ package com.quickbite.common.common;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 //CAUTION
@@ -20,39 +25,64 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            AuthenticationProvider authenticationProvider)
+            throws Exception {
 
-        QuickBiteJwtAuthenticationConvertor jwtAuthenticationConvertor = new QuickBiteJwtAuthenticationConvertor();
+        QuickBiteJwtAuthenticationConvertor converter =
+                new QuickBiteJwtAuthenticationConvertor();
 
         return http
                 .csrf(csrf -> csrf.disable())
+
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                        .sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS)
                 )
+
+                .authenticationProvider(authenticationProvider)
+
                 .authorizeHttpRequests(auth -> auth
-
-                        // Public authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(
+                                "/api/payments/webhooks/**").permitAll()
 
-                        // Public payment webhook endpoints
-                        .requestMatchers("/api/payments/webhooks/**").permitAll()
-
-                        // Public restaurant and menu browsing
                         .requestMatchers(HttpMethod.GET,
                                 "/api/restaurants/**",
-                                "/api/menu-items/**"
-                        ).permitAll()
+                                "/api/menu-items/**").permitAll()
 
-                        // Everything else requires a valid JWT
-                        .anyRequest()
-                        .authenticated()
+                        .anyRequest().authenticated()
                 )
+
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt
-                                .jwtAuthenticationConverter(jwtAuthenticationConvertor)
+                                .jwtAuthenticationConverter(converter)
                         )
                 )
+
                 .build();
+    }
+
+    @Bean
+    AuthenticationProvider authenticationProvider(
+            QuickBiteUserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) {
+
+        DaoAuthenticationProvider provider =
+                new DaoAuthenticationProvider(userDetailsService);
+
+        provider.setPasswordEncoder(passwordEncoder);
+
+        return provider;
+    }
+
+    @Bean
+    AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration)
+            throws Exception {
+
+        return configuration.getAuthenticationManager();
     }
 }
 
