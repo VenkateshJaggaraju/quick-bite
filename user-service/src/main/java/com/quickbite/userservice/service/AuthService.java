@@ -2,9 +2,19 @@ package com.quickbite.userservice.service;
 
 import com.quickbite.userservice.dto.Dtos.*;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 public interface AuthService {
     AuthResponse register(@Valid RegisterRequest request);
 
     AuthResponse login(@Valid LoginRequest request);
+
+    AuthResponse refresh(@NotBlank String token);
+
+    void logout(@NotBlank String token);
+
+    void forgotPassword(@Email @NotBlank String email);
+
+    void resetPassword(@Valid ResetPasswordRequest request);
 }

@@ -13,6 +13,7 @@ import com.quickbite.userservice.service.AuthService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -39,6 +40,9 @@ public class AuthServiceImpl implements AuthService {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private StringRedisTemplate redisTemplate;
 
     @Value("7")
     private long refreshDays;
@@ -73,6 +77,65 @@ public class AuthServiceImpl implements AuthService {
             throw ApiException.forbidden("Account deactivated");
 
         return issue(user);
+    }
+
+    @Override
+    @Transactional
+    public AuthResponse refresh(String token) {
+        RefreshToken refreshToken = refreshTokenRepository.findByToken(token)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid refresh token"));
+
+        if (refreshToken.isRevoked() || refreshToken.getExpiresAt().isBefore(Instant.now()))
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Refresh token expired");
+
+        refreshToken.setRevoked(true);//revoked
+
+        Users user = userRepository.findById(refreshToken.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!user.isActive())
+            throw ApiException.forbidden("Account deactivated");
+
+        return issue(user);
+    }
+
+    @Override
+    @Transactional
+    public void logout(String token) {
+        refreshTokenRepository.findByToken(token)
+                .ifPresent(refreshToken -> refreshToken.setRevoked(true));
+    }
+
+    @Override
+    public void forgotPassword(String email) {
+        userRepository.findByEmailIgnoreCase(email).ifPresent(user -> {
+            String token = UUID.randomUUID().toString();
+
+            redisTemplate.opsForValue()
+                    .set("pwd-reset:" + token,
+                            String.valueOf(user.getId()),
+                            Duration.ofMinutes(30)
+                    );
+
+            // Phase 2: publish PasswordResetRequested -> Notification Service sends the email.
+            log.info("DEV ONLY - password reset token for {}: {}", email, token);
+        });
+    }
+
+    @Override
+    @Transactional
+    public void resetPassword(ResetPasswordRequest request) {
+        String id = redisTemplate.opsForValue().getAndDelete("pwd-reset:" + request.token());
+
+        if(id == null)
+            throw ApiException.badRequest("Invalid or expired token");
+
+        Users user = userRepository.findById(Long.valueOf(id))
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setPasswordHash(encoder.encode(request.newPassword()));
+
+        refreshTokenRepository.revokeAllForUser(user.getId());
     }
 
     private AuthResponse issue(Users user) {
