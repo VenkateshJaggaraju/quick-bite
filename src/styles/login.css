@@ -1,12 +1,6 @@
+/* Login-specific styles */
+@import "tailwindcss";
 
-.login-description {
-  @apply mb-6 mt-2 text-sm text-gray-500;
-}
-
-.login-submit {
-  @apply mt-2;
-}
-
-.login-welcome {
-  @apply text-sm font-medium text-orange-600;
-}
+.login-description { margin: 8px 0 0; color: #6b7280; font-size: 14px; line-height: 1.5; }
+.login-submit { margin-top: 4px; }
+.login-welcome { color: #ea580c; font-size: 14px; font-weight: 600; }
