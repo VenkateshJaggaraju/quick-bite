@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../api/client'
@@ -10,39 +10,206 @@ import '../styles/auth.css'
 import '../styles/login.css'
 import '../styles/register.css'
 
-function Frame({
-  headerClass,
-  titleClass,
-  descriptionClass,
-  title,
-  description,
-  children,
-}: {
-  headerClass: string
-  titleClass: string
-  descriptionClass: string
-  title: string
-  description: string
-  children: ReactNode
-}) {
+const SLIDES = [
+  {
+    title: 'Order & Eat Delicious Food',
+    description:
+      'Freshly prepared burgers, fries, pizza, and local favorites delivered straight to your door.',
+  },
+  {
+    title: 'Fast Local Delivery',
+    description:
+      'Track your meal in real time from the kitchen to your doorstep with QuickBite.',
+  },
+  {
+    title: 'Exclusive Daily Deals',
+    description:
+      'Unlock special combos, member offers, and quick reorders on your favorite meals.',
+  },
+]
+
+function FoodShowcase() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const current = SLIDES[activeSlide]
+
   return (
-    <main className="auth-page">
-      <section className="auth-card">
-        {/* QuickBite Logo */}
-        <h1 className="auth-logo">QuickBite</h1>
-        <p className="auth-subtitle">
-          Delicious food, delivered to your door.
+    <div className="relative flex flex-col items-center justify-between bg-gradient-to-b from-amber-400 via-amber-500 to-orange-500 px-8 py-10 text-white md:w-1/2">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 320 240"
+        className="mt-2 h-52 w-full max-w-[300px] drop-shadow-xl sm:h-60"
+      >
+        <circle cx="58" cy="56" r="24" fill="none" stroke="#f97316" strokeWidth="10" opacity="0.65" />
+        <path
+          d="M225 46 C248 34, 274 52, 268 78 C264 95, 244 102, 232 94"
+          fill="none"
+          stroke="#ea580c"
+          strokeWidth="10"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+        <circle cx="88" cy="186" r="14" fill="#4c1d95" opacity="0.85" />
+        <circle cx="72" cy="118" r="5" fill="#dc2626" />
+        <circle cx="256" cy="145" r="5" fill="#dc2626" />
+        <path
+          d="M156 196 Q162 184 168 196 T180 196"
+          fill="none"
+          stroke="#16a34a"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+
+        <ellipse cx="160" cy="148" rx="104" ry="34" fill="#cbd5e1" />
+        <ellipse cx="160" cy="143" rx="98" ry="30" fill="#f8fafc" />
+        <ellipse cx="160" cy="143" rx="76" ry="21" fill="#ef4444" />
+
+        <polygon points="94,76 138,76 132,126 100,126" fill="#dc2626" />
+        <rect x="100" y="54" width="7" height="24" rx="2" fill="#fde047" />
+        <rect x="109" y="48" width="7" height="30" rx="2" fill="#facc15" />
+        <rect x="118" y="52" width="7" height="26" rx="2" fill="#fde047" />
+        <rect x="126" y="58" width="6" height="20" rx="2" fill="#eab308" />
+
+        <path d="M144 96 C144 74, 204 74, 204 96 Z" fill="#f59e0b" />
+        <circle cx="162" cy="84" r="1.8" fill="#fef3c7" />
+        <circle cx="176" cy="81" r="1.8" fill="#fef3c7" />
+        <circle cx="188" cy="86" r="1.8" fill="#fef3c7" />
+        <path d="M142 98 Q151 104 160 98 T178 98 T196 98 L206 98" fill="none" stroke="#22c55e" strokeWidth="4.5" strokeLinecap="round" />
+        <rect x="143" y="102" width="62" height="9" rx="4.5" fill="#78350f" />
+        <rect x="144" y="111" width="60" height="8" rx="4" fill="#fbbf24" />
+
+        <polygon points="96,138 144,124 128,154" fill="#fbbf24" />
+        <circle cx="116" cy="137" r="3.5" fill="#dc2626" />
+        <circle cx="127" cy="134" r="3" fill="#dc2626" />
+
+        <rect x="172" y="118" width="46" height="18" rx="9" fill="#fde68a" />
+        <rect x="174" y="123" width="42" height="8" rx="4" fill="#e11d48" />
+        <path d="M178 127 Q185 123 192 127 T206 127" fill="none" stroke="#facc15" strokeWidth="2.5" strokeLinecap="round" />
+
+        <ellipse cx="152" cy="144" rx="18" ry="9" transform="rotate(-12 152 144)" fill="#b45309" />
+        <rect x="124" y="143" width="14" height="5" rx="2.5" transform="rotate(-12 124 143)" fill="#fef3c7" />
+      </svg>
+
+      <div className="mt-6 text-center max-w-xs">
+        <h2 className="text-xl font-bold tracking-tight text-gray-900">
+          {current.title}
+        </h2>
+        <p className="mt-2 text-xs leading-relaxed text-amber-950/80">
+          {current.description}
         </p>
 
-        {/* Page Title */}
-        <div className={headerClass}>
-          <h2 className={titleClass}>{title}</h2>
-          <p className={descriptionClass}>{description}</p>
+        <div className="mt-5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Showcase slides">
+          {SLIDES.map((slide, idx) => (
+            <button
+              key={slide.title}
+              type="button"
+              onClick={() => setActiveSlide(idx)}
+              aria-label={`Show slide ${idx + 1}: ${slide.title}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                idx === activeSlide ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
+              }`}
+            />
+          ))}
         </div>
+      </div>
+    </div>
+  )
+}
 
-        {children}
-      </section>
-    </main>
+function BrandEmblem() {
+  return (
+    <div className="mb-3 flex justify-center">
+      <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 shadow-sm">
+        <span className="h-3.5 w-3.5 rounded-full bg-white" />
+        <span className="absolute inset-0 flex flex-col items-center justify-center leading-none text-white">
+          <span className="text-xl font-black italic tracking-tighter">e</span>
+          <span className="text-[8px] font-bold tracking-wide -mt-1">at</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function RegisterShowcase() {
+  return (
+    <div className="relative flex flex-col justify-between overflow-hidden bg-[#ff6a00] px-8 pt-8 pb-0 text-white md:w-[46%]">
+      {/* Brand Header */}
+      <div className="flex items-center justify-center gap-2.5">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 28 28"
+          className="h-6 w-6 text-white"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        >
+          <circle cx="14" cy="14" r="3" />
+          <path d="M14 2v5M14 21v5M2 14h5M21 14h5M5.5 5.5l3.5 3.5M19 19l3.5 3.5M22.5 5.5L19 9M9 19l-3.5 3.5" />
+        </svg>
+        <span className="text-xl font-bold tracking-tight">QuickBite</span>
+      </div>
+
+      {/* Hero Copy */}
+      <div className="my-auto py-8 text-center">
+        <h2 className="mx-auto max-w-[260px] text-xl font-semibold leading-snug sm:text-2xl">
+          Order your favorite food and let{' '}
+          <span className="font-extrabold">QuickBite</span> deliver it for you!
+        </h2>
+      </div>
+
+      {/* Healthy Meal Bowl Illustration */}
+      <div className="mx-auto mt-2 w-full max-w-[320px] translate-y-2">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 175"
+          className="h-40 w-full drop-shadow-2xl sm:h-44"
+        >
+          {/* Bowl outer shell */}
+          <path
+            d="M24 58 C24 128, 86 164, 160 164 C234 164, 296 128, 296 58 Z"
+            fill="#d97706"
+          />
+          <path
+            d="M32 58 C32 122, 90 156, 160 156 C230 156, 288 122, 288 58 Z"
+            fill="#f59e0b"
+          />
+          {/* Bowl rim */}
+          <ellipse cx="160" cy="58" rx="136" ry="26" fill="#fbbf24" />
+          <ellipse cx="160" cy="58" rx="124" ry="21" fill="#fef3c7" />
+
+          {/* Leafy greens */}
+          <ellipse cx="135" cy="54" rx="34" ry="13" transform="rotate(-8 135 54)" fill="#22c55e" />
+          <ellipse cx="185" cy="52" rx="38" ry="14" transform="rotate(10 185 52)" fill="#16a34a" />
+          <ellipse cx="160" cy="46" rx="30" ry="11" fill="#4ade80" />
+
+          {/* Edamame / green peas */}
+          <circle cx="176" cy="42" r="6.5" fill="#15803d" />
+          <circle cx="190" cy="46" r="6.5" fill="#16a34a" />
+          <circle cx="204" cy="50" r="6" fill="#22c55e" />
+          <circle cx="164" cy="49" r="5.5" fill="#15803d" />
+
+          {/* Roasted tofu cubes */}
+          <rect x="132" y="54" width="24" height="22" rx="5" fill="#d97706" />
+          <rect x="135" y="56" width="18" height="7" rx="2" fill="#f59e0b" />
+          <rect x="158" y="60" width="24" height="22" rx="5" fill="#b45309" />
+          <rect x="161" y="62" width="18" height="7" rx="2" fill="#d97706" />
+
+          {/* Corn & cherry tomatoes */}
+          <circle cx="208" cy="66" r="5" fill="#facc15" />
+          <circle cx="220" cy="64" r="5" fill="#fde047" />
+          <circle cx="214" cy="75" r="5" fill="#eab308" />
+          <circle cx="96" cy="66" r="8" fill="#ef4444" />
+          <circle cx="93" cy="63" r="2.2" fill="#fca5a5" />
+          <circle cx="112" cy="70" r="7.5" fill="#dc2626" />
+
+          {/* Halved boiled eggs */}
+          <ellipse cx="78" cy="50" rx="18" ry="12" transform="rotate(-14 78 50)" fill="#fffbeb" />
+          <circle cx="79" cy="50" r="6.5" fill="#facc15" />
+          <ellipse cx="106" cy="44" rx="16" ry="11" transform="rotate(8 106 44)" fill="#fef3c7" />
+          <circle cx="106" cy="44" r="5.5" fill="#eab308" />
+        </svg>
+      </div>
+    </div>
   )
 }
 
@@ -52,6 +219,9 @@ export const Login = () => {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [rememberMe, setRememberMe] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [err, setErr] = useState<string>()
 
   if (user) {
@@ -61,76 +231,170 @@ export const Login = () => {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setErr(undefined)
+    setSubmitting(true)
 
     try {
-      nav(homeFor((await login(email, password)).role))
+      const loggedInUser = await login(email, password)
+      if (rememberMe) {
+        localStorage.setItem('qb.rememberedEmail', email)
+      } else {
+        localStorage.removeItem('qb.rememberedEmail')
+      }
+      nav(homeFor(loggedInUser.role))
     } catch (x) {
       setErr(errorMessage(x))
+    } finally {
+      setSubmitting(false)
     }
   }
 
   return (
-    <Frame
-      headerClass="login-header"
-      titleClass="login-title"
-      descriptionClass="login-description"
-      title="Welcome back!"
-      description="Sign in to your QuickBite account and enjoy your favorite food."
-    >
-      <form onSubmit={submit} className="login-form">
-        {/* Email */}
-        <div className="auth-field">
-          <label htmlFor="login-email" className="auth-label">
-            Email address
-          </label>
-          <input
-            id="login-email"
-            className="auth-input"
-            type="email"
-            placeholder="you@example.com"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#faf7f2] px-4 py-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage:
+            'radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#fb923c 0.75px, #faf7f2 0.75px)',
+          backgroundSize: '28px 28px',
+          backgroundPosition: '0 0, 14px 14px',
+        }}
+      />
+
+      <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl shadow-stone-900/10 md:flex-row">
+        <FoodShowcase />
+
+        <div className="flex flex-1 flex-col justify-center px-7 py-10 sm:px-12">
+          <div className="login-header">
+            <BrandEmblem />
+            <h1 className="login-title">Welcome User</h1>
+            <p className="login-description">
+              Sign in to your QuickBite account to order fresh meals and track deliveries.
+            </p>
+          </div>
+
+          <form onSubmit={submit} className="login-form">
+            <div className="relative">
+              <label htmlFor="login-email" className="sr-only">
+                Email Id
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                placeholder="Email Id"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full rounded border border-gray-200 bg-gray-50/70 py-2.5 pl-3.5 pr-10 text-sm text-gray-800 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+            </div>
+
+            <div className="relative">
+              <label htmlFor="login-password" className="sr-only">
+                Password
+              </label>
+              <input
+                id="login-password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full rounded border border-gray-200 bg-gray-50/70 py-2.5 pl-3.5 pr-10 text-sm text-gray-800 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-gray-700 cursor-pointer"
+              >
+                {showPassword ? (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61" />
+                  </svg>
+                )}
+              </button>
+            </div>
+
+            <div className="login-options">
+              <label className="login-checkbox">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded border-gray-300 accent-amber-500 cursor-pointer"
+                />
+                <span>Remember Me</span>
+              </label>
+
+              <Link to="/login" className="login-forgot">
+                Recover Password
+              </Link>
+            </div>
+
+            <ErrorNote msg={err} />
+
+            <button type="submit" disabled={submitting} className="login-submit">
+              {submitting ? 'Logging in...' : 'Login'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setErr('Google sign-in is not configured yet. Please sign in with your email and password.')
+              }
+              className="flex w-full items-center justify-center gap-2.5 rounded border border-gray-300 bg-white py-2.5 px-4 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.28 24 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26A11.93 11.93 0 0 0 0 12c0 1.93.46 3.75 1.26 5.39l4.02-3.11z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"
+                />
+              </svg>
+              <span>Sign in Google</span>
+            </button>
+          </form>
+
+          <p className="mt-7 text-center text-xs text-gray-500">
+            Don't have an account?{' '}
+            <Link to="/register" className="font-semibold text-amber-500 hover:text-amber-600 hover:underline">
+              Sign Up
+            </Link>
+          </p>
         </div>
-
-        {/* Password */}
-        <div className="auth-field">
-          <label htmlFor="login-password" className="auth-label">
-            Password
-          </label>
-          <input
-            id="login-password"
-            className="auth-input"
-            type="password"
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        {/* Error */}
-        <ErrorNote msg={err} />
-
-        {/* Login Button */}
-        <button className="auth-button login-submit" type="submit">
-          Sign In
-        </button>
-      </form>
-
-      {/* Register Link */}
-      <div className="auth-footer">
-        <p>
-          New to QuickBite?{' '}
-          <Link to="/register" className="auth-link">
-            Create an account
-          </Link>
-        </p>
-      </div>
-    </Frame>
+      </section>
+    </main>
   )
 }
 
@@ -145,138 +409,223 @@ export const Register = () => {
     phone: '',
     role: 'CUSTOMER' as Role,
   })
-
+  const [acceptedTerms, setAcceptedTerms] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [err, setErr] = useState<string>()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setErr(undefined)
 
+    if (!acceptedTerms) {
+      setErr('Please accept the Privacy Policy and Terms of Service to continue.')
+      return
+    }
+
+    setSubmitting(true)
     try {
       nav(homeFor((await register(f)).role))
     } catch (x) {
       setErr(errorMessage(x))
+    } finally {
+      setSubmitting(false)
     }
   }
 
   return (
-    <Frame
-      headerClass="register-header"
-      titleClass="register-title"
-      descriptionClass="register-description"
-      title="Create your account"
-      description="Join QuickBite and discover delicious food delivered to your door."
-    >
-      <form onSubmit={submit} className="register-form">
-        {/* Full Name */}
-        <div className="auth-field">
-          <label htmlFor="register-name" className="auth-label">
-            Full name
-          </label>
-          <input
-            id="register-name"
-            className="auth-input"
-            type="text"
-            placeholder="Enter your full name"
-            autoComplete="name"
-            value={f.fullName}
-            onChange={(e) => setF({ ...f, fullName: e.target.value })}
-            required
-          />
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fde6d8] via-[#fbe0cf] to-[#f8d2bc] px-4 py-8">
+      <section className="flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15 md:flex-row">
+        <RegisterShowcase />
+
+        {/* Right Form Panel */}
+        <div className="flex flex-1 flex-col justify-center px-7 py-9 sm:px-12">
+          <div className="register-header">
+            <h1 className="register-title">
+              Let's create your account and get discounts up to 50%.
+            </h1>
+            <p className="register-description">
+              Join QuickBite to discover nearby kitchens and enjoy fast doorstep delivery.
+            </p>
+          </div>
+
+          <form onSubmit={submit} className="register-form">
+            {/* Full name */}
+            <div>
+              <label
+                htmlFor="register-name"
+                className="mb-1 block text-xs font-medium text-gray-800"
+              >
+                Full name
+              </label>
+              <input
+                id="register-name"
+                type="text"
+                placeholder="Your name"
+                autoComplete="name"
+                value={f.fullName}
+                onChange={(e) => setF({ ...f, fullName: e.target.value })}
+                required
+                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            {/* Email */}
+            <div>
+              <label
+                htmlFor="register-email"
+                className="mb-1 block text-xs font-medium text-gray-800"
+              >
+                Email
+              </label>
+              <input
+                id="register-email"
+                type="email"
+                placeholder="Your email"
+                autoComplete="email"
+                value={f.email}
+                onChange={(e) => setF({ ...f, email: e.target.value })}
+                required
+                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            {/* Phone number */}
+            <div>
+              <label
+                htmlFor="register-phone"
+                className="mb-1 block text-xs font-medium text-gray-800"
+              >
+                Phone number
+              </label>
+              <input
+                id="register-phone"
+                type="tel"
+                placeholder="Your phone number"
+                autoComplete="tel"
+                value={f.phone}
+                onChange={(e) => setF({ ...f, phone: e.target.value })}
+                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            {/* Password */}
+            <div>
+              <label
+                htmlFor="register-password"
+                className="mb-1 block text-xs font-medium text-gray-800"
+              >
+                Password
+              </label>
+              <input
+                id="register-password"
+                type="password"
+                placeholder="Your password"
+                autoComplete="new-password"
+                minLength={8}
+                value={f.password}
+                onChange={(e) => setF({ ...f, password: e.target.value })}
+                required
+                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            {/* Role */}
+            <div>
+              <label
+                htmlFor="register-role"
+                className="mb-1 block text-xs font-medium text-gray-800"
+              >
+                I am a
+              </label>
+              <select
+                id="register-role"
+                className="register-role cursor-pointer"
+                value={f.role}
+                onChange={(e) =>
+                  setF({
+                    ...f,
+                    role: e.target.value as Role,
+                  })
+                }
+                aria-label="I am a"
+              >
+                <option value="CUSTOMER">Customer</option>
+                <option value="RESTAURANT_OWNER">Restaurant owner</option>
+                <option value="DELIVERY_PARTNER">Delivery partner</option>
+              </select>
+            </div>
+
+            {/* Privacy Policy & Terms Checkbox */}
+            <label className="flex items-start gap-2.5 pt-1 text-[11px] leading-snug text-gray-400 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-gray-300 accent-[#ff6a00] cursor-pointer"
+              />
+              <span>
+                I have read the{' '}
+                <Link to="/register" className="text-sky-500 hover:underline">
+                  Privacy Policy
+                </Link>{' '}
+                and agree to the{' '}
+                <Link to="/register" className="text-sky-500 hover:underline">
+                  Terms of Service
+                </Link>
+                .
+              </span>
+            </label>
+
+            <ErrorNote msg={err} />
+
+            {/* Sign Up Button */}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="register-submit"
+            >
+              {submitting ? 'Creating account...' : 'SIGN UP'}
+            </button>
+
+            {/* Sign up with Google */}
+            <button
+              type="button"
+              onClick={() =>
+                setErr('Google sign-up is not configured yet. Please fill in your details to register.')
+              }
+              className="flex w-full items-center justify-center gap-2.5 rounded-md border border-gray-200 bg-white py-2.5 px-4 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.28 24 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26A11.93 11.93 0 0 0 0 12c0 1.93.46 3.75 1.26 5.39l4.02-3.11z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"
+                />
+              </svg>
+              <span>Sign up with Google</span>
+            </button>
+          </form>
+
+          {/* Footer Sign In Link */}
+          <p className="register-terms">
+            Already have an account?{' '}
+            <Link to="/login" className="font-medium text-sky-500 hover:underline">
+              Sign in
+            </Link>
+          </p>
         </div>
-
-        {/* Email */}
-        <div className="auth-field">
-          <label htmlFor="register-email" className="auth-label">
-            Email address
-          </label>
-          <input
-            id="register-email"
-            className="auth-input"
-            type="email"
-            placeholder="you@example.com"
-            autoComplete="email"
-            value={f.email}
-            onChange={(e) => setF({ ...f, email: e.target.value })}
-            required
-          />
-        </div>
-
-        {/* Phone */}
-        <div className="auth-field">
-          <label htmlFor="register-phone" className="auth-label">
-            Phone number
-          </label>
-          <input
-            id="register-phone"
-            className="auth-input"
-            type="tel"
-            placeholder="Enter your phone number"
-            autoComplete="tel"
-            value={f.phone}
-            onChange={(e) => setF({ ...f, phone: e.target.value })}
-          />
-        </div>
-
-        {/* Password */}
-        <div className="auth-field">
-          <label htmlFor="register-password" className="auth-label">
-            Password
-          </label>
-          <input
-            id="register-password"
-            className="auth-input"
-            type="password"
-            placeholder="Create a password (8+ characters)"
-            autoComplete="new-password"
-            minLength={8}
-            value={f.password}
-            onChange={(e) => setF({ ...f, password: e.target.value })}
-            required
-          />
-        </div>
-
-        {/* Role */}
-        <div className="auth-field">
-          <label htmlFor="register-role" className="auth-label">
-            I am a
-          </label>
-          <select
-            id="register-role"
-            className="register-role cursor-pointer"
-            value={f.role}
-            onChange={(e) =>
-              setF({
-                ...f,
-                role: e.target.value as Role,
-              })
-            }
-            aria-label="I am a"
-          >
-            <option value="CUSTOMER">Customer</option>
-            <option value="RESTAURANT_OWNER">Restaurant owner</option>
-            <option value="DELIVERY_PARTNER">Delivery partner</option>
-          </select>
-        </div>
-
-        {/* Error */}
-        <ErrorNote msg={err} />
-
-        {/* Register Button */}
-        <button className="auth-button register-submit" type="submit">
-          Create Account
-        </button>
-      </form>
-
-      {/* Login Link */}
-      <div className="auth-footer">
-        <p>
-          Already have an account?{' '}
-          <Link to="/login" className="auth-link">
-            Sign In
-          </Link>
-        </p>
-      </div>
-    </Frame>
+      </section>
+    </main>
   )
 }
