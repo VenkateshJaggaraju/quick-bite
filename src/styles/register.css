@@ -1,0 +1,4 @@
+/* Register-specific styles */
+.register-description { margin: 8px 0 0; color: #6b7280; font-size: 14px; line-height: 1.5; }
+.register-submit { margin-top: 4px; }
+.register-role-label { display: block; margin: 0 0 7px; color: #374151; font-size: 14px; font-weight: 600; }

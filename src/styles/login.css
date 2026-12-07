@@ -1,0 +1,12 @@
+
+.login-description {
+  @apply mb-6 mt-2 text-sm text-gray-500;
+}
+
+.login-submit {
+  @apply mt-2;
+}
+
+.login-welcome {
+  @apply text-sm font-medium text-orange-600;
+}
