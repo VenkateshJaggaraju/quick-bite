@@ -6,23 +6,39 @@ import { errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
 
+import '../styles/auth.css'
+import '../styles/login.css'
+import '../styles/register.css'
+
 function Frame({
+  headerClass,
+  titleClass,
+  descriptionClass,
   title,
+  description,
   children,
 }: {
+  headerClass: string
+  titleClass: string
+  descriptionClass: string
   title: string
+  description: string
   children: ReactNode
 }) {
   return (
-    <main className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-orange-50 via-white to-amber-100 px-4 py-10">
-      <section className="w-full max-w-md rounded-2xl bg-white p-7 shadow-xl ring-1 ring-orange-100 sm:p-8">
-        <h1 className="mb-6 text-center text-3xl font-extrabold tracking-tight text-orange-600">
-          QuickBite
-        </h1>
+    <main className="auth-page">
+      <section className="auth-card">
+        {/* QuickBite Logo */}
+        <h1 className="auth-logo">QuickBite</h1>
+        <p className="auth-subtitle">
+          Delicious food, delivered to your door.
+        </p>
 
-        <h2 className="text-2xl font-bold text-gray-900">
-          {title}
-        </h2>
+        {/* Page Title */}
+        <div className={headerClass}>
+          <h2 className={titleClass}>{title}</h2>
+          <p className={descriptionClass}>{description}</p>
+        </div>
 
         {children}
       </section>
@@ -54,49 +70,66 @@ export const Login = () => {
   }
 
   return (
-    <Frame title="Sign in">
-      <p className="mb-6 mt-2 text-sm text-gray-500">
-        Welcome back! Sign in to your QuickBite account.
-      </p>
+    <Frame
+      headerClass="login-header"
+      titleClass="login-title"
+      descriptionClass="login-description"
+      title="Welcome back!"
+      description="Sign in to your QuickBite account and enjoy your favorite food."
+    >
+      <form onSubmit={submit} className="login-form">
+        {/* Email */}
+        <div className="auth-field">
+          <label htmlFor="login-email" className="auth-label">
+            Email address
+          </label>
+          <input
+            id="login-email"
+            className="auth-input"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
 
-      <form onSubmit={submit} className="space-y-4">
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="email"
-          placeholder="Email address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+        {/* Password */}
+        <div className="auth-field">
+          <label htmlFor="login-password" className="auth-label">
+            Password
+          </label>
+          <input
+            id="login-password"
+            className="auth-input"
+            type="password"
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
 
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
+        {/* Error */}
         <ErrorNote msg={err} />
 
-        <button
-          className="mt-2 w-full rounded-xl bg-orange-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-orange-700 hover:shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-          type="submit"
-        >
-          Sign in
+        {/* Login Button */}
+        <button className="auth-button login-submit" type="submit">
+          Sign In
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-500">
-        New here?{' '}
-        <Link
-          className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
-          to="/register"
-        >
-          Create an account
-        </Link>
-      </p>
+      {/* Register Link */}
+      <div className="auth-footer">
+        <p>
+          New to QuickBite?{' '}
+          <Link to="/register" className="auth-link">
+            Create an account
+          </Link>
+        </p>
+      </div>
     </Frame>
   )
 }
@@ -127,72 +160,90 @@ export const Register = () => {
   }
 
   return (
-    <Frame title="Create account">
-      <p className="mb-6 mt-2 text-sm text-gray-500">
-        Join QuickBite and get started today.
-      </p>
-
-      <form onSubmit={submit} className="space-y-4">
-        {/* Full name */}
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="text"
-          placeholder="Full name"
-          autoComplete="name"
-          value={f.fullName}
-          onChange={(e) =>
-            setF({ ...f, fullName: e.target.value })
-          }
-          required
-        />
+    <Frame
+      headerClass="register-header"
+      titleClass="register-title"
+      descriptionClass="register-description"
+      title="Create your account"
+      description="Join QuickBite and discover delicious food delivered to your door."
+    >
+      <form onSubmit={submit} className="register-form">
+        {/* Full Name */}
+        <div className="auth-field">
+          <label htmlFor="register-name" className="auth-label">
+            Full name
+          </label>
+          <input
+            id="register-name"
+            className="auth-input"
+            type="text"
+            placeholder="Enter your full name"
+            autoComplete="name"
+            value={f.fullName}
+            onChange={(e) => setF({ ...f, fullName: e.target.value })}
+            required
+          />
+        </div>
 
         {/* Email */}
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="email"
-          placeholder="Email address"
-          autoComplete="email"
-          value={f.email}
-          onChange={(e) =>
-            setF({ ...f, email: e.target.value })
-          }
-          required
-        />
+        <div className="auth-field">
+          <label htmlFor="register-email" className="auth-label">
+            Email address
+          </label>
+          <input
+            id="register-email"
+            className="auth-input"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            value={f.email}
+            onChange={(e) => setF({ ...f, email: e.target.value })}
+            required
+          />
+        </div>
 
         {/* Phone */}
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="tel"
-          placeholder="Phone number"
-          autoComplete="tel"
-          value={f.phone}
-          onChange={(e) =>
-            setF({ ...f, phone: e.target.value })
-          }
-        />
+        <div className="auth-field">
+          <label htmlFor="register-phone" className="auth-label">
+            Phone number
+          </label>
+          <input
+            id="register-phone"
+            className="auth-input"
+            type="tel"
+            placeholder="Enter your phone number"
+            autoComplete="tel"
+            value={f.phone}
+            onChange={(e) => setF({ ...f, phone: e.target.value })}
+          />
+        </div>
 
         {/* Password */}
-        <input
-          className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
-          type="password"
-          placeholder="Password (8+ characters)"
-          autoComplete="new-password"
-          minLength={8}
-          value={f.password}
-          onChange={(e) =>
-            setF({ ...f, password: e.target.value })
-          }
-          required
-        />
+        <div className="auth-field">
+          <label htmlFor="register-password" className="auth-label">
+            Password
+          </label>
+          <input
+            id="register-password"
+            className="auth-input"
+            type="password"
+            placeholder="Create a password (8+ characters)"
+            autoComplete="new-password"
+            minLength={8}
+            value={f.password}
+            onChange={(e) => setF({ ...f, password: e.target.value })}
+            required
+          />
+        </div>
 
         {/* Role */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700">
+        <div className="auth-field">
+          <label htmlFor="register-role" className="auth-label">
             I am a
           </label>
-
           <select
-            className="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
+            id="register-role"
+            className="register-role cursor-pointer"
             value={f.role}
             onChange={(e) =>
               setF({
@@ -203,34 +254,29 @@ export const Register = () => {
             aria-label="I am a"
           >
             <option value="CUSTOMER">Customer</option>
-            <option value="RESTAURANT_OWNER">
-              Restaurant owner
-            </option>
-            <option value="DELIVERY_PARTNER">
-              Delivery partner
-            </option>
+            <option value="RESTAURANT_OWNER">Restaurant owner</option>
+            <option value="DELIVERY_PARTNER">Delivery partner</option>
           </select>
         </div>
 
+        {/* Error */}
         <ErrorNote msg={err} />
 
-        <button
-          className="mt-2 w-full rounded-xl bg-orange-600 px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-orange-700 hover:shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-          type="submit"
-        >
-          Create account
+        {/* Register Button */}
+        <button className="auth-button register-submit" type="submit">
+          Create Account
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-500">
-        Have an account?{' '}
-        <Link
-          className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
-          to="/login"
-        >
-          Sign in
-        </Link>
-      </p>
+      {/* Login Link */}
+      <div className="auth-footer">
+        <p>
+          Already have an account?{' '}
+          <Link to="/login" className="auth-link">
+            Sign In
+          </Link>
+        </p>
+      </div>
     </Frame>
   )
 }

@@ -1,6 +1,34 @@
-/* Login-specific styles */
-@import "tailwindcss";
+@reference "../index.css";
 
-.login-description { margin: 8px 0 0; color: #6b7280; font-size: 14px; line-height: 1.5; }
-.login-submit { margin-top: 4px; }
-.login-welcome { color: #ea580c; font-size: 14px; font-weight: 600; }
+/* Login-specific styles */
+.login-header {
+  @apply mb-6;
+}
+
+.login-title {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.login-description {
+  @apply mt-2 text-sm text-gray-500;
+}
+
+.login-form {
+  @apply space-y-1;
+}
+
+.login-options {
+  @apply mb-6 flex items-center justify-between text-sm;
+}
+
+.login-checkbox {
+  @apply flex items-center gap-2 text-gray-600;
+}
+
+.login-forgot {
+  @apply font-medium text-orange-600 hover:underline;
+}
+
+.login-submit {
+  @apply mt-2;
+}

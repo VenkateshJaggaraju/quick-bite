@@ -1,6 +1,33 @@
-/* Register-specific styles */
-@import "tailwindcss";
+@reference "../index.css";
 
-.register-description { margin: 8px 0 0; color: #6b7280; font-size: 14px; line-height: 1.5; }
-.register-submit { margin-top: 4px; }
-.register-role-label { display: block; margin: 0 0 7px; color: #374151; font-size: 14px; font-weight: 600; }
+/* Register-specific styles */
+.register-header {
+  @apply mb-6;
+}
+
+.register-title {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.register-description {
+  @apply mt-2 text-sm text-gray-500;
+}
+
+.register-form {
+  @apply space-y-1;
+}
+
+.register-role {
+  @apply w-full rounded-lg border border-gray-300
+         bg-white px-4 py-3 text-sm text-gray-700
+         outline-none focus:border-orange-500
+         focus:ring-2 focus:ring-orange-100;
+}
+
+.register-submit {
+  @apply mt-2;
+}
+
+.register-terms {
+  @apply mt-4 text-center text-xs leading-5 text-gray-500;
+}
