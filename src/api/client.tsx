@@ -16,7 +16,7 @@ api.interceptors.request.use((cfg) => {
   return cfg
 })
 
-// One in-flight refresh shared by all 401s.
+// One in-flight refresh shared by all 401's.
 let refreshing: Promise<AuthResponse> | null = null
 api.interceptors.response.use(undefined, async (err: AxiosError) => {
   const original = err.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined

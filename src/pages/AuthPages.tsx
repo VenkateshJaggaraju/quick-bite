@@ -131,7 +131,7 @@ function BrandEmblem() {
 
 function RegisterShowcase() {
   return (
-    <div className="relative flex flex-col justify-between overflow-hidden bg-[#ff6a00] px-8 pt-8 pb-0 text-white md:w-[46%]">
+    <div className="relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white md:w-[46%]">
       {/* Brand Header */}
       <div className="flex items-center justify-center gap-2.5">
         <svg
@@ -164,7 +164,6 @@ function RegisterShowcase() {
           viewBox="0 0 320 175"
           className="h-40 w-full drop-shadow-2xl sm:h-44"
         >
-          {/* Bowl outer shell */}
           <path
             d="M24 58 C24 128, 86 164, 160 164 C234 164, 296 128, 296 58 Z"
             fill="#d97706"
@@ -173,28 +172,23 @@ function RegisterShowcase() {
             d="M32 58 C32 122, 90 156, 160 156 C230 156, 288 122, 288 58 Z"
             fill="#f59e0b"
           />
-          {/* Bowl rim */}
           <ellipse cx="160" cy="58" rx="136" ry="26" fill="#fbbf24" />
           <ellipse cx="160" cy="58" rx="124" ry="21" fill="#fef3c7" />
 
-          {/* Leafy greens */}
           <ellipse cx="135" cy="54" rx="34" ry="13" transform="rotate(-8 135 54)" fill="#22c55e" />
           <ellipse cx="185" cy="52" rx="38" ry="14" transform="rotate(10 185 52)" fill="#16a34a" />
           <ellipse cx="160" cy="46" rx="30" ry="11" fill="#4ade80" />
 
-          {/* Edamame / green peas */}
           <circle cx="176" cy="42" r="6.5" fill="#15803d" />
           <circle cx="190" cy="46" r="6.5" fill="#16a34a" />
           <circle cx="204" cy="50" r="6" fill="#22c55e" />
           <circle cx="164" cy="49" r="5.5" fill="#15803d" />
 
-          {/* Roasted tofu cubes */}
           <rect x="132" y="54" width="24" height="22" rx="5" fill="#d97706" />
           <rect x="135" y="56" width="18" height="7" rx="2" fill="#f59e0b" />
           <rect x="158" y="60" width="24" height="22" rx="5" fill="#b45309" />
           <rect x="161" y="62" width="18" height="7" rx="2" fill="#d97706" />
 
-          {/* Corn & cherry tomatoes */}
           <circle cx="208" cy="66" r="5" fill="#facc15" />
           <circle cx="220" cy="64" r="5" fill="#fde047" />
           <circle cx="214" cy="75" r="5" fill="#eab308" />
@@ -202,7 +196,6 @@ function RegisterShowcase() {
           <circle cx="93" cy="63" r="2.2" fill="#fca5a5" />
           <circle cx="112" cy="70" r="7.5" fill="#dc2626" />
 
-          {/* Halved boiled eggs */}
           <ellipse cx="78" cy="50" rx="18" ry="12" transform="rotate(-14 78 50)" fill="#fffbeb" />
           <circle cx="79" cy="50" r="6.5" fill="#facc15" />
           <ellipse cx="106" cy="44" rx="16" ry="11" transform="rotate(8 106 44)" fill="#fef3c7" />
@@ -249,13 +242,13 @@ export const Login = () => {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#faf7f2] px-4 py-8">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-amber-50 px-4 py-8 text-gray-900">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-35"
         style={{
           backgroundImage:
-            'radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#fb923c 0.75px, #faf7f2 0.75px)',
+            'radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#fb923c 0.75px, #fffbeb 0.75px)',
           backgroundSize: '28px 28px',
           backgroundPosition: '0 0, 14px 14px',
         }}
@@ -264,7 +257,7 @@ export const Login = () => {
       <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl shadow-stone-900/10 md:flex-row">
         <FoodShowcase />
 
-        <div className="flex flex-1 flex-col justify-center px-7 py-10 sm:px-12">
+        <div className="flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900 sm:px-12">
           <div className="login-header">
             <BrandEmblem />
             <h1 className="login-title">Welcome User</h1>
@@ -286,7 +279,7 @@ export const Login = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded border border-gray-200 bg-gray-50/70 py-2.5 pl-3.5 pr-10 text-sm text-gray-800 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+                className="w-full rounded border border-gray-200 bg-gray-100 py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
               />
               <span
                 aria-hidden="true"
@@ -311,7 +304,7 @@ export const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded border border-gray-200 bg-gray-50/70 py-2.5 pl-3.5 pr-10 text-sm text-gray-800 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+                className="w-full rounded border border-gray-200 bg-gray-100 py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
               />
               <button
                 type="button"
@@ -433,12 +426,12 @@ export const Register = () => {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fde6d8] via-[#fbe0cf] to-[#f8d2bc] px-4 py-8">
+    <main className="flex min-h-screen items-center justify-center bg-orange-100 px-4 py-8 text-gray-900">
       <section className="flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15 md:flex-row">
         <RegisterShowcase />
 
         {/* Right Form Panel */}
-        <div className="flex flex-1 flex-col justify-center px-7 py-9 sm:px-12">
+        <div className="flex flex-1 flex-col justify-center bg-white px-7 py-9 text-gray-900 sm:px-12">
           <div className="register-header">
             <h1 className="register-title">
               Let's create your account and get discounts up to 50%.
@@ -465,7 +458,7 @@ export const Register = () => {
                 value={f.fullName}
                 onChange={(e) => setF({ ...f, fullName: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
               />
             </div>
 
@@ -485,7 +478,7 @@ export const Register = () => {
                 value={f.email}
                 onChange={(e) => setF({ ...f, email: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
               />
             </div>
 
@@ -504,7 +497,7 @@ export const Register = () => {
                 autoComplete="tel"
                 value={f.phone}
                 onChange={(e) => setF({ ...f, phone: e.target.value })}
-                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
               />
             </div>
 
@@ -525,7 +518,7 @@ export const Register = () => {
                 value={f.password}
                 onChange={(e) => setF({ ...f, password: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-[#f4f5f7] px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition focus:border-[#ff6a00] focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
               />
             </div>
 
@@ -556,12 +549,12 @@ export const Register = () => {
             </div>
 
             {/* Privacy Policy & Terms Checkbox */}
-            <label className="flex items-start gap-2.5 pt-1 text-[11px] leading-snug text-gray-400 cursor-pointer select-none">
+            <label className="flex items-start gap-2.5 pt-1 text-[11px] leading-snug text-gray-500 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-gray-300 accent-[#ff6a00] cursor-pointer"
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-gray-300 accent-orange-500 cursor-pointer"
               />
               <span>
                 I have read the{' '}
