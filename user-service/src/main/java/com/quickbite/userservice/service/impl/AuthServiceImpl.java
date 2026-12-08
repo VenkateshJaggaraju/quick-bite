@@ -44,7 +44,7 @@ public class AuthServiceImpl implements AuthService {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
-    @Value("7")
+    @Value("${quickbite.jwt.refresh-days}")
     private long refreshDays;
 
     @Override
@@ -70,7 +70,7 @@ public class AuthServiceImpl implements AuthService {
         Users user = userRepository.findByEmailIgnoreCase(request.email())
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
 
-        if(!encoder.matches(request.password(), user.getPasswordHash()))
+        if( user.getPasswordHash() == null || !encoder.matches(request.password(), user.getPasswordHash()))
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
 
         if(!user.isActive())
@@ -149,12 +149,8 @@ public class AuthServiceImpl implements AuthService {
 
         refreshTokenRepository.save(token);
 
-        return new AuthResponse(jwtService.generate(user.getId(),
-                                                    user.getEmail(),
-                                                    user.getRole().name()
-                                        ),
-                                token.getToken(),
-                                userMapper.toResponse(user)
-        );
+        String accessToken = jwtService.generate(user.getId(), user.getEmail(), user.getRole().name());
+
+        return userMapper.toAuthResponse(accessToken, token.getToken(), user);
     }
 }

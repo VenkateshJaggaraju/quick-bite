@@ -2,30 +2,45 @@ server.port: 8081
 spring:
   application.name: user-service
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:5432/user_db
-    username: postgres
-    password: postgres
-  jpa: {
-    open-in-view: false,
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
     hibernate.ddl-auto: validate
-  }
+
   liquibase.change-log: classpath:db/changelog/db.changelog-master.yaml
-  data.redis: {
+
+  data.redis:
     host: "${REDIS_HOST:localhost}"
-  }
-  rabbitmq: {
+
+  rabbitmq:
     host: "${RABBIT_HOST:localhost}"
-  }
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: openid,profile,email
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope: read:user,user:email
 eureka:
   client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
   instance.prefer-ip-address: true
 quickbite:
-  jwt: {
-    secret: ${JWT_SECRET},
-    access-minutes: 15,
+  jwt:
+    secret: ${JWT_SECRET}
+    access-minutes: 15
     refresh-days: 7
-  }
-  admin: {
+
+  admin:
     email: admin@quickbite.com,
     password: Admin@123
-  }
+
+  oauth2:
+    frontend-success-url: ${OAUTH2_FRONTEND_SUCCESS_URL:http://localhost:5173/oauth2/callback}

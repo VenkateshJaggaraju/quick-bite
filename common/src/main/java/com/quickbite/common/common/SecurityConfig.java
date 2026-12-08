@@ -2,16 +2,12 @@ package com.quickbite.common.common;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 //CAUTION
@@ -23,66 +19,33 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
     @Bean
-    SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            AuthenticationProvider authenticationProvider)
-            throws Exception {
-
-        QuickBiteJwtAuthenticationConvertor converter =
-                new QuickBiteJwtAuthenticationConvertor();
-
+    @Order(2)
+    SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                            QuickBiteJwtAuthenticationConvertor jwtAuthenticationConverter) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS)
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-
-                .authenticationProvider(authenticationProvider)
-
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(
-                                "/api/payments/webhooks/**").permitAll()
+                        .requestMatchers("/api/auth/**")
+                        .permitAll()
 
-                        .requestMatchers(HttpMethod.GET,
-                                "/api/restaurants/**",
-                                "/api/menu-items/**").permitAll()
+                        .requestMatchers("/api/payments/webhooks/**")
+                        .permitAll()
 
-                        .anyRequest().authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/restaurants/**",
+                                "/api/menu-items/**")
+                        .permitAll()
+
+                        .anyRequest()
+                        .authenticated()
                 )
-
-                .oauth2ResourceServer(oauth2 -> oauth2
-                        .jwt(jwt -> jwt
-                                .jwtAuthenticationConverter(converter)
-                        )
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt ->
+                        jwt.jwtAuthenticationConverter(jwtAuthenticationConverter))
                 )
-
                 .build();
-    }
-
-    @Bean
-    AuthenticationProvider authenticationProvider(
-            QuickBiteUserDetailsService userDetailsService,
-            PasswordEncoder passwordEncoder) {
-
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(userDetailsService);
-
-        provider.setPasswordEncoder(passwordEncoder);
-
-        return provider;
-    }
-
-    @Bean
-    AuthenticationManager authenticationManager(
-            AuthenticationConfiguration configuration)
-            throws Exception {
-
-        return configuration.getAuthenticationManager();
     }
 }
 

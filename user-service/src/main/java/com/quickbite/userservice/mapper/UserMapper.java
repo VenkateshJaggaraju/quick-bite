@@ -10,12 +10,17 @@ import org.mapstruct.Mapping;
 public interface UserMapper {
 
     // Entity <- DTO
-
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "passwordHash", ignore = true)
     @Mapping(target = "active", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     Users toEntity(RegisterRequest request);
 
     // DTO <- Entity
     UserResponse toResponse(Users user);
+
+    @Mapping(target = "accessToken", source = "accessToken")
+    @Mapping(target = "refreshToken", source = "refreshToken")
+    @Mapping(target = "user", source = "user")
+    AuthResponse toAuthResponse(String accessToken, String refreshToken, Users user);
 }
