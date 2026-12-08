@@ -1,0 +1,156 @@
+@reference "../index.css";
+
+/* Isolated background layer strictly behind the z-10 auth card */
+.qb-motion-bg {
+  @apply pointer-events-none fixed inset-0 z-0 overflow-hidden bg-amber-50;
+  isolation: isolate;
+}
+
+.qb-motion-bg--login {
+  @apply bg-amber-50;
+}
+
+.qb-motion-bg--register {
+  @apply bg-orange-50;
+}
+
+.qb-motion-video {
+  @apply relative z-[1] h-full w-full object-cover opacity-35 saturate-125;
+}
+
+.qb-orb {
+  @apply pointer-events-none absolute z-[1] rounded-full blur-3xl;
+}
+
+.qb-orb--one {
+  @apply -top-24 -left-24 h-[28rem] w-[28rem] bg-amber-300/40;
+  animation: qbMediaOrbDrift 16s ease-in-out infinite;
+}
+
+.qb-orb--two {
+  @apply top-1/3 -right-24 h-[30rem] w-[30rem] bg-orange-300/35;
+  animation: qbMediaOrbReverse 19s ease-in-out infinite;
+}
+
+.qb-orb--three {
+  @apply -bottom-28 left-1/3 h-[26rem] w-[26rem] bg-yellow-200/50;
+  animation: qbMediaOrbDrift 22s ease-in-out infinite;
+}
+
+/* Shared animated media card base (behind z-10 card) */
+.qb-media-item {
+  @apply pointer-events-none absolute z-[1] overflow-hidden rounded-2xl border-2 border-white/90 bg-cover bg-center shadow-2xl;
+  --orbit-radius: 56px;
+  will-change: transform;
+  animation: qbCircularOrbit 28s linear infinite;
+}
+
+/* 1. biryani-combo.avif (brighter) */
+.qb-media--biryani-combo {
+  @apply top-[10%] left-[8%] h-48 w-60 sm:h-56 sm:w-72;
+  background-image: url("../assets/biryani-combo.avif");
+  opacity: 0.68;
+  filter: brightness(1.18) contrast(1.06);
+  animation-delay: 0s;
+}
+
+/* 2. bourbique.jpeg (brighter) */
+.qb-media--bourbique {
+  @apply top-[12%] right-[8%] h-48 w-60 sm:h-56 sm:w-72;
+  background-image: url("../assets/bourbique.jpeg");
+  opacity: 0.68;
+  filter: brightness(1.18) contrast(1.06);
+  animation-delay: -7s;
+}
+
+/* 3. mutton-bone.avif (brighter) */
+.qb-media--mutton-bone {
+  @apply bottom-[10%] left-[9%] h-48 w-60 sm:h-56 sm:w-72;
+  background-image: url("../assets/mutton-bone.avif");
+  opacity: 0.68;
+  filter: brightness(1.18) contrast(1.06);
+  animation-delay: -14s;
+}
+
+/* 4. valuable-quote.png (extra-large, crisp, still behind z-10 card) */
+.qb-media--valuable-quote {
+  @apply bottom-[6%] right-[5%] z-[3] h-72 w-96 sm:h-80 sm:w-[30rem] lg:h-96 lg:w-[36rem];
+  @apply rounded-2xl border border-amber-200/90 bg-white/95 bg-contain bg-center bg-no-repeat shadow-2xl;
+  --orbit-radius: 44px;
+  background-image: url("../assets/valuable-quote.png");
+  opacity: 0.95;
+  animation-delay: -21s;
+}
+
+.qb-motion-scrim {
+  @apply pointer-events-none absolute inset-0 z-[2] bg-gradient-to-br from-white/35 via-amber-50/25 to-orange-100/35;
+}
+
+/* Circular path around each item's anchor using trigonometric offsets */
+@keyframes qbCircularOrbit {
+  0% {
+    transform: translate3d(
+      calc(cos(0deg) * var(--orbit-radius)),
+      calc(sin(0deg) * var(--orbit-radius)),
+      0
+    );
+  }
+  25% {
+    transform: translate3d(
+      calc(cos(90deg) * var(--orbit-radius)),
+      calc(sin(90deg) * var(--orbit-radius)),
+      0
+    );
+  }
+  50% {
+    transform: translate3d(
+      calc(cos(180deg) * var(--orbit-radius)),
+      calc(sin(180deg) * var(--orbit-radius)),
+      0
+    );
+  }
+  75% {
+    transform: translate3d(
+      calc(cos(270deg) * var(--orbit-radius)),
+      calc(sin(270deg) * var(--orbit-radius)),
+      0
+    );
+  }
+  100% {
+    transform: translate3d(
+      calc(cos(360deg) * var(--orbit-radius)),
+      calc(sin(360deg) * var(--orbit-radius)),
+      0
+    );
+  }
+}
+
+@keyframes qbMediaOrbDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, -24px, 0px) scale(1.07);
+  }
+}
+
+@keyframes qbMediaOrbReverse {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-30px, 24px, 0px) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-orb--one,
+  .qb-orb--two,
+  .qb-orb--three,
+  .qb-media--biryani-combo,
+  .qb-media--bourbique,
+  .qb-media--mutton-bone,
+  .qb-media--valuable-quote {
+    animation: none !important;
+  }
+}

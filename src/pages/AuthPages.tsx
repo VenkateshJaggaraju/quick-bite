@@ -5,6 +5,7 @@ import { homeFor, useAuth } from '../auth/AuthContext'
 import { errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
+import { MotionBackground } from '../components/MotionBackground'
 
 import '../styles/auth.css'
 import '../styles/login.css'
@@ -242,17 +243,8 @@ export const Login = () => {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-amber-50 px-4 py-8 text-gray-900">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
-        style={{
-          backgroundImage:
-            'radial-gradient(#f59e0b 0.75px, transparent 0.75px), radial-gradient(#fb923c 0.75px, #fffbeb 0.75px)',
-          backgroundSize: '28px 28px',
-          backgroundPosition: '0 0, 14px 14px',
-        }}
-      />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 text-gray-900">
+      <MotionBackground variant="login" />
 
       <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl shadow-stone-900/10 md:flex-row">
         <FoodShowcase />
@@ -426,8 +418,10 @@ export const Register = () => {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-orange-100 px-4 py-8 text-gray-900">
-      <section className="flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15 md:flex-row">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 text-gray-900">
+      <MotionBackground variant="register" />
+
+      <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15 md:flex-row">
         <RegisterShowcase />
 
         {/* Right Form Panel */}
