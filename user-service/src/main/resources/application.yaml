@@ -9,7 +9,7 @@ spring:
     open-in-view: false
     hibernate.ddl-auto: validate
 
-  liquibase.change-log: classpath:db/changelog/db.changelog-master.yaml
+  liquibase.change-log: classpath:changelog/db.changelog-master.yaml
 
   data.redis:
     host: "${REDIS_HOST:localhost}"
@@ -39,8 +39,10 @@ quickbite:
     refresh-days: 7
 
   admin:
-    email: admin@quickbite.com,
+    email: admin@quickbite.com
     password: Admin@123
 
   oauth2:
     frontend-success-url: ${OAUTH2_FRONTEND_SUCCESS_URL:http://localhost:5173/oauth2/callback}
+
+#  openssl rand -base64 32     --> run this in terminal to generate a random JWT_SECRET
