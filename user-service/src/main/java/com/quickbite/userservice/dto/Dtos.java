@@ -19,6 +19,13 @@ public final class Dtos {
                                   @NotNull Role role) {
     }
 
+    /** Request used only by an authenticated ADMIN to create another ADMIN. */
+    public record AdminCreateRequest(@Email @NotBlank String email,
+                                     @Size(min = 8, max = 72) @NotBlank String password,
+                                     @NotBlank String fullName,
+                                     String phone) {
+    }
+
     public record LoginRequest(@Email @NotBlank String email,
                                @NotBlank String password) {
     }
