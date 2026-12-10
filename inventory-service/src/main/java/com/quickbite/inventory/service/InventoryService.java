@@ -1,0 +1,40 @@
+package com.quickbite.inventory.service;
+
+
+import com.quickbite.common.common.*;
+import com.quickbite.common.common.Events.*;
+
+import com.quickbite.inventory.dto.Dtos.*;
+
+
+import java.util.*;
+
+
+import org.springframework.data.domain.Pageable;
+
+
+public interface InventoryService {
+    public InventoryResponse create(CreateInventoryRequest request);
+
+    public InventoryResponse get(Long id);
+
+    public InventoryResponse update(Long id, UpdateInventoryRequest request);
+
+    public InventoryResponse adjust(Long id, int delta);
+
+    public PageResponse<InventoryResponse> byRestaurant(Long restaurantId, Pageable page);
+
+    public List<InventoryResponse> lowStock();
+
+    public UUID reserve(UUID orderId, List<ReserveLine> lines);
+
+    public void confirmForOrder(UUID orderId);
+
+    public void confirm(UUID reservationId);
+
+    public void releaseForOrder(UUID orderId);
+
+    public void release(UUID reservationId);
+
+    public void handleOrderCreated(OrderCreated event);
+}

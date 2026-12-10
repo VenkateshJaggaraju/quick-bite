@@ -10,12 +10,13 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class QuickBiteJwtAuthenticationConvertor
+public class QuickBiteJwtAuthenticationConverter
         implements Converter<Jwt, AbstractOAuth2TokenAuthenticationToken<Jwt>> {
     @Override
     public AbstractOAuth2TokenAuthenticationToken<Jwt> convert(Jwt jwt) {
         String role = jwt.getClaimAsString("role");
-        if (role == null || role.isBlank()) throw new JwtException("JWT missing role claim");
+        if (role == null || role.isBlank())
+            throw new JwtException("JWT missing role claim");
         AuthUser user = new AuthUser(Long.valueOf(jwt.getSubject()), role);
         return new QuickBiteJwtAuthenticationToken(user, jwt,
                 List.of(new SimpleGrantedAuthority("ROLE_" + role)));

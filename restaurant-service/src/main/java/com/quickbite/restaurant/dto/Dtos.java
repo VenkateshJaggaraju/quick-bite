@@ -1,0 +1,18 @@
+package com.quickbite.restaurant.dto;
+
+import com.quickbite.restaurant.model.Restaurant.Approval;
+import jakarta.validation.constraints.*;
+
+public final class Dtos {
+    private Dtos() {}
+    public record RestaurantRequest(@NotBlank String name, String cuisine, @NotBlank String address, Double latitude, Double longitude, String imageUrl, Long ownerId) {}
+    public record AvailabilityRequest(boolean open) {}
+    public record ApprovalRequest(boolean approved, String reason) {}
+    public record RestaurantResponse(Long id, Long ownerId, String name, String cuisine, String address, Double latitude, Double longitude,
+                                     String imageUrl, boolean open, Approval approvalStatus, Double distanceKm) {
+        public RestaurantResponse withDistance(double d) { return new RestaurantResponse(id, ownerId, name, cuisine, address, latitude, longitude, imageUrl, open, approvalStatus, Math.round(d * 10) / 10.0); }
+    }
+    // internal (Feign) contracts
+    public record RestaurantInfo(Long id, Long ownerId, String name, boolean open, boolean approved) {}
+    public record Location(Long id, String name, String address, Double latitude, Double longitude) {}
+}

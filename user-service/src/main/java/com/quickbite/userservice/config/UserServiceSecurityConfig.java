@@ -1,7 +1,8 @@
 package com.quickbite.userservice.config;
 
+import com.quickbite.userservice.security.OAuthLoginSuccessHandler;
+import com.quickbite.userservice.security.QuickBiteOAuth2UserService;
 import com.quickbite.userservice.security.QuickBiteUserDetailsService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,8 +25,11 @@ public class UserServiceSecurityConfig {
     private QuickBiteUserDetailsService userDetailsService;
     @Autowired
     private PasswordEncoder passwordEncoder;
-    private final OAuthLoginSuccessHandler oauthLoginSuccessHandler;
-    private final QuickBiteOAuth2UserService oauth2UserService;
+    @Autowired
+    private OAuthLoginSuccessHandler oauthLoginSuccessHandler;
+
+    @Autowired
+    private QuickBiteOAuth2UserService oauth2UserService;
 
     @Bean
     DaoAuthenticationProvider daoAuthenticationProvider() {

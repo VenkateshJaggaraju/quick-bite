@@ -1,5 +1,6 @@
 package com.quickbite.orderservice.service.impl;
 
+import com.quickbite.common.common.ApiException;
 import com.quickbite.orderservice.dto.Dtos.*;
 import com.quickbite.orderservice.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,5 +82,54 @@ public class CartServiceImpl implements CartService {
                                 items,
                                 subtotal
         );
+    }
+
+    @Override
+    public CartResponse add(Long customerId, AddCartItemRequest request) {
+        String cartKey = key(customerId);
+        String itemKey = request.menuItemId().toString();
+        List<CartItem> currentItems = ops().values(cartKey).stream().map(this::read).toList();
+
+        if (!currentItems.isEmpty() && currentItems.stream()
+                .anyMatch(item -> !item.restaurantId().equals(request.restaurantId()))) {
+            throw ApiException.conflict("A cart can contain items from only one restaurant");
+        }
+
+        CartItem existing = currentItems.stream()
+                .filter(item -> item.menuItemId().equals(request.menuItemId()))
+                .findFirst()
+                .orElse(null);
+        int quantity = request.quantity() + (existing == null ? 0 : existing.quantity());
+        if (quantity > 50) throw ApiException.badRequest("Cart item quantity cannot exceed 50");
+
+        CartItem item = new CartItem(request.restaurantId(), request.menuItemId(), request.name(),
+                request.unitPrice(), quantity);
+        ops().put(cartKey, itemKey, write(item));
+        return get(customerId);
+    }
+
+    @Override
+    public CartResponse setQuantity(Long customerId, Long menuItemId, int quantity) {
+        String cartKey = key(customerId);
+        String itemKey = menuItemId.toString();
+        String data = ops().get(cartKey, itemKey);
+        if (data == null) throw ApiException.notFound("Cart item not found");
+
+        CartItem existing = read(data);
+        CartItem updated = new CartItem(existing.restaurantId(), existing.menuItemId(),
+                existing.name(), existing.unitPrice(), quantity);
+        ops().put(cartKey, itemKey, write(updated));
+        return get(customerId);
+    }
+
+    @Override
+    public CartResponse remove(Long customerId, Long menuItemId) {
+        ops().delete(key(customerId), menuItemId.toString());
+        return get(customerId);
+    }
+
+    @Override
+    public void clear(Long customerId) {
+        redisTemplate.delete(key(customerId));
     }
 }

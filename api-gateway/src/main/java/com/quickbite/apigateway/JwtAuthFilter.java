@@ -3,7 +3,6 @@ package com.quickbite.apigateway;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -47,10 +46,10 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             try {
                 Claims claims = Jwts.parser()
-                                    .verifyWith(key)
-                                    .build()
-                                    .parseSignedClaims(authHeader.substring(7))
-                                    .getPayload();
+                        .verifyWith(key)
+                        .build()
+                        .parseSignedClaims(authHeader.substring(7))
+                        .getPayload();
 
                 builder.header("X-User-Id", claims.getSubject())
                         .header("X-User-Role", claims.get("role", String.class));
@@ -66,9 +65,9 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
         }
 
         return chain.filter(exchange.mutate()
-                                    .request(builder.build()
-                    )
-                    .build());
+                .request(builder.build()
+                )
+                .build());
     }
 
     @Override

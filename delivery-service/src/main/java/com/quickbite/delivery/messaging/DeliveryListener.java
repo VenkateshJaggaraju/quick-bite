@@ -1,0 +1,40 @@
+package com.quickbite.delivery.messaging;
+
+import com.quickbite.common.common.Events.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.quickbite.common.common.Topology;
+import com.quickbite.delivery.service.DeliveryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
+
+@Configuration
+class DeliveryRabbitConfig {
+    @Bean
+    Declarables deliveryQueues(TopicExchange exchange) {
+        Queue ready = QueueBuilder.durable("delivery.ready-for-pickup.q").build();
+        Queue cancelled = QueueBuilder.durable("delivery.order-cancelled.q").build();
+        return new Declarables(ready, cancelled, BindingBuilder.bind(ready).to(exchange).with(Topology.ORDER_READY),
+                BindingBuilder.bind(cancelled).to(exchange).with(Topology.ORDER_CANCELLED));
+    }
+}
+
+@Component
+@RequiredArgsConstructor
+class DeliveryListener {
+    @Autowired
+    private DeliveryService deliveryService;
+
+    @RabbitListener(queues = "delivery.ready-for-pickup.q")
+    void on(OrderReadyForPickup event) {
+        deliveryService.onReadyForPickup(event);
+    }
+
+    @RabbitListener(queues = "delivery.order-cancelled.q")
+    void on(OrderCancelled event) {
+        deliveryService.onOrderCancelled(event);
+    }
+}

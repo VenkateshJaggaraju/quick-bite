@@ -12,6 +12,13 @@ spring:
             allowCredentials: true
       routes:
         - {
+            id: feature,
+            uri: "lb://feature-service",
+            predicates: [
+              "Path=/api/features/**"
+            ]
+        }
+        - {
             id: user,
             uri: "lb://user-service",
             predicates: [

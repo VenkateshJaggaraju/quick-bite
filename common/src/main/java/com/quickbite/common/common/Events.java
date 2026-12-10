@@ -23,7 +23,7 @@ public final class Events {
     }
 
     public record InventoryReserved(UUID orderId,
-                                    Long reservationId){
+                                    UUID reservationId){
     }
 
     public record InventoryReservationFailed(UUID orderId,
@@ -76,7 +76,7 @@ public final class Events {
     }
 
     public record OrderCancelled(UUID orderId,
-                                 UUID customerId,
+                                 Long customerId,
                                  String reason,
                                  boolean refundRequired){
     }

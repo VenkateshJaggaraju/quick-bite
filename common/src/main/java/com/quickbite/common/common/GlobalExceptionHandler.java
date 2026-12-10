@@ -14,17 +14,26 @@ public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(ApiException.class)
-    ProblemDetail api(ApiException e) { return ProblemDetail.forStatusAndDetail(e.getStatus(), e.getMessage()); }
+    ProblemDetail api(ApiException e) {
+        return ProblemDetail
+                .forStatusAndDetail(e.getStatus(), e.getMessage());
+    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ProblemDetail invalid(MethodArgumentNotValidException e) {
-        String msg = e.getBindingResult().getFieldErrors().stream()
-            .map(f -> f.getField() + " " + f.getDefaultMessage()).reduce((a, b) -> a + "; " + b).orElse("Invalid request");
+        String msg = e.getBindingResult()
+                .getFieldErrors().stream()
+                .map(f -> f.getField() + " " + f.getDefaultMessage())
+                .reduce((a, b) -> a + "; " + b)
+                .orElse("Invalid request");
+
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, msg);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    ProblemDetail denied(AccessDeniedException e) { return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Access denied"); }
+    ProblemDetail denied(AccessDeniedException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Access denied");
+    }
 
     @ExceptionHandler(Exception.class)
     ProblemDetail other(Exception e) {

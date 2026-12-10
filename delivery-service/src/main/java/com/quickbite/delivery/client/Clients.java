@@ -1,0 +1,48 @@
+package com.quickbite.delivery.client;
+
+import com.quickbite.common.common.ApiException;
+
+import java.util.UUID;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+public final class Clients {
+    private Clients() {
+    }
+
+    public record Location(Long id, String name, String address, Double latitude, Double longitude) {
+    }
+
+    public record DeliveryDetails(UUID orderId, Long customerId, Long restaurantId, String deliveryAddress) {
+    }
+
+    @FeignClient(name = "restaurant-service", fallback = RestaurantFallback.class)
+    public interface RestaurantClient {
+        @GetMapping("/internal/restaurants/{id}/location")
+        Location location(@PathVariable Long id);
+    }
+
+    @FeignClient(name = "order-service", fallback = OrderFallback.class)
+    public interface OrderClient {
+        @GetMapping("/internal/orders/{id}/delivery-details")
+        DeliveryDetails details(@PathVariable UUID id);
+    }
+
+    @Component
+    static class RestaurantFallback implements RestaurantClient {
+        public Location location(Long id) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Restaurant service unavailable");
+        }
+    }
+
+    @Component
+    static class OrderFallback implements OrderClient {
+        public DeliveryDetails details(UUID id) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Order service unavailable");
+        }
+    }
+}

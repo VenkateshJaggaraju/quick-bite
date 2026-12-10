@@ -1,0 +1,24 @@
+package com.quickbite.restaurant.mapper;
+
+import com.quickbite.restaurant.model.Restaurant;
+import com.quickbite.restaurant.dto.Dtos.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.BeanMapping;
+
+@Mapper(componentModel = "spring")
+public interface RestaurantMapper {
+    @Mapping(target = "distanceKm", ignore = true)
+    RestaurantResponse toResponse(Restaurant r);
+
+    @Mapping(target = "id", ignore = true) @Mapping(target = "ownerId", ignore = true) @Mapping(target = "open", ignore = true)
+    @Mapping(target = "approvalStatus", ignore = true) @Mapping(target = "rejectionReason", ignore = true) @Mapping(target = "createdAt", ignore = true)
+    Restaurant toEntity(RestaurantRequest r);
+
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true) @Mapping(target = "ownerId", ignore = true) @Mapping(target = "open", ignore = true)
+    @Mapping(target = "approvalStatus", ignore = true) @Mapping(target = "rejectionReason", ignore = true) @Mapping(target = "createdAt", ignore = true)
+    void update(RestaurantRequest r, @MappingTarget Restaurant target);
+}

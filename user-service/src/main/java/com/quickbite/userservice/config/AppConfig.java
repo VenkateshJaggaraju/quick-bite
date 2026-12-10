@@ -1,5 +1,6 @@
-package com.quickbite.userservice.constants;
+package com.quickbite.userservice.config;
 
+import com.quickbite.userservice.constants.Role;
 import com.quickbite.userservice.model.Users;
 import com.quickbite.userservice.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,26 +12,23 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class AppConfig {
-
     @Bean
-    PasswordEncoder passwordEncoder(){
+    PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    CommandLineRunner seedAdmin(UserRepository userRepository,
-                                PasswordEncoder encoder,
+    CommandLineRunner seedAdmin(UserRepository repo, PasswordEncoder enc,
                                 @Value("${quickbite.admin.email}") String email,
-                                @Value("${quickbite.admin.password}") String password){
+                                @Value("${quickbite.admin.password}") String pw) {
         return args -> {
-            if (!userRepository.existsByEmailIgnoreCase(email)) {
-
-                Users user = new Users();
-                user.setEmail(email);
-                user.setPasswordHash(encoder.encode(password));
-                user.setFullName("Platform Admin");
-                user.setRole(Role.ADMIN);
-                userRepository.save(user);
+            if (!repo.existsByEmailIgnoreCase(email)) {
+                Users u = new Users();
+                u.setEmail(email);
+                u.setPasswordHash(enc.encode(pw));
+                u.setFullName("Platform Admin");
+                u.setRole(Role.ADMIN);
+                repo.save(u);
             }
         };
     }

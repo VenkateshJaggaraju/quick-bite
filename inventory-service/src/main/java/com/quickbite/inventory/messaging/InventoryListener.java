@@ -1,0 +1,35 @@
+package com.quickbite.inventory.messaging;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import com.quickbite.common.common.Events;
+import com.quickbite.common.common.Topology;
+import com.quickbite.inventory.service.InventoryService;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
+
+@Configuration
+class InventoryRabbitConfig {
+    @Bean Declarables inventoryQueues(TopicExchange ex) {
+        List<Declarable> d = new ArrayList<>();
+        for (String[] p : new String[][]{{"inventory.order-created.q", Topology.ORDER_CREATED}, {"inventory.order-cancelled.q", Topology.ORDER_CANCELLED},
+                                          {"inventory.payment-successful.q", Topology.PAYMENT_SUCCESS}}) {
+            Queue q = QueueBuilder.durable(p[0]).build(); d.add(q); d.add(BindingBuilder.bind(q).to(ex).with(p[1]));
+        }
+        return new Declarables(d);
+    }
+}
+
+@Component @RequiredArgsConstructor
+class InventoryListener {
+    @Autowired
+    private InventoryService inventory;
+    @RabbitListener(queues = "inventory.order-created.q") void on(Events.OrderCreated e) { inventory.handleOrderCreated(e); }
+    @RabbitListener(queues = "inventory.order-cancelled.q") void on(Events.OrderCancelled e) { inventory.releaseForOrder(e.orderId()); }
+    @RabbitListener(queues = "inventory.payment-successful.q") void on(Events.PaymentSuccessful e) { inventory.confirmForOrder(e.orderId()); }
+}
