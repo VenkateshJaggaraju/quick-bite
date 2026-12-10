@@ -11,6 +11,7 @@ public final class Dtos {
     public record MenuItemRequest(@NotBlank String name, String description, @NotNull @PositiveOrZero BigDecimal price, Long categoryId, String imageUrl) {}
     public record AvailabilityRequest(boolean available) {}
     public record PriceRequest(@NotNull @PositiveOrZero BigDecimal price) {}
+    public record MenuSearchRequest(String q, Long restaurantId, Boolean available, BigDecimal maxPrice) {}
     public record MenuItemResponse(Long id, Long restaurantId, String name, String description, BigDecimal price, boolean available, String category, String imageUrl) {}
     public record ValidateRequest(Long restaurantId, List<Long> menuItemIds) {}
     public record ValidatedItem(Long menuItemId, String name, BigDecimal price, boolean available) {}

@@ -45,6 +45,9 @@ public final class Dtos {
     public record CancelRequest(String reason){
     }
 
+    public record OrderSearchRequest(OrderStatus status){
+    }
+
     public record OrderItemResponse(Long menuItemId,
                                     String name,
                                     BigDecimal unitPrice,

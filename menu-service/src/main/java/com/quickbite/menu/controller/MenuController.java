@@ -7,11 +7,9 @@ import com.quickbite.menu.dto.Dtos.*;
 import com.quickbite.menu.service.MenuService;
 import jakarta.validation.Valid;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -48,11 +46,9 @@ public class MenuController {
         return menuService.menu(restaurantId);
     }
 
-    @GetMapping("/api/menu-items/search")
-    public PageResponse<MenuItemResponse> search(@RequestParam(required = false) String q, @RequestParam(required = false) Long restaurantId,
-                                                 @RequestParam(required = false) Boolean available,
-                                                 @RequestParam(required = false) BigDecimal maxPrice, @PageableDefault(size = 20, sort = "name") Pageable page) {
-        return menuService.search(q, restaurantId, available, maxPrice, page);
+    @PostMapping("/api/menu-items/search")
+    public PageResponse<MenuItemResponse> search(@RequestBody MenuSearchRequest request, Pageable pageable) {
+        return menuService.search(request.q(), request.restaurantId(), request.available(), request.maxPrice(), pageable);
     }
 
     @GetMapping("/api/menu-items/{id}")

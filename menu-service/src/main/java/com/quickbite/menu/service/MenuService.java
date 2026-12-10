@@ -26,7 +26,7 @@ public interface MenuService {
 
     public List<MenuItemResponse> menu(Long restaurantId);
 
-    public PageResponse<MenuItemResponse> search(String q, Long restaurantId, Boolean available, BigDecimal maxPrice, Pageable page);
+    public PageResponse<MenuItemResponse> search(String q, Long restaurantId, Boolean available, BigDecimal maxPrice, Pageable pageable);
 
     public List<ValidatedItem> validate(ValidateRequest request);
 }

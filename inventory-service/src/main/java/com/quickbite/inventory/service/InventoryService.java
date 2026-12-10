@@ -22,7 +22,7 @@ public interface InventoryService {
 
     public InventoryResponse adjust(Long id, int delta);
 
-    public PageResponse<InventoryResponse> byRestaurant(Long restaurantId, Pageable page);
+    public PageResponse<InventoryResponse> byRestaurant(Long restaurantId, Pageable pageable);
 
     public List<InventoryResponse> lowStock();
 

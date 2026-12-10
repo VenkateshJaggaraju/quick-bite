@@ -1,6 +1,7 @@
 package com.quickbite.menu.service.impl;
 
 import com.quickbite.menu.service.MenuService;
+import com.quickbite.menu.specification.MenuSpecs;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickbite.common.common.*;
 import com.quickbite.menu.client.RestaurantClient;
@@ -116,8 +117,8 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<MenuItemResponse> search(String q, Long restaurantId, Boolean available, BigDecimal maxPrice, Pageable page) {
-        return PageResponse.of(menuItemRepository.findAll(MenuSpecs.search(q, restaurantId, available, maxPrice), page).map(menuMapper::toResponse));
+    public PageResponse<MenuItemResponse> search(String q, Long restaurantId, Boolean available, BigDecimal maxPrice, Pageable pageable) {
+        return PageResponse.of(menuItemRepository.findAll(MenuSpecs.search(q, restaurantId, available, maxPrice), pageable).map(menuMapper::toResponse));
     }
 
     /**

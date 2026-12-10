@@ -13,12 +13,20 @@ public interface RestaurantMapper {
     @Mapping(target = "distanceKm", ignore = true)
     RestaurantResponse toResponse(Restaurant r);
 
-    @Mapping(target = "id", ignore = true) @Mapping(target = "ownerId", ignore = true) @Mapping(target = "open", ignore = true)
-    @Mapping(target = "approvalStatus", ignore = true) @Mapping(target = "rejectionReason", ignore = true) @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "ownerId", ignore = true)
+    @Mapping(target = "open", ignore = true)
+    @Mapping(target = "approvalStatus", ignore = true)
+    @Mapping(target = "rejectionReason", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     Restaurant toEntity(RestaurantRequest r);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    @Mapping(target = "id", ignore = true) @Mapping(target = "ownerId", ignore = true) @Mapping(target = "open", ignore = true)
-    @Mapping(target = "approvalStatus", ignore = true) @Mapping(target = "rejectionReason", ignore = true) @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "ownerId", ignore = true)
+    @Mapping(target = "open", ignore = true)
+    @Mapping(target = "approvalStatus", ignore = true)
+    @Mapping(target = "rejectionReason", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     void update(RestaurantRequest r, @MappingTarget Restaurant target);
 }

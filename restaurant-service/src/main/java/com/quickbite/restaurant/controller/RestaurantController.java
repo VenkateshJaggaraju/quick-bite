@@ -10,81 +10,79 @@ import jakarta.validation.Valid;
 
 import java.util.List;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequiredArgsConstructor
 public class RestaurantController {
     @Autowired
-    private RestaurantService svc;
+    private RestaurantService restaurantService;
 
     @PostMapping("/api/restaurants")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('RESTAURANT_OWNER','ADMIN')")
-    public RestaurantResponse register(@AuthenticationPrincipal AuthUser u, @Valid @RequestBody RestaurantRequest r) {
-        return svc.register(u, r);
+    public RestaurantResponse register(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody RestaurantRequest request) {
+        return restaurantService.register(user, request);
     }
 
-    @GetMapping("/api/restaurants")
-    public PageResponse<RestaurantResponse> list(@AuthenticationPrincipal AuthUser u, @RequestParam(required = false) Approval approval,
-                                                 @RequestParam(required = false) Boolean open, @PageableDefault(size = 20, sort = "name") Pageable p) {
-        return svc.search(u, null, null, open, approval, p);
+    @PostMapping("/api/restaurants/filter")
+    public PageResponse<RestaurantResponse> list(@AuthenticationPrincipal AuthUser user, @RequestBody(required = false) RestaurantSearchRequest request, Pageable pageable) {
+        RestaurantSearchRequest filters = request == null ? new RestaurantSearchRequest(null, null, null, null) : request;
+        return restaurantService.search(user, filters.q(), filters.cuisine(), filters.open(), filters.approval(), pageable);
     }
 
-    @GetMapping("/api/restaurants/search")
-    public PageResponse<RestaurantResponse> search(@AuthenticationPrincipal AuthUser u, @RequestParam(required = false) String q, @RequestParam(required = false) String cuisine,
-                                                   @RequestParam(required = false) Boolean open, @PageableDefault(size = 20, sort = "name") Pageable p) {
-        return svc.search(u, q, cuisine, open, null, p);
+    @PostMapping("/api/restaurants/search")
+    public PageResponse<RestaurantResponse> search(@AuthenticationPrincipal AuthUser user, @RequestBody RestaurantSearchRequest request, Pageable pageable) {
+        return restaurantService.search(user, request.q(), request.cuisine(), request.open(), request.approval(), pageable);
     }
 
-    @GetMapping("/api/restaurants/nearby")
-    public List<RestaurantResponse> nearby(@RequestParam double lat, @RequestParam double lng, @RequestParam(defaultValue = "5") double radiusKm, @RequestParam(defaultValue = "20") int limit) {
-        return svc.nearby(lat, lng, Math.min(radiusKm, 50), Math.min(limit, 50));
+    @PostMapping("/api/restaurants/nearby")
+    public List<RestaurantResponse> nearby(@Valid @RequestBody NearbyRequest request) {
+        double radiusKm = request.radiusKm() == null ? 5 : request.radiusKm();
+        int limit = request.limit() == null ? 20 : request.limit();
+        return restaurantService.nearby(request.lat(), request.lng(), Math.min(radiusKm, 50), Math.min(limit, 50));
     }
 
     @GetMapping("/api/restaurants/owner/me")
     @PreAuthorize("hasRole('RESTAURANT_OWNER')")
-    public List<RestaurantResponse> mine(@AuthenticationPrincipal AuthUser u) {
-        return svc.mine(u.id());
+    public List<RestaurantResponse> mine(@AuthenticationPrincipal AuthUser user) {
+        return restaurantService.mine(user.id());
     }
 
     @GetMapping("/api/restaurants/{id}")
     public RestaurantResponse get(@PathVariable Long id) {
-        return svc.get(id);
+        return restaurantService.get(id);
     }
 
     @PutMapping("/api/restaurants/{id}")
     @PreAuthorize("hasAnyRole('RESTAURANT_OWNER','ADMIN')")
-    public RestaurantResponse update(@AuthenticationPrincipal AuthUser u, @PathVariable Long id, @Valid @RequestBody RestaurantRequest r) {
-        return svc.update(u, id, r);
+    public RestaurantResponse update(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @Valid @RequestBody RestaurantRequest request) {
+        return restaurantService.update(user, id, request);
     }
 
     @PatchMapping("/api/restaurants/{id}/availability")
     @PreAuthorize("hasRole('RESTAURANT_OWNER')")
-    public RestaurantResponse availability(@AuthenticationPrincipal AuthUser u, @PathVariable Long id, @RequestBody AvailabilityRequest r) {
-        return svc.setOpen(u, id, r.open());
+    public RestaurantResponse availability(@AuthenticationPrincipal AuthUser user, @PathVariable Long id, @RequestBody AvailabilityRequest request) {
+        return restaurantService.setOpen(user, id, request.open());
     }
 
     @PatchMapping("/api/restaurants/{id}/approval")
     @PreAuthorize("hasRole('ADMIN')")
-    public RestaurantResponse approval(@PathVariable Long id, @RequestBody ApprovalRequest r) {
-        return svc.review(id, r.approved(), r.reason());
+    public RestaurantResponse approval(@PathVariable Long id, @RequestBody ApprovalRequest request) {
+        return restaurantService.review(id, request.approved(), request.reason());
     }
 
     // ---- internal (Feign) ----
     @GetMapping("/internal/restaurants/{id}")
     public RestaurantInfo info(@PathVariable Long id) {
-        return svc.info(id);
+        return restaurantService.info(id);
     }
 
     @GetMapping("/internal/restaurants/{id}/location")
     public Location location(@PathVariable Long id) {
-        return svc.location(id);
+        return restaurantService.location(id);
     }
 }

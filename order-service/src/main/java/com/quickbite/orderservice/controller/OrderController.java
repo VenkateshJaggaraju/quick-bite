@@ -8,7 +8,6 @@ import com.quickbite.orderservice.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -17,57 +16,53 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/orders")
 public class OrderController {
     @Autowired
-    private OrderService orders;
+    private OrderService orderService;
 
-    @PostMapping
+    @PostMapping("/api/orders")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('CUSTOMER')")
     public OrderResponse place(@AuthenticationPrincipal AuthUser user,
                                @Valid @RequestBody PlaceOrderRequest request) {
-        return orders.place(user.id(), request);
+        return orderService.place(user.id(), request);
     }
 
-    @GetMapping
+    @PostMapping("/api/orders/search")
     @PreAuthorize("hasRole('CUSTOMER')")
-    public PageResponse<OrderResponse> mine(@AuthenticationPrincipal AuthUser user, @RequestParam(required = false) OrderStatus status,
-                                            @PageableDefault(size = 10, sort = "createdAt", direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable pageable) {
-        return orders.mine(user.id(), status, pageable);
+    public PageResponse<OrderResponse> mine(@AuthenticationPrincipal AuthUser user, @RequestBody(required = false) OrderSearchRequest request, Pageable pageable) {
+        return orderService.mine(user.id(), request == null ? null : request.status(), pageable);
     }
 
-    @GetMapping("/{orderId}")
+    @GetMapping("/api/orders/{orderId}")
     @PreAuthorize("isAuthenticated()")
     public OrderResponse get(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId) {
-        return orders.get(user, orderId);
+        return orderService.get(user, orderId);
     }
 
-    @GetMapping("/{orderId}/status")
+    @GetMapping("/api/orders/{orderId}/status")
     @PreAuthorize("isAuthenticated()")
     public StatusResponse status(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId) {
-        return orders.status(user, orderId);
+        return orderService.status(user, orderId);
     }
 
-    @GetMapping("/{orderId}/tracking")
+    @GetMapping("/api/orders/{orderId}/tracking")
     @PreAuthorize("isAuthenticated()")
     public TrackingResponse tracking(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId) {
-        return orders.tracking(user, orderId);
+        return orderService.tracking(user, orderId);
     }
 
-    @PostMapping("/{orderId}/cancel")
+    @PostMapping("/api/orders/{orderId}/cancel")
     @PreAuthorize("hasAnyRole('CUSTOMER','ADMIN')")
     public OrderResponse cancel(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId, @RequestBody(required = false) CancelRequest request) {
-        return orders.cancel(user, orderId, request == null ? null : request.reason());
+        return orderService.cancel(user, orderId, request == null ? null : request.reason());
     }
 
-    @GetMapping("/restaurant/{restaurantId}")
+    @PostMapping("/api/orders/restaurant/{restaurantId}/search")
     @PreAuthorize("hasAnyRole('RESTAURANT_OWNER','ADMIN')")
     public PageResponse<OrderResponse> forRestaurant(@AuthenticationPrincipal AuthUser user, @PathVariable Long restaurantId,
-                                                     @RequestParam(required = false) OrderStatus status,
-                                                     @PageableDefault(size = 20, sort = "createdAt",
-                                                             direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable pageable) {
-        return orders.forRestaurant(user, restaurantId, status, pageable);
+                                                     @RequestBody(required = false) OrderSearchRequest request, Pageable pageable) {
+        return orderService.forRestaurant(user, restaurantId, request == null ? null : request.status(), pageable);
     }
 
     /**
@@ -75,13 +70,13 @@ public class OrderController {
      */
     @GetMapping("/internal/orders/{orderId}/delivery-details")
     public DeliveryDetails deliveryDetails(@PathVariable UUID orderId) {
-        return orders.deliveryDetails(orderId);
+        return orderService.deliveryDetails(orderId);
     }
 
-    @PatchMapping("/{orderId}/status")
+    @PatchMapping("/api/orders/{orderId}/status")
     @PreAuthorize("hasAnyRole('RESTAURANT_OWNER','ADMIN')")
     public OrderResponse updateStatus(@AuthenticationPrincipal AuthUser user, @PathVariable UUID orderId,
                                       @Valid @RequestBody StatusUpdateRequest request) {
-        return orders.updateStatus(user, orderId, request);
+        return orderService.updateStatus(user, orderId, request);
     }
 }

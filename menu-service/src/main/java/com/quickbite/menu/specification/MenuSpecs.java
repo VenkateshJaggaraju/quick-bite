@@ -1,4 +1,4 @@
-package com.quickbite.menu.repo;
+package com.quickbite.menu.specification;
 
 import com.quickbite.menu.model.MenuItem;
 import jakarta.persistence.criteria.Predicate;

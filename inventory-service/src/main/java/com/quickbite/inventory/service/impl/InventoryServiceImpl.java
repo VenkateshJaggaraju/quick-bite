@@ -64,9 +64,9 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<InventoryResponse> byRestaurant(Long restaurantId, Pageable page) {
+    public PageResponse<InventoryResponse> byRestaurant(Long restaurantId, Pageable pageable) {
         Specification<InventoryItem> specification = (root, query, criteriaBuilder) -> criteriaBuilder.equal(root.get("restaurantId"), restaurantId);
-        return PageResponse.of(inventoryRepository.findAll(specification, page).map(inventoryMapper::toResponse));
+        return PageResponse.of(inventoryRepository.findAll(specification, pageable).map(inventoryMapper::toResponse));
     }
 
     @Transactional(readOnly = true)

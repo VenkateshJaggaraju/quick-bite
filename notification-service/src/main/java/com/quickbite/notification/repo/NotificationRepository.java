@@ -9,7 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 public interface NotificationRepository extends MongoRepository<Notification, String> {
-    Page<Notification> findByUserId(Long userId, Pageable page);
+    Page<Notification> findByUserId(Long userId, Pageable pageable);
 
     Optional<Notification> findByIdAndUserId(String id, Long userId);
 

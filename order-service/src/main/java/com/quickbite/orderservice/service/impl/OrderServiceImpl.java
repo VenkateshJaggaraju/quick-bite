@@ -19,7 +19,7 @@ import com.quickbite.orderservice.model.OrderItem;
 import com.quickbite.orderservice.model.OrderStatusHistory;
 import com.quickbite.orderservice.repo.HistoryRepository;
 import com.quickbite.orderservice.repo.OrderRepository;
-import com.quickbite.orderservice.repo.OrderSpecs;
+import com.quickbite.orderservice.specification.OrderSpecs;
 import com.quickbite.orderservice.service.CartService;
 import com.quickbite.orderservice.service.OrderService;
 import lombok.extern.slf4j.Slf4j;

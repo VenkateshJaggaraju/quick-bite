@@ -13,8 +13,6 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Map;
 
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -34,8 +32,8 @@ public class NotificationController {
     @GetMapping("/api/notifications")
     @PreAuthorize("isAuthenticated()")
     public PageResponse<NotificationResponse> list(@AuthenticationPrincipal AuthUser user,
-                                                   @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable page) {
-        return notificationService.list(user.id(), page);
+                                                   Pageable pageable) {
+        return notificationService.list(user.id(), pageable);
     }
 
     @GetMapping("/api/notifications/unread-count")

@@ -1,7 +1,7 @@
 package com.quickbite.payment.messaging;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import com.quickbite.common.common.Events;
+import com.quickbite.common.common.Events.*;
 import com.quickbite.common.common.Topology;
 import com.quickbite.payment.service.PaymentService;
 import lombok.RequiredArgsConstructor;
@@ -13,16 +13,21 @@ import org.springframework.stereotype.Component;
 
 @Configuration
 class PaymentRabbitConfig {
-    @Bean Declarables paymentQueues(TopicExchange ex) {
-        Queue q = QueueBuilder.durable("payment.order-cancelled.q").build();
-        return new Declarables(q, BindingBuilder.bind(q).to(ex).with(Topology.ORDER_CANCELLED));
+    @Bean
+    Declarables paymentQueues(TopicExchange exchange) {
+        Queue queue = QueueBuilder.durable("payment.order-cancelled.q").build();
+        return new Declarables(queue, BindingBuilder.bind(queue).to(exchange).with(Topology.ORDER_CANCELLED));
     }
 }
 
-@Component @RequiredArgsConstructor
+@Component
+@RequiredArgsConstructor
 class PaymentListener {
     @Autowired
-    private PaymentService payments;
+    private PaymentService paymentService;
+
     @RabbitListener(queues = "payment.order-cancelled.q")
-    void on(Events.OrderCancelled e) { if (e.refundRequired()) payments.refundForOrder(e.orderId()); }
+    void on(OrderCancelled event) {
+        if (event.refundRequired()) paymentService.refundForOrder(event.orderId());
+    }
 }

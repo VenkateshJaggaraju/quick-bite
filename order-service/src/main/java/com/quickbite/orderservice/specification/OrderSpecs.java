@@ -1,4 +1,4 @@
-package com.quickbite.orderservice.repo;
+package com.quickbite.orderservice.specification;
 
 import com.quickbite.orderservice.constant.OrderStatus;
 import com.quickbite.orderservice.model.Order;
