@@ -17,6 +17,10 @@ export const MotionBackground = ({
 }: MotionBackgroundProps) => {
   const [videoFailed, setVideoFailed] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const variantClass =
+    variant === 'register'
+      ? 'qb-motion-bg--register'
+      : 'qb-motion-bg--login'
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -31,9 +35,7 @@ export const MotionBackground = ({
   return (
     <div
       aria-hidden="true"
-      className={`qb-motion-bg ${
-        variant === 'register' ? 'qb-motion-bg--register' : 'qb-motion-bg--login'
-      }`}
+      className={`qb-motion-bg ${variantClass}`}
     >
       {showVideo && (
         <video

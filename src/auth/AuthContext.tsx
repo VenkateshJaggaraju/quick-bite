@@ -3,10 +3,11 @@ import type { ReactNode } from 'react'
 import { api, tokens } from '../api/client'
 import type { AuthResponse, Role, User } from '../types'
 
-interface Ctx {
+interface AuthContextValue {
   user: User | null
+  completeOAuth: (auth: AuthResponse) => User
   login: (email: string, password: string) => Promise<User>
-  register: (b: {
+  register: (input: {
     email: string
     password: string
     fullName: string
@@ -16,71 +17,58 @@ interface Ctx {
   logout: () => Promise<void>
 }
 
-const AuthCtx = createContext<Ctx>(null!)
+const AuthContext = createContext<AuthContextValue>(null!)
 
-export const useAuth = () => useContext(AuthCtx)
+export const useAuth = () => useContext(AuthContext)
 
 export const homeFor = (role: Role): string => {
   switch (role) {
     case 'CUSTOMER':
-      return '/customer'
+      return '/'
     case 'RESTAURANT_OWNER':
-      return '/owner'
+      return '/restaurant'
     case 'DELIVERY_PARTNER':
       return '/delivery'
     case 'ADMIN':
       return '/admin'
-    default:
-      return '/login'
   }
 }
 
-export function AuthProvider({
-  children,
-}: {
-  children: ReactNode
-}) {
-  const [user, setUser] = useState<User | null>(
-    tokens.get()?.user ?? null,
-  )
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(tokens.get()?.user ?? null)
 
-  const accept = (a: AuthResponse) => {
-    tokens.set(a)
-    setUser(a.user)
-    return a.user
+  const acceptAuth = (auth: AuthResponse) => {
+    tokens.set(auth)
+    setUser(auth.user)
+    return auth.user
   }
 
-  const value: Ctx = {
+  const value: AuthContextValue = {
     user,
+    completeOAuth: acceptAuth,
 
-    login: async (email, password) =>
-      accept(
-        (
-          await api.post<AuthResponse>(
-            '/api/auth/login',
-            { email, password },
-          )
-        ).data,
-      ),
+    login: async (email, password) => {
+      const response = await api.post<AuthResponse>('/api/auth/login', {
+        email,
+        password,
+      })
+      return acceptAuth(response.data)
+    },
 
-    register: async (b) =>
-      accept(
-        (
-          await api.post<AuthResponse>(
-            '/api/auth/register',
-            b,
-          )
-        ).data,
-      ),
+    register: async (input) => {
+      const response = await api.post<AuthResponse>(
+        '/api/auth/register',
+        input,
+      )
+      return acceptAuth(response.data)
+    },
 
     logout: async () => {
-      const t = tokens.get()
+      const auth = tokens.get()
 
-      if (t) {
+      if (auth) {
         await api
-          .post('/api/auth/logout', {
-            refreshToken: t.refreshToken,
-          })
+          .post('/api/auth/logout', { refreshToken: auth.refreshToken })
           .catch(() => {})
       }
 
@@ -89,9 +77,5 @@ export function AuthProvider({
     },
   }
 
-  return (
-    <AuthCtx.Provider value={value}>
-      {children}
-    </AuthCtx.Provider>
-  )
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

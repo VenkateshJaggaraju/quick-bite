@@ -1,46 +1,86 @@
-import axios, { AxiosError } from 'axios'
-import type { InternalAxiosRequestConfig } from 'axios'
+import axios from 'axios'
+import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import type { AuthResponse } from '../types'
 
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080' })
-
-const KEY = 'qb.auth'
-export const tokens = {
-  get: (): AuthResponse | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null') } catch { return null } },
-  set: (a: AuthResponse | null) => (a ? localStorage.setItem(KEY, JSON.stringify(a)) : localStorage.removeItem(KEY)),
-}
-
-api.interceptors.request.use((cfg) => {
-  const t = tokens.get()?.accessToken
-  if (t) cfg.headers.Authorization = `Bearer ${t}`
-  return cfg
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080',
 })
 
-// One in-flight refresh shared by all 401's.
-let refreshing: Promise<AuthResponse> | null = null
-api.interceptors.response.use(undefined, async (err: AxiosError) => {
-  const original = err.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined
-  const current = tokens.get()
-  if (err.response?.status === 401 && original && !original._retry && current && !original.url?.includes('/api/auth/')) {
-    original._retry = true
+const AUTH_STORAGE_KEY = 'qb.auth'
+
+export const tokens = {
+  get: (): AuthResponse | null => {
     try {
-      refreshing ??= axios.post<AuthResponse>(`${api.defaults.baseURL}/api/auth/refresh-token`, { refreshToken: current.refreshToken })
-        .then((r) => r.data).finally(() => { refreshing = null })
-      const next = await refreshing
-      tokens.set(next)
-      return api(original)
+      return JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) ?? 'null')
+    } catch {
+      return null
+    }
+  },
+
+  set: (auth: AuthResponse | null) => {
+    if (auth) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth))
+    } else {
+      localStorage.removeItem(AUTH_STORAGE_KEY)
+    }
+  },
+}
+
+api.interceptors.request.use((config) => {
+  const accessToken = tokens.get()?.accessToken
+
+  if (accessToken) {
+    config.headers.Authorization = `Bearer ${accessToken}`
+  }
+
+  return config
+})
+
+// Share one in-flight refresh request between concurrent 401 responses.
+let refreshing: Promise<AuthResponse> | null = null
+
+api.interceptors.response.use(undefined, async (error: AxiosError) => {
+  const originalRequest = error.config as
+    | (InternalAxiosRequestConfig & { _retry?: boolean })
+    | undefined
+  const currentAuth = tokens.get()
+  const canRefresh =
+    error.response?.status === 401 &&
+    originalRequest &&
+    !originalRequest._retry &&
+    currentAuth &&
+    !originalRequest.url?.includes('/api/auth/')
+
+  if (canRefresh && originalRequest && currentAuth) {
+    originalRequest._retry = true
+
+    try {
+      refreshing ??= axios
+        .post<AuthResponse>(
+          `${api.defaults.baseURL}/api/auth/refresh-token`,
+          { refreshToken: currentAuth.refreshToken },
+        )
+        .then((response) => response.data)
+        .finally(() => {
+          refreshing = null
+        })
+
+      const nextAuth = await refreshing
+      tokens.set(nextAuth)
+      return api(originalRequest)
     } catch {
       tokens.set(null)
       window.location.href = '/login'
     }
   }
-  return Promise.reject(err)
+
+  return Promise.reject(error)
 })
 
-export const errorMessage = (err: unknown): string => {
-  if (err instanceof Error) {
-    return err.message
+export const errorMessage = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message
   }
 
   return 'Something went wrong. Please try again.'
-};
+}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
-import { errorMessage } from '../api/client'
+import { api, errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
 import { MotionBackground } from '../components/MotionBackground'
@@ -10,6 +10,36 @@ import { MotionBackground } from '../components/MotionBackground'
 import '../styles/auth.css'
 import '../styles/login.css'
 import '../styles/register.css'
+
+const LOGIN_INPUT_CLASS = [
+  'w-full rounded border border-gray-200 bg-gray-100',
+                    'py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400',
+                    'focus:border-amber-400 focus:bg-white focus:outline-none',
+].join(' ')
+
+const REGISTER_INPUT_CLASS = [
+  'w-full rounded-md border border-gray-200 bg-gray-100',
+                    'px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400',
+                    'outline-none transition focus:border-orange-500 focus:bg-white',
+                    'focus:ring-2 focus:ring-orange-100',
+].join(' ')
+
+const OAUTH_BUTTON_CLASS = [
+  'flex w-full items-center justify-center gap-2.5 rounded',
+                    'border border-gray-300 bg-white py-2.5 px-4 text-xs font-medium',
+                    'text-gray-700 transition hover:bg-gray-50 cursor-pointer',
+].join(' ')
+
+const REGISTER_OAUTH_BUTTON_CLASS = [
+  'flex w-full items-center justify-center gap-2.5 rounded-md',
+                    'border border-gray-200 bg-white py-2.5 px-4 text-xs font-medium',
+                    'text-gray-700 transition hover:bg-gray-50 cursor-pointer',
+].join(' ')
+
+const beginOAuth = (provider: 'google' | 'github') => {
+  const baseUrl = (api.defaults.baseURL ?? window.location.origin).replace(/\/$/, '')
+  window.location.assign(`${baseUrl}/oauth2/authorization/${provider}`)
+}
 
 const SLIDES = [
   {
@@ -34,7 +64,9 @@ function FoodShowcase() {
   const current = SLIDES[activeSlide]
 
   return (
-    <div className="relative flex flex-col items-center justify-between bg-gradient-to-b from-amber-400 via-amber-500 to-orange-500 px-8 py-10 text-white md:w-1/2">
+    <div
+      className="relative flex flex-col items-center justify-between bg-gradient-to-b from-amber-400 via-amber-500 to-orange-500 px-8 py-10 text-white md:w-1/2"
+    >
       <svg
         aria-hidden="true"
         viewBox="0 0 320 240"
@@ -105,9 +137,8 @@ function FoodShowcase() {
               type="button"
               onClick={() => setActiveSlide(idx)}
               aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                idx === activeSlide ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
-              }`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === activeSlide ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
+                }`}
             />
           ))}
         </div>
@@ -271,7 +302,7 @@ export const Login = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded border border-gray-200 bg-gray-100 py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+                className={LOGIN_INPUT_CLASS}
               />
               <span
                 aria-hidden="true"
@@ -296,7 +327,7 @@ export const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full rounded border border-gray-200 bg-gray-100 py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none"
+                className={LOGIN_INPUT_CLASS}
               />
               <button
                 type="button"
@@ -344,10 +375,8 @@ export const Login = () => {
 
             <button
               type="button"
-              onClick={() =>
-                setErr('Google sign-in is not configured yet. Please sign in with your email and password.')
-              }
-              className="flex w-full items-center justify-center gap-2.5 rounded border border-gray-300 bg-white py-2.5 px-4 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer"
+              onClick={() => beginOAuth('google')}
+              className={OAUTH_BUTTON_CLASS}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -368,6 +397,24 @@ export const Login = () => {
                 />
               </svg>
               <span>Sign in Google</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => beginOAuth('github')}
+              className={OAUTH_BUTTON_CLASS}
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d={[
+                    'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24',
+                    '-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-',
+                    '1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3',
+                    '.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.7',
+                    '8 1.15 3 0 4.28-2.61 5.23-5.1 5.5.4.35.76 1.03.76 2.08V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z',
+                  ].join('')}
+                />
+              </svg>
+              <span>Sign in with GitHub</span>
             </button>
           </form>
 
@@ -452,7 +499,7 @@ export const Register = () => {
                 value={f.fullName}
                 onChange={(e) => setF({ ...f, fullName: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className={REGISTER_INPUT_CLASS}
               />
             </div>
 
@@ -472,7 +519,7 @@ export const Register = () => {
                 value={f.email}
                 onChange={(e) => setF({ ...f, email: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className={REGISTER_INPUT_CLASS}
               />
             </div>
 
@@ -491,7 +538,7 @@ export const Register = () => {
                 autoComplete="tel"
                 value={f.phone}
                 onChange={(e) => setF({ ...f, phone: e.target.value })}
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className={REGISTER_INPUT_CLASS}
               />
             </div>
 
@@ -512,7 +559,7 @@ export const Register = () => {
                 value={f.password}
                 onChange={(e) => setF({ ...f, password: e.target.value })}
                 required
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100"
+                className={REGISTER_INPUT_CLASS}
               />
             </div>
 
@@ -580,7 +627,7 @@ export const Register = () => {
               onClick={() =>
                 setErr('Google sign-up is not configured yet. Please fill in your details to register.')
               }
-              className="flex w-full items-center justify-center gap-2.5 rounded-md border border-gray-200 bg-white py-2.5 px-4 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer"
+              className={REGISTER_OAUTH_BUTTON_CLASS}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
