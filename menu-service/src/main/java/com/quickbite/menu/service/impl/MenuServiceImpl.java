@@ -3,6 +3,9 @@ package com.quickbite.menu.service.impl;
 import com.quickbite.menu.service.MenuService;
 import com.quickbite.menu.specification.MenuSpecs;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import com.quickbite.common.common.*;
 import com.quickbite.menu.client.RestaurantClient;
 import com.quickbite.menu.model.*;
@@ -42,6 +45,10 @@ public class MenuServiceImpl implements MenuService {
         return menuItemRepository.findById(id).orElseThrow(() -> ApiException.notFound("Menu item not found"));
     }
 
+    @Caching(evict = {
+        @CacheEvict(cacheNames = "menuCategories", key = "#restaurantId"),
+        @CacheEvict(cacheNames = "restaurantMenus", key = "#restaurantId")
+    })
     public CategoryResponse createCategory(AuthUser user, Long restaurantId, CategoryRequest request) {
         assertOwner(user, restaurantId);
         if (categoryRepository.existsByRestaurantIdAndNameIgnoreCase(restaurantId, request.name()))
@@ -54,10 +61,12 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "menuCategories", key = "#restaurantId")
     public List<CategoryResponse> listCategories(Long restaurantId) {
         return categoryRepository.findByRestaurantIdOrderBySortOrderAscNameAsc(restaurantId).stream().map(menuMapper::toResponse).toList();
     }
 
+    @CacheEvict(cacheNames = "restaurantMenus", key = "#restaurantId")
     public MenuItemResponse addItem(AuthUser user, Long restaurantId, MenuItemRequest request) {
         assertOwner(user, restaurantId);
         MenuItem item = new MenuItem();
@@ -66,6 +75,10 @@ public class MenuServiceImpl implements MenuService {
         return menuMapper.toResponse(menuItemRepository.save(item));
     }
 
+    @Caching(evict = {
+        @CacheEvict(cacheNames = "menuItems", key = "#id"),
+        @CacheEvict(cacheNames = "restaurantMenus", allEntries = true)
+    })
     public MenuItemResponse update(AuthUser user, Long id, MenuItemRequest request) {
         MenuItem item = findItem(id);
         assertOwner(user, item.getRestaurantId());
@@ -73,12 +86,20 @@ public class MenuServiceImpl implements MenuService {
         return menuMapper.toResponse(item);
     }
 
+    @Caching(evict = {
+        @CacheEvict(cacheNames = "menuItems", key = "#id"),
+        @CacheEvict(cacheNames = "restaurantMenus", allEntries = true)
+    })
     public void delete(AuthUser user, Long id) {
         MenuItem item = findItem(id);
         assertOwner(user, item.getRestaurantId());
         menuItemRepository.delete(item);
     }
 
+    @Caching(evict = {
+        @CacheEvict(cacheNames = "menuItems", key = "#id"),
+        @CacheEvict(cacheNames = "restaurantMenus", allEntries = true)
+    })
     public MenuItemResponse setAvailability(AuthUser user, Long id, boolean available) {
         MenuItem item = findItem(id);
         assertOwner(user, item.getRestaurantId());
@@ -86,6 +107,10 @@ public class MenuServiceImpl implements MenuService {
         return menuMapper.toResponse(item);
     }
 
+    @Caching(evict = {
+        @CacheEvict(cacheNames = "menuItems", key = "#id"),
+        @CacheEvict(cacheNames = "restaurantMenus", allEntries = true)
+    })
     public MenuItemResponse setPrice(AuthUser user, Long id, BigDecimal price) {
         MenuItem item = findItem(id);
         assertOwner(user, item.getRestaurantId());
@@ -107,11 +132,13 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "menuItems", key = "#id")
     public MenuItemResponse get(Long id) {
         return menuMapper.toResponse(findItem(id));
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "restaurantMenus", key = "#restaurantId")
     public List<MenuItemResponse> menu(Long restaurantId) {
         return menuItemRepository.findByRestaurantIdOrderByIdAsc(restaurantId).stream().map(menuMapper::toResponse).toList();
     }
