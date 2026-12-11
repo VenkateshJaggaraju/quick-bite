@@ -1,12 +1,14 @@
 package com.quickbite.userservice.config;
 
 import com.quickbite.common.common.QuickBiteJwtAuthenticationConverter;
+import com.quickbite.common.common.JwtDecoderConfig;
 import com.quickbite.userservice.security.OAuthLoginSuccessHandler;
 import com.quickbite.userservice.security.QuickBiteOAuth2UserService;
 import com.quickbite.userservice.security.QuickBiteUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -20,6 +22,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
+@Import({QuickBiteJwtAuthenticationConverter.class, JwtDecoderConfig.class})
 public class UserServiceSecurityConfig {
 
     @Autowired
