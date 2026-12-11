@@ -3,6 +3,14 @@ spring:
   application.name: notification-service
   data.mongodb:
     uri: mongodb://${MONGO_HOST:localhost}:27017/notification_db
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties.mail.smtp:
+      auth: true
+      starttls.enable: true
   rabbitmq:
     host: ${RABBIT_HOST:localhost}
     listener.simple: { default-requeue-rejected: false, retry: { enabled: true, max-attempts: 4, initial-interval: 1s, multiplier: 2 } }
