@@ -20,15 +20,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class UserServiceImpl implements UserService {
     @Autowired
-    private UserRepository users;
+    private UserRepository userRepository;
     @Autowired
-    private UserMapper mapper;
+    private UserMapper userMapper;
     @Autowired
     private PasswordEncoder encoder;
 
     /** Creates an additional administrator. Controller restricts this operation to ADMIN. */
     public UserResponse createAdmin(AdminCreateRequest request) {
-        if (users.existsByEmailIgnoreCase(request.email()))
+        if (userRepository.existsByEmailIgnoreCase(request.email()))
             throw ApiException.conflict("Email already registered");
         Users admin = new Users();
         admin.setEmail(request.email().toLowerCase());
@@ -37,39 +37,39 @@ public class UserServiceImpl implements UserService {
         admin.setPhone(request.phone());
         admin.setRole(Role.ADMIN); // Never accept role from request body
         admin.setActive(true);
-        return mapper.toResponse(users.save(admin));
+        return userMapper.toResponse(userRepository.save(admin));
     }
 
     private Users find(Long id) {
-        return users.findById(id).orElseThrow(() -> ApiException.notFound("User not found"));
+        return userRepository.findById(id).orElseThrow(() -> ApiException.notFound("User not found"));
     }
 
     @Transactional(readOnly = true)
     public UserResponse get(Long id) {
-        return mapper.toResponse(find(id));
+        return userMapper.toResponse(find(id));
     }
 
     public UserResponse updateName(Long id, String fullName) {
         Users u = find(id);
         u.setFullName(fullName);
-        return mapper.toResponse(u);
+        return userMapper.toResponse(u);
     }
 
     public UserResponse updatePhone(Long id, String phone) {
         Users u = find(id);
         u.setPhone(phone);
-        return mapper.toResponse(u);
+        return userMapper.toResponse(u);
     }
 
     public UserResponse setActive(Long id, boolean active) {
         Users u = find(id);
         u.setActive(active);
-        return mapper.toResponse(u);
+        return userMapper.toResponse(u);
     }
 
     @Transactional(readOnly = true)
     public PageResponse<UserResponse> list(String q, Role role, Boolean active, Pageable pageable) {
-        return PageResponse.of(users.findAll(UserSpecs.search(q, role, active), pageable).map(mapper::toResponse));
+        return PageResponse.of(userRepository.findAll(UserSpecs.search(q, role, active), pageable).map(userMapper::toResponse));
     }
 }
 

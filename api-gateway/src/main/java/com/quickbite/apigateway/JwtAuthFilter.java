@@ -36,6 +36,12 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
             return exchange.getResponse().setComplete();
         }
 
+        // Browser CORS preflight requests never carry the application's bearer token.
+        // CorsWebFilter answers browser preflights before they reach this gateway filter.
+        if (HttpMethod.OPTIONS.equals(request.getMethod())) {
+            return chain.filter(exchange);
+        }
+
         var builder = request.mutate().headers(header -> {
             header.remove("X-User-Id");
             header.remove("X-User-Role");
@@ -76,7 +82,7 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
     }
 
     private boolean isPublic(HttpMethod method, String path){
-        if (path.startsWith("api/auth/") || path.startsWith("/api/payments/webhooks/"))
+        if (path.startsWith("/api/auth/") || path.startsWith("/api/payments/webhooks/"))
             return true;
 
         if (HttpMethod.GET.equals(method)){

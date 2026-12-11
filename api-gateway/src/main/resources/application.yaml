@@ -3,84 +3,46 @@ spring:
   application.name: api-gateway
   cloud:
     gateway:
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowedOrigins: ["http://localhost:5173"]
-            allowedMethods: ["GET","POST","PUT","PATCH","DELETE","OPTIONS"]
-            allowedHeaders: "*"
-            allowCredentials: true
-      routes:
-        - {
-            id: feature,
-            uri: "lb://feature-service",
-            predicates: [
-              "Path=/api/features/**"
-            ]
-        }
-        - {
-            id: user,
-            uri: "lb://user-service",
-            predicates: [
-              "Path=/api/auth/**,
-                    /api/users/**"
-            ]
-        }
-        # menu-service paths must come before the generic /api/restaurants/** route
-        - {
-            id: menu,
-            uri: "lb://menu-service",
-            predicates: [
-              "Path=/api/restaurants/*/menu,
-                    /api/restaurants/*/categories,
-                    /api/restaurants/*/menu-items,
-                    /api/menu-items/**"
-            ]
-        }
-        - {
-            id: restaurant,
-            uri: "lb://restaurant-service",
-            predicates: [
-              "Path=/api/restaurants/**"
-            ]
-        }
-        - {
-            id: order,
-            uri: "lb://order-service",
-            predicates: [
-              "Path=/api/orders/**,
-              /api/cart/**"
-            ]
-        }
-        - {
-            id: inventory,
-            uri: "lb://inventory-service",
-            predicates: [
-              "Path=/api/inventory/**"
-            ]
-        }
-        - {
-            id: payment,
-            uri: "lb://payment-service",
-            predicates: [
-              "Path=/api/payments/**"
-            ]
-        }
-        - {
-            id: delivery,
-            uri: "lb://delivery-service",
-            predicates: [
-              "Path=/api/deliveries/**,
-              /api/delivery-partners/**"
-            ]
-        }
-        - {
-            id: notify,
-            uri: "lb://notification-service",
-            predicates: [
-              "Path=/api/notifications/**"
-            ]
-        }
+      server:
+        webflux:
+          routes:
+            - id: feature
+              uri: "lb://feature-service"
+              predicates:
+                - Path=/api/features/**
+            - id: user
+              uri: "lb://user-service"
+              predicates:
+                - Path=/api/auth/**,/api/users/**
+            # Keep menu-service before the generic restaurant route.
+            - id: menu
+              uri: "lb://menu-service"
+              predicates:
+                - Path=/api/restaurants/*/menu,/api/restaurants/*/categories,/api/restaurants/*/menu-items,/api/menu-items/**
+            - id: restaurant
+              uri: "lb://restaurant-service"
+              predicates:
+                - Path=/api/restaurants/**
+            - id: order
+              uri: "lb://order-service"
+              predicates:
+                - Path=/api/orders/**,/api/cart/**
+            - id: inventory
+              uri: "lb://inventory-service"
+              predicates:
+                - Path=/api/inventory/**
+            - id: payment
+              uri: "lb://payment-service"
+              predicates:
+                - Path=/api/payments/**
+            - id: delivery
+              uri: "lb://delivery-service"
+              predicates:
+                - Path=/api/deliveries/**,/api/delivery-partners/**
+            - id: notify
+              uri: "lb://notification-service"
+              predicates:
+                - Path=/api/notifications/**
 
 eureka.client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
 quickbite.jwt.secret: ${JWT_SECRET}
