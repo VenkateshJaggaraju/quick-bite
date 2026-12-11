@@ -16,35 +16,35 @@ import java.util.NoSuchElementException;
 @Transactional
 public class FeatureRecordServiceImpl implements FeatureRecordService {
     @Autowired
-    private FeatureRecordRepository repository;
+    private FeatureRecordRepository featureRecordRepository;
     @Autowired
-    private FeatureRecordMapper mapper;
+    private FeatureRecordMapper featureRecordMapper;
 
     @Override
     @Transactional(readOnly = true)
     public List<Map<String, Object>> list(String type, String owner) {
-        return repository.findByFeatureTypeAndOwnerIdOrderByCreatedAtDesc(type, owner)
-                .stream().map(mapper::toView).toList();
+        return featureRecordRepository.findByFeatureTypeAndOwnerIdOrderByCreatedAtDesc(type, owner)
+                .stream().map(featureRecordMapper::toView).toList();
     }
 
     @Override
     public Map<String, Object> create(String type, String owner, Map<String, Object> data) {
-        return mapper.toView(repository.save(mapper.toEntity(type, owner, data)));
+        return featureRecordMapper.toView(featureRecordRepository.save(featureRecordMapper.toEntity(type, owner, data)));
     }
 
     @Override
     public Map<String, Object> update(String type, String id, String owner, Map<String, Object> data) {
-        FeatureRecord record = repository.findByIdAndFeatureTypeAndOwnerId(id, type, owner)
+        FeatureRecord record = featureRecordRepository.findByIdAndFeatureTypeAndOwnerId(id, type, owner)
                 .orElseThrow(() -> new NoSuchElementException("Feature record not found"));
-        record.setPayload(mapper.toPayload(data));
-        return mapper.toView(repository.save(record));
+        record.setPayload(featureRecordMapper.toPayload(data));
+        return featureRecordMapper.toView(featureRecordRepository.save(record));
     }
 
     @Override
     public void delete(String type, String id, String owner) {
-        FeatureRecord record = repository.findByIdAndFeatureTypeAndOwnerId(id, type, owner)
+        FeatureRecord record = featureRecordRepository.findByIdAndFeatureTypeAndOwnerId(id, type, owner)
                 .orElseThrow(() -> new NoSuchElementException("Feature record not found"));
-        repository.delete(record);
+        featureRecordRepository.delete(record);
     }
 
 }

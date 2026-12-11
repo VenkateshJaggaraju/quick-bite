@@ -28,9 +28,9 @@ public class FeaturesController {
             "meal-plans", "restaurant-insights", "food-rescue", "group-orders", "delivery-plans");
 
     @Autowired
-    private FeatureRecordService records;
+    private FeatureRecordService featureRecordService;
     @Autowired
-    private FeatureOperationsService operations;
+    private FeatureOperationsService featureOperationsService;
 
 
     @GetMapping("/{type}")
@@ -38,7 +38,7 @@ public class FeaturesController {
         String featureType = validType(type);
         AuthUser user = authUser(authentication);
         requireRecordRole(user, featureType);
-        return records.list(featureType, String.valueOf(user.id()));
+        return featureRecordService.list(featureType, String.valueOf(user.id()));
     }
 
     @PostMapping("/{type}")
@@ -48,7 +48,7 @@ public class FeaturesController {
         String featureType = validType(type);
         AuthUser user = authUser(authentication);
         requireRecordRole(user, featureType);
-        return records.create(featureType, String.valueOf(user.id()), data);
+        return featureRecordService.create(featureType, String.valueOf(user.id()), data);
     }
 
     @PutMapping("/{type}/{id}")
@@ -57,7 +57,7 @@ public class FeaturesController {
         String featureType = validType(type);
         AuthUser user = authUser(authentication);
         requireRecordRole(user, featureType);
-        return records.update(featureType, id, String.valueOf(user.id()), data);
+        return featureRecordService.update(featureType, id, String.valueOf(user.id()), data);
     }
 
     @DeleteMapping("/{type}/{id}")
@@ -66,28 +66,28 @@ public class FeaturesController {
         String featureType = validType(type);
         AuthUser user = authUser(authentication);
         requireRecordRole(user, featureType);
-        records.delete(featureType, id, String.valueOf(user.id()));
+        featureRecordService.delete(featureType, id, String.valueOf(user.id()));
     }
 
     @PostMapping("/meal-planner/recommend")
     public Map<String, Object> recommend(@RequestBody Map<String, Object> input) {
-        return operations.recommend(input);
+        return featureOperationsService.recommend(input);
     }
 
     @PostMapping("/pricing/quote")
     public Map<String, Object> quote(@RequestBody Map<String, Object> input) {
-        return operations.quote(input);
+        return featureOperationsService.quote(input);
     }
 
     @PostMapping("/analytics/forecast")
     public Map<String, Object> forecast(@RequestBody Map<String, Object> input, Authentication authentication) {
-        return operations.forecast(input, authUser(authentication).role());
+        return featureOperationsService.forecast(input, authUser(authentication).role());
     }
 
     @PostMapping("/delivery/optimize")
     public Map<String, Object> optimizeDelivery(@RequestBody Map<String, Object> input,
                                                Authentication authentication) {
-        return operations.optimizeDelivery(input, authUser(authentication).role());
+        return featureOperationsService.optimizeDelivery(input, authUser(authentication).role());
     }
 
     private AuthUser authUser(Authentication authentication) {

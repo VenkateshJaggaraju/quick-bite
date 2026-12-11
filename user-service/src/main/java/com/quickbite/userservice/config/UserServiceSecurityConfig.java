@@ -1,5 +1,6 @@
 package com.quickbite.userservice.config;
 
+import com.quickbite.common.common.QuickBiteJwtAuthenticationConverter;
 import com.quickbite.userservice.security.OAuthLoginSuccessHandler;
 import com.quickbite.userservice.security.QuickBiteOAuth2UserService;
 import com.quickbite.userservice.security.QuickBiteUserDetailsService;

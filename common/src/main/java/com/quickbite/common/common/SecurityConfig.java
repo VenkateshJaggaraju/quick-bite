@@ -22,7 +22,7 @@ public class SecurityConfig {
     @Bean
     @Order(2)
     SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                            QuickBiteJwtAuthenticationConvertor jwtAuthenticationConverter) throws Exception {
+                                            QuickBiteJwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->

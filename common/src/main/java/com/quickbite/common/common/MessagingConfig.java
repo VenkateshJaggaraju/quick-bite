@@ -18,7 +18,7 @@ public class MessagingConfig {
     public MessageConverter jsonMessageConverter() {
         Jackson2JsonMessageConverter messageConverter = new Jackson2JsonMessageConverter();
         DefaultJackson2JavaTypeMapper jacksonMapper = new DefaultJackson2JavaTypeMapper();
-        m.setTrustedPackages("com.quickbite.common");
+        jacksonMapper.setTrustedPackages("com.quickbite.common");
         messageConverter.setJavaTypeMapper(jacksonMapper);
         return messageConverter;
     }

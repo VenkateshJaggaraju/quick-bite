@@ -7,6 +7,6 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface InventoryMapper {
-    @Mapping(target = "available", expression = "java(i.available())")
+    @Mapping(target = "available", expression = "java(item.available())")
     InventoryResponse toResponse(InventoryItem item);
 }
