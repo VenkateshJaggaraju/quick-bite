@@ -1,14 +1,16 @@
 package com.quickbite.notification.controller;
 
+import com.quickbite.notification.dto.Dtos;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickbite.common.common.AuthUser;
 import com.quickbite.common.common.PageResponse;
 import com.quickbite.notification.dto.Dtos.NotificationResponse;
 import com.quickbite.notification.dto.Dtos.PreferencesResponse;
+import com.quickbite.notification.dto.Dtos.EmailRequest;
+import com.quickbite.notification.dto.Dtos.PrefsRequest;
+import com.quickbite.notification.dto.Dtos.SendRequest;
 import com.quickbite.notification.service.NotificationService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 import java.util.Map;
 
@@ -22,14 +24,6 @@ import org.springframework.web.bind.annotation.*;
 public class NotificationController {
     @Autowired
     private NotificationService notificationService;
-
-    record PrefsRequest(boolean email, boolean sms, boolean push) {
-    }
-
-    record SendRequest(@NotNull Long userId, String type, @NotBlank String title, @NotBlank String body) {
-    }
-    record EmailRequest(@jakarta.validation.constraints.Email @NotBlank String to,
-                        @NotBlank String subject, @NotBlank String body) {}
 
     @PostMapping("/internal/notifications/email")
     @ResponseStatus(HttpStatus.ACCEPTED)
