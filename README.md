@@ -22,3 +22,13 @@ eg.,for registration and login
   POST: http://localhost:8080/api/auth/login
 
   frontend discovers the microservices through api-gateway
+
+
+
+key takeaways:
+•accessToken: a short lived JWT. Send it to protected endpoints in the header Authorization: Bearer <accessToken>.
+•refreshToken: a longer lived token used to get a new access token after it expires. Send it to POST http://localhost:8080/api/auth/refresh-token:
+    {
+      "refreshToken": "<refreshToken>"
+    }
+The response includes a new accessToken and refreshToken. In this project, access tokens last 15 minutes and refresh tokens last 7 days.
