@@ -5,7 +5,7 @@ import { ErrorNote } from '../components/ui'
 import type { AuthResponse } from '../types'
 
 export default function OAuthCallback() {
-  const { completeOAuth } = useAuth()
+  const { completeAuth } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const handled = useRef(false)
@@ -21,14 +21,14 @@ export default function OAuthCallback() {
       const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
       const bytes = Uint8Array.from(atob(padded), (character) => character.charCodeAt(0))
       const auth = JSON.parse(new TextDecoder().decode(bytes)) as AuthResponse
-      const user = completeOAuth(auth)
+      const user = completeAuth(auth)
 
       window.history.replaceState(null, '', '/oauth2/callback')
       navigate(homeFor(user.role), { replace: true })
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not complete provider sign-in.')
     }
-  }, [completeOAuth, navigate])
+  }, [completeAuth, navigate])
 
   return (
     <main className="mx-auto mt-16 max-w-md space-y-4 p-4">

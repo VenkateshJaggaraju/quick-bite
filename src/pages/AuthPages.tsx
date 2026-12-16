@@ -456,7 +456,8 @@ export const Register = () => {
 
     setSubmitting(true)
     try {
-      nav(homeFor((await register(f)).role))
+      await register(f)
+      nav(`/verify-email?email=${encodeURIComponent(f.email)}`)
     } catch (x) {
       setErr(errorMessage(x))
     } finally {

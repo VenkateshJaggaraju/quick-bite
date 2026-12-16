@@ -59,13 +59,13 @@ export default function Deliveries() {
 
   const updateDelivery = useMutation({
     mutationFn: (action: { id: number; path: string }) =>
-      api.patch(`/api/deliveries/${action.id}/${action.path}`),
+      api.post(`/api/deliveries/${action.id}/${action.path}`),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ['deliveries'] }),
   })
 
   const declineDelivery = useMutation({
-    mutationFn: (id: number) => api.patch(`/api/deliveries/${id}/cancel`),
+    mutationFn: (id: number) => api.post(`/api/deliveries/${id}/cancel`),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ['deliveries'] }),
   })

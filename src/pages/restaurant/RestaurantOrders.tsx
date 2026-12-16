@@ -111,8 +111,9 @@ export default function RestaurantOrders() {
     refetchInterval: 5000,
     queryFn: async () =>
       (
-        await api.get<Page<Order>>(
-          `/api/orders/restaurant/${restaurant!.id}`,
+        await api.post<Page<Order>>(
+          `/api/orders/restaurant/${restaurant!.id}/search`,
+          {},
         )
       ).data,
   })

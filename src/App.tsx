@@ -25,6 +25,7 @@ import AdminOverview from './pages/admin/AdminOverview'
 import AdminRestaurants from './pages/admin/AdminRestaurants'
 import Notifications from './pages/Notifications'
 import OAuthCallback from './pages/OAuthCallback'
+import VerifyRegistration from './pages/VerifyRegistration'
 
 function Guard({ role }: { role: Role }) {
   const { user } = useAuth()
@@ -71,6 +72,7 @@ const router = createBrowserRouter([
     ],
   },
   { path: '/oauth2/callback', element: <OAuthCallback /> },
+  { path: '/verify-email', element: <VerifyRegistration /> },
   {
     element: <Guard role="CUSTOMER" />,
     children: [

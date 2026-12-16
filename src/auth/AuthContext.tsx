@@ -5,7 +5,7 @@ import type { AuthResponse, Role, User } from '../types'
 
 interface AuthContextValue {
   user: User | null
-  completeOAuth: (auth: AuthResponse) => User
+  completeAuth: (auth: AuthResponse) => User
   login: (email: string, password: string) => Promise<User>
   register: (input: {
     email: string
@@ -13,7 +13,7 @@ interface AuthContextValue {
     fullName: string
     phone: string
     role: Role
-  }) => Promise<User>
+  }) => Promise<{ message: string; verificationPath: string }>
   logout: () => Promise<void>
 }
 
@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value: AuthContextValue = {
     user,
-    completeOAuth: acceptAuth,
+    completeAuth: acceptAuth,
 
     login: async (email, password) => {
       const response = await api.post<AuthResponse>('/api/auth/login', {
@@ -56,11 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
 
     register: async (input) => {
-      const response = await api.post<AuthResponse>(
+      const response = await api.post<{ message: string; verificationPath: string }>(
         '/api/auth/register',
         input,
       )
-      return acceptAuth(response.data)
+      return response.data
     },
 
     logout: async () => {

@@ -12,8 +12,10 @@ export default function AdminRestaurants() {
     queryKey: ['admin-restaurants', approval],
     queryFn: async () =>
       (
-        await api.get<Page<Restaurant>>('/api/restaurants', {
-          params: { approval, size: 50 },
+        await api.post<Page<Restaurant>>('/api/restaurants/filter', {
+          approval,
+        }, {
+          params: { size: 50 },
         })
       ).data,
   })

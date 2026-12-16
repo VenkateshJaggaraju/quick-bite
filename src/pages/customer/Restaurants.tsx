@@ -12,11 +12,10 @@ export default function Restaurants() {
     queryKey: ['restaurants', search],
     queryFn: async () =>
       (
-        await api.get<Page<Restaurant>>(
-          search ? '/api/restaurants/search' : '/api/restaurants',
-          {
-            params: search ? { q: search } : { size: 24 },
-          },
+        await api.post<Page<Restaurant>>(
+          search ? '/api/restaurants/search' : '/api/restaurants/filter',
+          search ? { q: search } : {},
+          { params: { size: 24 } },
         )
       ).data,
   })
