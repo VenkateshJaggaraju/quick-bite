@@ -76,12 +76,16 @@ public class AuthServiceImpl implements AuthService {
             String otp = String.format("%06d", new SecureRandom().nextInt(1_000_000));
             redisTemplate.opsForValue().set("registration:data:" + email, pending, Duration.ofMinutes(10));
             redisTemplate.opsForValue().set("registration:otp:" + email, otp, Duration.ofMinutes(10));
-            restClientBuilder.build().post().uri(notificationEmailUrl)
-                    .body(java.util.Map.of("to", email, "subject", "QuickBite registration code",
+
+            restClientBuilder.build().post().uri(notificationEmailUrl)// defaults to notification-service
+                    .body(java.util.Map.of("to", email,
+                            "subject", "QuickBite registration code",
                             "body", "Your QuickBite verification code is " + otp + ". It expires in 10 minutes."))
-                    .retrieve().toBodilessEntity();
+                    .retrieve()
+                    .toBodilessEntity();
         } catch (Exception e) {
-            redisTemplate.delete(java.util.List.of("registration:data:" + email, "registration:otp:" + email));
+            redisTemplate.delete(java.util.List.of("registration:data:" + email,
+                    "registration:otp:" + email));
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send verification email");
         }
     }

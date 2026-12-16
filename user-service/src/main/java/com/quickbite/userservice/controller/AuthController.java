@@ -18,7 +18,8 @@ public class AuthController {
     @ResponseStatus(HttpStatus.ACCEPTED)
     public java.util.Map<String, String> register(@Valid @RequestBody RegisterRequest request){
         authService.register(request);
-        return java.util.Map.of("message", "Verification code sent", "verificationPath", "/verify-registration.html?email=" + java.net.URLEncoder.encode(request.email(), java.nio.charset.StandardCharsets.UTF_8));
+        return java.util.Map.of("message", "Verification code sent",
+                "verificationPath", "/verify-email?email=" + java.net.URLEncoder.encode(request.email(), java.nio.charset.StandardCharsets.UTF_8));
     }
 
     @PostMapping("/register/verify")
