@@ -23,6 +23,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 import java.security.SecureRandom;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.client.RestClient;
 
@@ -63,7 +64,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void register(RegisterRequest request) {
 
-        if(request.role() == Role.ADMIN)
+        if (request.role() == Role.ADMIN)
             throw ApiException.forbidden("Cannot self-register as admin");
 
         if (userRepository.existsByEmailIgnoreCase(request.email()))
@@ -93,18 +94,26 @@ public class AuthServiceImpl implements AuthService {
         if (expected == null || !expected.equals(request.otp()))
             throw ApiException.badRequest("Invalid or expired verification code");
         String pending = redisTemplate.opsForValue().get("registration:data:" + email);
-        if (pending == null) throw ApiException.badRequest("Registration expired; please register again");
+        if (pending == null)
+            throw ApiException.badRequest("Registration expired; please register again");
         try {
             RegisterRequest registration = objectMapper.readValue(pending, RegisterRequest.class);
-            if (userRepository.existsByEmailIgnoreCase(email)) throw ApiException.conflict("Email already registered");
+            if (userRepository.existsByEmailIgnoreCase(email))
+                throw ApiException.conflict("Email already registered");
             Users user = userMapper.toEntity(registration);
             user.setEmail(email);
             user.setPasswordHash(encoder.encode(registration.password()));
             Users saved = userRepository.save(user);
-            redisTemplate.delete(java.util.List.of("registration:data:" + email, "registration:otp:" + email));
+
+            redisTemplate.delete(java.util.List.of("registration:data:" + email,
+                    "registration:otp:" + email));
+
             return issue(saved);
-        } catch (ApiException e) { throw e; }
-        catch (Exception e) { throw new IllegalStateException("Could not complete registration", e); }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not complete registration", e);
+        }
     }
 
     @Override
@@ -113,10 +122,10 @@ public class AuthServiceImpl implements AuthService {
         Users user = userRepository.findByEmailIgnoreCase(request.email())
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
 
-        if( user.getPasswordHash() == null || !encoder.matches(request.password(), user.getPasswordHash()))
+        if (user.getPasswordHash() == null || !encoder.matches(request.password(), user.getPasswordHash()))
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
 
-        if(!user.isActive())
+        if (!user.isActive())
             throw ApiException.forbidden("Account deactivated");
 
         return issue(user);
@@ -170,7 +179,7 @@ public class AuthServiceImpl implements AuthService {
     public void resetPassword(ResetPasswordRequest request) {
         String id = redisTemplate.opsForValue().getAndDelete("pwd-reset:" + request.token());
 
-        if(id == null)
+        if (id == null)
             throw ApiException.badRequest("Invalid or expired token");
 
         Users user = userRepository.findById(Long.valueOf(id))
