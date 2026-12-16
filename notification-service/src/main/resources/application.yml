@@ -1,10 +1,11 @@
 server.port: 8088
+quickbite.jwt.secret: ${JWT_SECRET}
 spring:
   application.name: notification-service
   data.mongodb:
     uri: mongodb://${MONGO_HOST:localhost}:27017/notification_db
   mail:
-    host: ${MAIL_HOST}
+    host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
     username: ${MAIL_USERNAME}
     password: ${MAIL_PASSWORD}

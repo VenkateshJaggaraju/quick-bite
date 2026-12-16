@@ -32,6 +32,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**")
                         .permitAll()
 
+                        .requestMatchers("/internal/notifications/email")
+                        .permitAll()
+
                         .requestMatchers("/api/payments/webhooks/**")
                         .permitAll()
 

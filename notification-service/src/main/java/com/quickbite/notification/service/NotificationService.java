@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 public interface NotificationService {
     public void send(Long userId, String type, String title, String body);
 
+    void sendEmail(String to, String subject, String body);
+
     public PageResponse<NotificationResponse> list(Long userId, Pageable pageable);
 
     public NotificationResponse get(Long userId, String id);

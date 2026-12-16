@@ -28,6 +28,14 @@ public class NotificationController {
 
     record SendRequest(@NotNull Long userId, String type, @NotBlank String title, @NotBlank String body) {
     }
+    record EmailRequest(@jakarta.validation.constraints.Email @NotBlank String to,
+                        @NotBlank String subject, @NotBlank String body) {}
+
+    @PostMapping("/internal/notifications/email")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public void sendEmail(@Valid @RequestBody EmailRequest request) {
+        notificationService.sendEmail(request.to(), request.subject(), request.body());
+    }
 
     @GetMapping("/api/notifications")
     @PreAuthorize("isAuthenticated()")

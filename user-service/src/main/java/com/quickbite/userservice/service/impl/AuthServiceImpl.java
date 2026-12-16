@@ -22,6 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import java.security.SecureRandom;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.web.client.RestClient;
 
 @Service
 @Slf4j
@@ -44,12 +47,21 @@ public class AuthServiceImpl implements AuthService {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private RestClient.Builder restClientBuilder;
+
+    @Value("${quickbite.notification.email-url:http://localhost:8088/internal/notifications/email}")
+    private String notificationEmailUrl;
+
     @Value("${quickbite.jwt.refresh-days}")
     private long refreshDays;
 
     @Override
     @Transactional
-    public AuthResponse register(RegisterRequest request) {
+    public void register(RegisterRequest request) {
 
         if(request.role() == Role.ADMIN)
             throw ApiException.forbidden("Cannot self-register as admin");
@@ -57,11 +69,42 @@ public class AuthServiceImpl implements AuthService {
         if (userRepository.existsByEmailIgnoreCase(request.email()))
             throw ApiException.conflict("Email already registered");
 
-        Users user = userMapper.toEntity(request);
-        user.setEmail(request.email().toLowerCase());
-        user.setPasswordHash(encoder.encode(request.password()));
+        String email = request.email().trim().toLowerCase();
+        try {
+            String pending = objectMapper.writeValueAsString(request);
+            String otp = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+            redisTemplate.opsForValue().set("registration:data:" + email, pending, Duration.ofMinutes(10));
+            redisTemplate.opsForValue().set("registration:otp:" + email, otp, Duration.ofMinutes(10));
+            restClientBuilder.build().post().uri(notificationEmailUrl)
+                    .body(java.util.Map.of("to", email, "subject", "QuickBite registration code",
+                            "body", "Your QuickBite verification code is " + otp + ". It expires in 10 minutes."))
+                    .retrieve().toBodilessEntity();
+        } catch (Exception e) {
+            redisTemplate.delete(java.util.List.of("registration:data:" + email, "registration:otp:" + email));
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send verification email");
+        }
+    }
 
-        return issue(userRepository.save(user));
+    @Override
+    @Transactional
+    public AuthResponse verifyRegistration(VerifyRegistrationRequest request) {
+        String email = request.email().trim().toLowerCase();
+        String expected = redisTemplate.opsForValue().get("registration:otp:" + email);
+        if (expected == null || !expected.equals(request.otp()))
+            throw ApiException.badRequest("Invalid or expired verification code");
+        String pending = redisTemplate.opsForValue().get("registration:data:" + email);
+        if (pending == null) throw ApiException.badRequest("Registration expired; please register again");
+        try {
+            RegisterRequest registration = objectMapper.readValue(pending, RegisterRequest.class);
+            if (userRepository.existsByEmailIgnoreCase(email)) throw ApiException.conflict("Email already registered");
+            Users user = userMapper.toEntity(registration);
+            user.setEmail(email);
+            user.setPasswordHash(encoder.encode(registration.password()));
+            Users saved = userRepository.save(user);
+            redisTemplate.delete(java.util.List.of("registration:data:" + email, "registration:otp:" + email));
+            return issue(saved);
+        } catch (ApiException e) { throw e; }
+        catch (Exception e) { throw new IllegalStateException("Could not complete registration", e); }
     }
 
     @Override

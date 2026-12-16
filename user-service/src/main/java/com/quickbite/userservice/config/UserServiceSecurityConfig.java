@@ -60,6 +60,8 @@ public class UserServiceSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/oauth2/**", "/login/**", "/error")
                         .permitAll()
+                        .requestMatchers("/verify-registration.html")
+                        .permitAll()
 
                         .requestMatchers(HttpMethod.GET, "/actuator/health")
                         .permitAll()

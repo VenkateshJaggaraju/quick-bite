@@ -6,7 +6,9 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public interface AuthService {
-    AuthResponse register(@Valid RegisterRequest request);
+    void register(@Valid RegisterRequest request);
+
+    AuthResponse verifyRegistration(@Valid VerifyRegistrationRequest request);
 
     AuthResponse login(@Valid LoginRequest request);
 

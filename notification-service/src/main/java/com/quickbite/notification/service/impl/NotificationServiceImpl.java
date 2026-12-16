@@ -46,6 +46,11 @@ public class NotificationServiceImpl implements NotificationService {
 
     /** Stores an in-app notification when push is enabled and sends enabled external channels. */
     @Override
+    public void sendEmail(String to, String subject, String body) {
+        emailSender.send(to, subject, body);
+    }
+
+    @Override
     public void send(Long userId, String type, String title, String body) {
         Preferences preferences = findPreferences(userId);
         if (preferences.isPush()) {
