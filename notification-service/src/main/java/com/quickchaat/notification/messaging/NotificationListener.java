@@ -1,6 +1,5 @@
 package com.quickchaat.notification.messaging;
 
-import com.quickchaat.common.common.Events;
 import com.quickchaat.common.common.Events.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.quickchaat.common.common.Topology;
@@ -22,10 +21,13 @@ class NotificationRabbitConfig {
     Declarables notificationQueues(TopicExchange exchange) {
         List<Declarable> declarables = new ArrayList<>();
         for (String[] p : new String[][]{
-                {"notification.payment-initiated.q", Topology.PAYMENT_INITIATED}, {"notification.order-confirmed.q", Topology.ORDER_CONFIRMED},
-                {"notification.order-cancelled.q", Topology.ORDER_CANCELLED}, {"notification.status-changed.q", Topology.ORDER_STATUS_CHANGED},
-                {"notification.delivery-assigned.q", Topology.DELIVERY_ASSIGNED}, {"notification.picked-up.q", Topology.ORDER_PICKED_UP},
-                {"notification.delivered.q", Topology.ORDER_DELIVERED}}) {
+                {"notification.payment-initiated.queue", Topology.PAYMENT_INITIATED},
+                {"notification.order-confirmed.queue", Topology.ORDER_CONFIRMED},
+                {"notification.order-cancelled.queue", Topology.ORDER_CANCELLED},
+                {"notification.status-changed.queue", Topology.ORDER_STATUS_CHANGED},
+                {"notification.delivery-assigned.queue", Topology.DELIVERY_ASSIGNED},
+                {"notification.picked-up.queue", Topology.ORDER_PICKED_UP},
+                {"notification.delivered.queue", Topology.ORDER_DELIVERED}}) {
             Queue queue = QueueBuilder.durable(p[0]).build();
             declarables.add(queue);
             declarables.add(BindingBuilder.bind(queue).to(exchange).with(p[1]));
@@ -44,43 +46,50 @@ class NotificationListener {
         return "#" + id.toString().substring(0, 8);
     }
 
-    @RabbitListener(queues = "notification.payment-initiated.q")
+    @RabbitListener(queues = "notification.payment-initiated.queue")
     void on(PaymentInitiated event) {
-        notificationService.send(event.customerId(), "PAYMENT", "Complete your payment", "Pay " + event.amount() + " to confirm order " +
+        notificationService.send(event.customerId(), "PAYMENT",
+                "Complete your payment", "Pay " + event.amount() + " to confirm order " +
                 ref(event.orderId()) + ".");
     }
 
-    @RabbitListener(queues = "notification.order-confirmed.q")
+    @RabbitListener(queues = "notification.order-confirmed.queue")
     void on(OrderConfirmed event) {
-        notificationService.send(event.customerId(), "ORDER", "Order confirmed", "Payment received. The restaurant has been notified of order " +
-                ref(event.orderId()) + ".");
+        notificationService.send(event.customerId(), "ORDER",
+                "Order confirmed", "Payment received. The restaurant has been notified of order " +
+                        ref(event.orderId()) + ".");
     }
 
-    @RabbitListener(queues = "notification.order-cancelled.q")
+    @RabbitListener(queues = "notification.order-cancelled.queue")
     void on(OrderCancelled event) {
-        notificationService.send(event.customerId(), "ORDER", "Order cancelled", ref(event.orderId()) + " was cancelled: " +
+        notificationService.send(event.customerId(), "ORDER",
+                "Order cancelled", ref(event.orderId()) + " was cancelled: " +
                 event.reason() + (event.refundRequired() ? " Your refund is on its way." : ""));
     }
 
-    @RabbitListener(queues = "notification.status-changed.q")
+    @RabbitListener(queues = "notification.status-changed.queue")
     void on(OrderStatusChanged event) {
-        notificationService.send(event.customerId(), "ORDER", "Order update", ref(event.orderId()) + " is now " +
+        notificationService.send(event.customerId(), "ORDER",
+                "Order update", ref(event.orderId()) + " is now " +
                 event.status().toLowerCase().replace('_', ' ') + ".");
     }
 
-    @RabbitListener(queues = "notification.delivery-assigned.q")
+    @RabbitListener(queues = "notification.delivery-assigned.queue")
     void on(DeliveryAssigned event) {
-        notificationService.send(event.customerId(), "DELIVERY", "Courier assigned", "A delivery partner will pick up order " +
+        notificationService.send(event.customerId(), "DELIVERY",
+                "Courier assigned", "A delivery partner will pick up order " +
                 ref(event.orderId()) + " shortly.");
     }
 
-    @RabbitListener(queues = "notification.picked-up.q")
+    @RabbitListener(queues = "notification.picked-up.queue")
     void on(OrderPickedUp event) {
-        notificationService.send(event.customerId(), "DELIVERY", "On the way", "Order " + ref(event.orderId()) + " has been picked up.");
+        notificationService.send(event.customerId(), "DELIVERY",
+                "On the way", "Order " + ref(event.orderId()) + " has been picked up.");
     }
 
-    @RabbitListener(queues = "notification.delivered.q")
+    @RabbitListener(queues = "notification.delivered.queue")
     void on(OrderDelivered event) {
-        notificationService.send(event.customerId(), "DELIVERY", "Delivered", "Order " + ref(event.orderId()) + " has arrived. Enjoy your meal!");
+        notificationService.send(event.customerId(), "DELIVERY",
+                "Delivered", "Order " + ref(event.orderId()) + " has arrived. Enjoy your meal!");
     }
 }

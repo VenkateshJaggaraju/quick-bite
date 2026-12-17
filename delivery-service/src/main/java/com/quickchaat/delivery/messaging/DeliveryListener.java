@@ -15,8 +15,8 @@ import org.springframework.stereotype.Component;
 class DeliveryRabbitConfig {
     @Bean
     Declarables deliveryQueues(TopicExchange exchange) {
-        Queue ready = QueueBuilder.durable("delivery.ready-for-pickup.q").build();
-        Queue cancelled = QueueBuilder.durable("delivery.order-cancelled.q").build();
+        Queue ready = QueueBuilder.durable("delivery.ready-for-pickup.queue").build();
+        Queue cancelled = QueueBuilder.durable("delivery.order-cancelled.queue").build();
         return new Declarables(ready, cancelled, BindingBuilder.bind(ready).to(exchange).with(Topology.ORDER_READY),
                 BindingBuilder.bind(cancelled).to(exchange).with(Topology.ORDER_CANCELLED));
     }
@@ -28,12 +28,12 @@ class DeliveryListener {
     @Autowired
     private DeliveryService deliveryService;
 
-    @RabbitListener(queues = "delivery.ready-for-pickup.q")
+    @RabbitListener(queues = "delivery.ready-for-pickup.queue")
     void on(OrderReadyForPickup event) {
         deliveryService.onReadyForPickup(event);
     }
 
-    @RabbitListener(queues = "delivery.order-cancelled.q")
+    @RabbitListener(queues = "delivery.order-cancelled.queue")
     void on(OrderCancelled event) {
         deliveryService.onOrderCancelled(event);
     }

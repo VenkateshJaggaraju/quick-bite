@@ -17,8 +17,8 @@ import org.springframework.stereotype.Component;
 class InventoryRabbitConfig {
     @Bean Declarables inventoryQueues(TopicExchange ex) {
         List<Declarable> d = new ArrayList<>();
-        for (String[] p : new String[][]{{"inventory.order-created.q", Topology.ORDER_CREATED}, {"inventory.order-cancelled.q", Topology.ORDER_CANCELLED},
-                                          {"inventory.payment-successful.q", Topology.PAYMENT_SUCCESS}}) {
+        for (String[] p : new String[][]{{"inventory.order-created.queue", Topology.ORDER_CREATED}, {"inventory.order-cancelled.queue", Topology.ORDER_CANCELLED},
+                                          {"inventory.payment-successful.queue", Topology.PAYMENT_SUCCESS}}) {
             Queue q = QueueBuilder.durable(p[0]).build(); d.add(q); d.add(BindingBuilder.bind(q).to(ex).with(p[1]));
         }
         return new Declarables(d);
@@ -29,7 +29,7 @@ class InventoryRabbitConfig {
 class InventoryListener {
     @Autowired
     private InventoryService inventory;
-    @RabbitListener(queues = "inventory.order-created.q") void on(Events.OrderCreated e) { inventory.handleOrderCreated(e); }
-    @RabbitListener(queues = "inventory.order-cancelled.q") void on(Events.OrderCancelled e) { inventory.releaseForOrder(e.orderId()); }
-    @RabbitListener(queues = "inventory.payment-successful.q") void on(Events.PaymentSuccessful e) { inventory.confirmForOrder(e.orderId()); }
+    @RabbitListener(queues = "inventory.order-created.queue") void on(Events.OrderCreated e) { inventory.handleOrderCreated(e); }
+    @RabbitListener(queues = "inventory.order-cancelled.queue") void on(Events.OrderCancelled e) { inventory.releaseForOrder(e.orderId()); }
+    @RabbitListener(queues = "inventory.payment-successful.queue") void on(Events.PaymentSuccessful e) { inventory.confirmForOrder(e.orderId()); }
 }

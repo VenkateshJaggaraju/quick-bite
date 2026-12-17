@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 class PaymentRabbitConfig {
     @Bean
     Declarables paymentQueues(TopicExchange exchange) {
-        Queue queue = QueueBuilder.durable("payment.order-cancelled.q").build();
+        Queue queue = QueueBuilder.durable("payment.order-cancelled.queue").build();
         return new Declarables(queue, BindingBuilder.bind(queue).to(exchange).with(Topology.ORDER_CANCELLED));
     }
 }
@@ -26,7 +26,7 @@ class PaymentListener {
     @Autowired
     private PaymentService paymentService;
 
-    @RabbitListener(queues = "payment.order-cancelled.q")
+    @RabbitListener(queues = "payment.order-cancelled.queue")
     void on(OrderCancelled event) {
         if (event.refundRequired()) paymentService.refundForOrder(event.orderId());
     }

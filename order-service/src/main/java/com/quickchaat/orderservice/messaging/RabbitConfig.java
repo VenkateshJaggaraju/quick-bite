@@ -10,9 +10,9 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class RabbitConfig {
-    public static final String Q_INV_OK = "order.inventory-reserved.q", Q_INV_FAIL = "order.inventory-failed.q",
-        Q_PAY_OK = "order.payment-successful.q", Q_PAY_FAIL = "order.payment-failed.q",
-        Q_DLV_ASSIGNED = "order.delivery-assigned.q", Q_PICKED = "order.picked-up.q", Q_DELIVERED = "order.delivered.q";
+    public static final String Q_INV_OK = "order.inventory-reserved.queue", Q_INV_FAIL = "order.inventory-failed.queue",
+        Q_PAY_OK = "order.payment-successful.queue", Q_PAY_FAIL = "order.payment-failed.queue",
+        Q_DLV_ASSIGNED = "order.delivery-assigned.queue", Q_PICKED = "order.picked-up.queue", Q_DELIVERED = "order.delivered.queue";
 
     @Bean
     Declarables orderQueues(TopicExchange exchange) {
