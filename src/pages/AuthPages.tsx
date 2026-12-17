@@ -6,6 +6,7 @@ import { api, errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
 import { MotionBackground } from '../components/MotionBackground'
+import logo from '../assets/quickbite-logo.jpg'
 
 import '../styles/auth.css'
 import '../styles/login.css'
@@ -147,38 +148,12 @@ function FoodShowcase() {
   )
 }
 
-function BrandEmblem() {
-  return (
-    <div className="mb-3 flex justify-center">
-      <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-yellow-400 shadow-sm">
-        <span className="h-3.5 w-3.5 rounded-full bg-white" />
-        <span className="absolute inset-0 flex flex-col items-center justify-center leading-none text-white">
-          <span className="text-xl font-black italic tracking-tighter">e</span>
-          <span className="text-[8px] font-bold tracking-wide -mt-1">at</span>
-        </span>
-      </div>
-    </div>
-  )
-}
-
 function RegisterShowcase() {
   return (
     <div className="relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white md:w-[46%]">
       {/* Brand Header */}
       <div className="flex items-center justify-center gap-2.5">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 28 28"
-          className="h-6 w-6 text-white"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        >
-          <circle cx="14" cy="14" r="3" />
-          <path d="M14 2v5M14 21v5M2 14h5M21 14h5M5.5 5.5l3.5 3.5M19 19l3.5 3.5M22.5 5.5L19 9M9 19l-3.5 3.5" />
-        </svg>
-        <span className="text-xl font-bold tracking-tight">QuickBite</span>
+        <img src={logo} alt="QuickBite" className="h-12 w-auto rounded bg-white object-contain" />
       </div>
 
       {/* Hero Copy */}
@@ -282,7 +257,7 @@ export const Login = () => {
 
         <div className="flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900 sm:px-12">
           <div className="login-header">
-            <BrandEmblem />
+            <img src={logo} alt="QuickBite" className="mx-auto mb-3 h-12 w-auto object-contain" />
             <h1 className="login-title">Welcome User</h1>
             <p className="login-description">
               Sign in to your QuickBite account to order fresh meals and track deliveries.

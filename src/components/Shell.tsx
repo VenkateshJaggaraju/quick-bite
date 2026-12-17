@@ -2,14 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
-import { useAuth } from '../auth/AuthContext'
+import { homeFor, useAuth } from '../auth/AuthContext'
 import type { Role } from '../types'
+import logo from '../assets/quickbite-logo.jpg'
 
 const NAV: Record<Role, { to: string; label: string }[]> = {
   CUSTOMER: [
-    { to: '/', label: 'Restaurants' },
     { to: '/cart', label: 'Cart' },
     { to: '/orders', label: 'My orders' },
+    { to: '/restaurants', label: 'Restaurants' },
   ],
   RESTAURANT_OWNER: [
     { to: '/restaurant', label: 'Incoming orders' },
@@ -46,13 +47,18 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
-          <span className="text-lg font-bold text-brand">QuickBite</span>
+      <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/95 shadow-sm backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-5">
+          <NavLink to={homeFor(user.role)} aria-label="QuickBite home" className="shrink-0">
+            <img src={logo} alt="QuickBite" className="h-14 w-auto object-contain" />
+          </NavLink>
 
-          <nav className="flex flex-1 gap-4 text-sm">
-            <NavLink to="/features" className={navLinkClass}>
-              Feature Hub
+          <nav className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-base">
+            <NavLink to={homeFor(user.role)} end className={navLinkClass}>
+              Home
+            </NavLink>
+            <NavLink to="/games" className={navLinkClass}>
+              Games
             </NavLink>
             {NAV[user.role].map((item) => (
               <NavLink
@@ -64,11 +70,14 @@ export default function Shell({ children }: { children: ReactNode }) {
                 {item.label}
               </NavLink>
             ))}
+            <NavLink to="/features" className={navLinkClass}>
+              AI service
+            </NavLink>
           </nav>
 
           <NavLink
             to="/notifications"
-            className="text-sm text-stone-600 hover:text-ink"
+            className="text-base text-stone-600 hover:text-ink"
             aria-label="Notifications"
           >
             Alerts
@@ -79,7 +88,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             ) : null}
           </NavLink>
 
-          <span className="text-sm text-stone-500">{user.fullName}</span>
+          <span className="text-base text-stone-500">{user.fullName}</span>
           <button
             className="btn-ghost"
             onClick={async () => {

@@ -12,6 +12,8 @@ import type { Role } from './types'
 
 import { Login, Register } from './pages/AuthPages'
 import FeatureHub from './pages/FeatureHub'
+import Games from './pages/Games'
+import Home from './pages/customer/Home'
 import Restaurants from './pages/customer/Restaurants'
 import RestaurantMenu from './pages/customer/RestaurantMenu'
 import CartPage from './pages/customer/CartPage'
@@ -68,6 +70,8 @@ const router = createBrowserRouter([
     element: <AnyRole />,
     children: [
       { path: '/features', element: <FeatureHub /> },
+      { path: '/games', element: <Games /> },
+      { path: '/ai-service', element: <FeatureHub /> },
       { path: '/notifications', element: <Notifications /> },
     ],
   },
@@ -76,7 +80,8 @@ const router = createBrowserRouter([
   {
     element: <Guard role="CUSTOMER" />,
     children: [
-      { path: '/', element: <Restaurants /> },
+      { path: '/', element: <Home /> },
+      { path: '/restaurants', element: <Restaurants /> },
       { path: '/restaurants/:id', element: <RestaurantMenu /> },
       { path: '/cart', element: <CartPage /> },
       { path: '/orders', element: <MyOrders /> },

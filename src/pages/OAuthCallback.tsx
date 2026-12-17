@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import { ErrorNote } from '../components/ui'
 import type { AuthResponse } from '../types'
+import logo from '../assets/quickbite-logo.jpg'
 
 export default function OAuthCallback() {
   const { completeAuth } = useAuth()
@@ -32,6 +33,7 @@ export default function OAuthCallback() {
 
   return (
     <main className="mx-auto mt-16 max-w-md space-y-4 p-4">
+      <img src={logo} alt="QuickBite" className="h-12 w-auto object-contain" />
       <h1 className="text-xl font-semibold">Completing sign-in</h1>
       {error ? <ErrorNote msg={error} /> : <p>Please wait while QuickBite signs you in…</p>}
     </main>

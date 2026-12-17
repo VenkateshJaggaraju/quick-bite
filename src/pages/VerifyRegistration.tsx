@@ -3,8 +3,9 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import type { AuthResponse } from '../types'
+import logo from '../assets/quickbite-logo.jpg'
 
-export default function VerifyRegistration() {
+const VerifyRegistration = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const { completeAuth } = useAuth()
@@ -39,7 +40,7 @@ export default function VerifyRegistration() {
   return (
     <main className="grid min-h-screen place-items-center bg-orange-50 px-6 py-10 text-stone-900">
       <section className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-orange-950/10">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-orange-600">QuickBite</p>
+        <img src={logo} alt="QuickBite" className="mb-4 h-12 w-auto object-contain" />
         <h1 className="text-2xl font-bold">Check your email</h1>
         <p className="mt-3 text-sm leading-6 text-stone-600">
           Enter the six digit code we sent to finish creating your QuickBite account.
@@ -90,3 +91,5 @@ export default function VerifyRegistration() {
     </main>
   )
 }
+
+export default VerifyRegistration
