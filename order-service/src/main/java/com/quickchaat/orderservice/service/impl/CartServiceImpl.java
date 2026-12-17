@@ -18,7 +18,7 @@ public class CartServiceImpl implements CartService {
 
 //  RedisTemplate used to communicate with Redis.
     @Autowired
-    private StringRedisTemplate redisTemplate;
+    private StringRedisTemplate redis;
 
     @Autowired
     private ObjectMapper json;
@@ -36,7 +36,7 @@ public class CartServiceImpl implements CartService {
         HK: Type of the hash-field key inside the map.
         HV: Type of the hash-field value.
          */
-        return redisTemplate.opsForHash();
+        return redis.opsForHash();
     }
 
 //  Convert Redis-JSON-String into a CartItem Java object.
@@ -130,6 +130,6 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public void clear(Long customerId) {
-        redisTemplate.delete(key(customerId));
+        redis.delete(key(customerId));
     }
 }
