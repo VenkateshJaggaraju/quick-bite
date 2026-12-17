@@ -4,7 +4,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import type { Role } from '../types'
-import logo from '../assets/quickbite-logo.jpg'
+import logo from '../assets/quick-chaat.jpg'
 
 const NAV: Record<Role, { to: string; label: string }[]> = {
   CUSTOMER: [

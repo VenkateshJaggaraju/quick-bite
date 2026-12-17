@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import type { AuthResponse } from '../types'
-import logo from '../assets/quickbite-logo.jpg'
+import logo from '../assets/quick-chaat.jpg'
 
 const VerifyRegistration = () => {
   const [searchParams] = useSearchParams()

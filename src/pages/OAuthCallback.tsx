@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import { ErrorNote } from '../components/ui'
 import type { AuthResponse } from '../types'
-import logo from '../assets/quickbite-logo.jpg'
+import logo from '../assets/quick-chaat.jpg'
 
 export default function OAuthCallback() {
   const { completeAuth } = useAuth()

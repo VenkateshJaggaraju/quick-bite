@@ -6,7 +6,7 @@ import { api, errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
 import type { Role } from '../types'
 import { MotionBackground } from '../components/MotionBackground'
-import logo from '../assets/quickbite-logo.jpg'
+import logo from '../assets/quick-chaat.jpg'
 
 import '../styles/auth.css'
 import '../styles/login.css'
