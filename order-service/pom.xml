@@ -10,7 +10,7 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>com.quickbite</groupId>
+	<groupId>com.quickchaat</groupId>
 	<artifactId>order-service</artifactId>
 	<version>1.0.0</version>
 	<name>order-service</name>
@@ -35,9 +35,9 @@
 	</dependencyManagement>
 
 	<dependencies>
-		<!-- QuickBite Common Module (match the <version> in your common/pom.xml) -->
+		<!-- QuickChaat Common Module (match the <version> in your common/pom.xml) -->
 		<dependency>
-			<groupId>com.quickbite</groupId>
+			<groupId>com.quickchaat</groupId>
 			<artifactId>common</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>

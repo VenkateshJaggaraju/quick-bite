@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 001-create-feature-records
-      author: quickbite
+      author: quickchaat
       changes:
         - sqlFile:
             path: changelog/001-feature-records.sql

@@ -32,14 +32,14 @@ spring:
 eureka:
   client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
   instance.prefer-ip-address: true
-quickbite:
+quickchaat:
   jwt:
     secret: ${JWT_SECRET}
     access-minutes: 15
     refresh-days: 7
 
   admin:
-    email: admin@quickbite.com
+    email: admin@quickchaat.com
     password: Admin@123
 
   oauth2:

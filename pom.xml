@@ -8,11 +8,11 @@
     <version>4.2.0</version>
     <relativePath/>
   </parent>
-  <groupId>com.quickbite</groupId>
-  <artifactId>quickbite</artifactId>
+  <groupId>com.quickchaat</groupId>
+  <artifactId>quickchaat</artifactId>
   <version>1.0.0</version>
   <packaging>pom</packaging>
-  <name>quickbite</name>
+  <name>Quick Chaat</name>
   <properties>
     <java.version>17</java.version>
     <spring-cloud.version>2026.0.0</spring-cloud.version>
@@ -43,7 +43,7 @@
         <scope>import</scope>
       </dependency>
       <dependency>
-        <groupId>com.quickbite</groupId>
+        <groupId>com.quickchaat</groupId>
         <artifactId>common</artifactId>
         <version>0.0.1-SNAPSHOT</version>
       </dependency>

@@ -1,6 +1,6 @@
 --liquibase formatted sql
---changeset quickbite:001-payments
-CREATE TABLE payments (
+--changeset quickchaat:001-payments
+CREATE TABLE IF NOT EXISTS payments (
   id UUID PRIMARY KEY,
   order_id UUID NOT NULL UNIQUE,
   customer_id BIGINT NOT NULL,
@@ -11,4 +11,4 @@ CREATE TABLE payments (
   created_at TIMESTAMPTZ NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL
 );
-CREATE INDEX idx_payments_customer ON payments(customer_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_payments_customer ON payments(customer_id, created_at DESC);

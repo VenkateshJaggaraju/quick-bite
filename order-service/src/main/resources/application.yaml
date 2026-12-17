@@ -44,7 +44,7 @@ resilience4j:
         wait-duration-in-open-state: 15s
   timelimiter.configs.default.timeout-duration: 3s
 
-quickbite:
+quickchaat:
   order:
     # false = validate restaurant + menu prices via Feign. Set true only to run order-service without them.
     skip-remote-validation: false

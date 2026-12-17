@@ -1,13 +1,13 @@
 --liquibase formatted sql
---changeset quickbite:001-menu
-CREATE TABLE categories (
+--changeset quickchaat:001-menu
+CREATE TABLE IF NOT EXISTS categories (
   id BIGSERIAL PRIMARY KEY,
   restaurant_id BIGINT NOT NULL,
   name VARCHAR(100) NOT NULL,
   sort_order INT NOT NULL DEFAULT 0,
   UNIQUE (restaurant_id, name)
 );
-CREATE TABLE menu_items (
+CREATE TABLE IF NOT EXISTS menu_items (
   id BIGSERIAL PRIMARY KEY,
   restaurant_id BIGINT NOT NULL,
   category_id BIGINT REFERENCES categories(id),
@@ -17,4 +17,4 @@ CREATE TABLE menu_items (
   available BOOLEAN NOT NULL DEFAULT TRUE,
   image_url VARCHAR(500)
 );
-CREATE INDEX idx_items_restaurant ON menu_items(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_items_restaurant ON menu_items(restaurant_id);

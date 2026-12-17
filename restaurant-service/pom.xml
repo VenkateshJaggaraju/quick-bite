@@ -3,14 +3,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.quickbite</groupId>
-        <artifactId>quickbite</artifactId>
+        <groupId>com.quickchaat</groupId>
+        <artifactId>quickchaat</artifactId>
         <version>1.0.0</version>
     </parent>
     <artifactId>restaurant-service</artifactId>
     <dependencies>
         <dependency>
-            <groupId>com.quickbite</groupId>
+            <groupId>com.quickchaat</groupId>
             <artifactId>common</artifactId>
         </dependency>
         <dependency>

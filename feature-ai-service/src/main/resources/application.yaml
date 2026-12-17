@@ -5,7 +5,7 @@ spring:
     name: feature-service
   data:
     mongodb:
-      uri: ${MONGODB_URI:mongodb://${MONGO_HOST:localhost}:27017/quickbite_features}
+      uri: ${MONGODB_URI:mongodb://${MONGO_HOST:localhost}:27017/quickchaat_features}
   cloud:
     discovery:
       enabled: true
@@ -21,6 +21,6 @@ management:
       exposure:
         include: health,info
 
-quickbite:
+quickchaat:
   jwt:
     secret: ${JWT_SECRET}

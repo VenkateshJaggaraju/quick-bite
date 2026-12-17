@@ -1,6 +1,6 @@
 --liquibase formatted sql
---changeset quickbite:001-delivery
-CREATE TABLE delivery_partners (
+--changeset quickchaat:001-delivery
+CREATE TABLE IF NOT EXISTS delivery_partners (
   id BIGSERIAL PRIMARY KEY,
   user_id BIGINT NOT NULL UNIQUE,
   name VARCHAR(120),
@@ -11,7 +11,7 @@ CREATE TABLE delivery_partners (
   longitude DOUBLE PRECISION,
   location_updated_at TIMESTAMPTZ
 );
-CREATE TABLE deliveries (
+CREATE TABLE IF NOT EXISTS deliveries (
   id BIGSERIAL PRIMARY KEY,
   order_id UUID NOT NULL UNIQUE,
   restaurant_id BIGINT NOT NULL,
@@ -26,5 +26,5 @@ CREATE TABLE deliveries (
   created_at TIMESTAMPTZ NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL
 );
-CREATE INDEX idx_deliveries_partner ON deliveries(partner_id, status);
-CREATE INDEX idx_deliveries_status ON deliveries(status);
+CREATE INDEX IF NOT EXISTS idx_deliveries_partner ON deliveries(partner_id, status);
+CREATE INDEX IF NOT EXISTS idx_deliveries_status ON deliveries(status);

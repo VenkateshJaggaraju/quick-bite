@@ -10,11 +10,11 @@
         <relativePath/> <!-- Lookup parent from Maven Central -->
     </parent>
 
-    <groupId>com.quickbite</groupId>
+    <groupId>com.quickchaat</groupId>
     <artifactId>common</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>common</name>
-    <description>Shared DTOs, security filters, exception handlers, and messaging utilities for QuickBite</description>
+    <description>Shared DTOs, security filters, exception handlers, and messaging utilities for QuickChaat</description>
 
     <properties>
         <java.version>17</java.version>

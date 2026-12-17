@@ -1,6 +1,6 @@
 --liquibase formatted sql
---changeset quickbite:001-orders
-CREATE TABLE orders (
+--changeset quickchaat:001-orders
+CREATE TABLE IF NOT EXISTS orders (
   id UUID PRIMARY KEY,
   customer_id BIGINT NOT NULL,
   restaurant_id BIGINT NOT NULL,
@@ -13,9 +13,9 @@ CREATE TABLE orders (
   created_at TIMESTAMPTZ NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL
 );
-CREATE INDEX idx_orders_customer ON orders(customer_id);
-CREATE INDEX idx_orders_restaurant ON orders(restaurant_id, status);
-CREATE TABLE order_items (
+CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders(customer_id);
+CREATE INDEX IF NOT EXISTS idx_orders_restaurant ON orders(restaurant_id, status);
+CREATE TABLE IF NOT EXISTS order_items (
   id BIGSERIAL PRIMARY KEY,
   order_id UUID NOT NULL REFERENCES orders(id),
   menu_item_id BIGINT NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE order_items (
   unit_price NUMERIC(10,2) NOT NULL,
   quantity INT NOT NULL
 );
-CREATE TABLE order_status_history (
+CREATE TABLE IF NOT EXISTS order_status_history (
   id BIGSERIAL PRIMARY KEY,
   order_id UUID NOT NULL REFERENCES orders(id),
   status VARCHAR(30) NOT NULL,

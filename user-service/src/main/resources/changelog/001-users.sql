@@ -1,6 +1,6 @@
 --liquibase formatted sql
---changeset quickbite:001-users
-CREATE TABLE users (
+--changeset quickchaat:001-users
+CREATE TABLE IF NOT EXISTS users (
   id BIGSERIAL PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,
   password_hash VARCHAR(100) NOT NULL,

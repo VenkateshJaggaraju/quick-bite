@@ -1,6 +1,6 @@
 --liquibase formatted sql
---changeset quickbite:001-restaurants
-CREATE TABLE restaurants (
+--changeset quickchaat:001-restaurants
+CREATE TABLE IF NOT EXISTS restaurants (
   id BIGSERIAL PRIMARY KEY,
   owner_id BIGINT NOT NULL,
   name VARCHAR(150) NOT NULL,
@@ -14,5 +14,5 @@ CREATE TABLE restaurants (
   rejection_reason VARCHAR(255),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX idx_restaurants_owner ON restaurants(owner_id);
-CREATE INDEX idx_restaurants_geo ON restaurants(latitude, longitude);
+CREATE INDEX IF NOT EXISTS idx_restaurants_owner ON restaurants(owner_id);
+CREATE INDEX IF NOT EXISTS idx_restaurants_geo ON restaurants(latitude, longitude);

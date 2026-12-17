@@ -1,5 +1,5 @@
 server.port: 8085
-quickbite.jwt.secret: ${JWT_SECRET}
+quickchaat.jwt.secret: ${JWT_SECRET}
 spring:
   application.name: inventory-service
   datasource:
