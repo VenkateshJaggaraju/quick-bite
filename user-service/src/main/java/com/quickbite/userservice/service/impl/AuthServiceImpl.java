@@ -84,6 +84,8 @@ public class AuthServiceImpl implements AuthService {
                     .retrieve()
                     .toBodilessEntity();
         } catch (Exception e) {
+//            If notification-service is down or returns an error
+//            execution jumps to here executes wiping both redis-keys out before you can inspect them.
             redisTemplate.delete(java.util.List.of("registration:data:" + email,
                     "registration:otp:" + email));
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send verification email");
