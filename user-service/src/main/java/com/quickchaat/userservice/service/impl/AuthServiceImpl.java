@@ -74,6 +74,7 @@ public class AuthServiceImpl implements AuthService {
         try {
             String pending = objectMapper.writeValueAsString(request);
             String otp = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+
             redis.opsForValue().set("registration:data:" + email, pending, Duration.ofMinutes(10));
             redis.opsForValue().set("registration:otp:" + email, otp, Duration.ofMinutes(10));
 
@@ -88,6 +89,7 @@ public class AuthServiceImpl implements AuthService {
 //            execution jumps to here executes wiping both redis-keys out before you can inspect them.
             redis.delete(java.util.List.of("registration:data:" + email,
                     "registration:otp:" + email));
+
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send verification email");
         }
     }
@@ -96,10 +98,14 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public AuthResponse verifyRegistration(VerifyRegistrationRequest request) {
         String email = request.email().trim().toLowerCase();
+
         String expected = redis.opsForValue().get("registration:otp:" + email);
+
         if (expected == null || !expected.equals(request.otp()))
             throw ApiException.badRequest("Invalid or expired verification code");
+
         String pending = redis.opsForValue().get("registration:data:" + email);
+
         if (pending == null)
             throw ApiException.badRequest("Registration expired; please register again");
         try {
@@ -183,6 +189,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
+
         String id = redis.opsForValue().getAndDelete("pwd-reset:" + request.token());
 
         if (id == null)
