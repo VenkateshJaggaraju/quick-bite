@@ -1,5 +1,6 @@
 steps to run app:
 1. check whether redis, RabbitMQ are running or not through Docker. Ifn't run it.
+   
    docker run -d --name quickbite-redis -p 6379:6379 redis:7-alpine
    
    docker run -d --name quickbite-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
@@ -22,7 +23,9 @@ POSTMAN checking:
 {HTTP_method}: {api-gateway_URL}/{specific-api}
 
 eg.,for registration and login
+
   POST: http://localhost:8080/api/auth/register
+  
   POST: http://localhost:8080/api/auth/login
 
   frontend discovers the microservices through api-gateway
@@ -31,7 +34,8 @@ eg.,for registration and login
 
 key takeaways:
 •accessToken: a short lived JWT. Send it to protected endpoints in the header Authorization: Bearer <accessToken>.
-•refreshToken: a longer lived token used to get a new access token after it expires. Send it to POST http://localhost:8080/api/auth/refresh-token:
+•refreshToken: a longer lived token used to get a new access token after it expires. Send it to POST 
+http://localhost:8080/api/auth/refresh-token:
     {
       "refreshToken": "<refreshToken>"
     }
