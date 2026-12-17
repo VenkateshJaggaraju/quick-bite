@@ -1,12 +1,13 @@
 steps to run app:
 1. check whether redis, RabbitMQ are running or not through Docker. Ifn't run it.
    docker run -d --name quickbite-redis -p 6379:6379 redis:7-alpine
+   
    docker run -d --name quickbite-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
-2. discovery-service
-3. other services
-4. api-gateway
-5. frontend npm module
+3. discovery-service
+4. other services
+5. api-gateway
+6. frontend npm module
 
 eg. for registration and login
 1. check whether redis, RabbitMQ are running or not through Docker. Ifn't run it.
