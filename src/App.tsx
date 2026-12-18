@@ -59,7 +59,27 @@ function AnyRole() {
   )
 }
 
+function PublicHome() {
+  return (
+    <Shell>
+      <Home />
+    </Shell>
+  )
+}
+
+function GuestOrAuthenticated() {
+  return (
+    <Shell>
+      <Outlet />
+    </Shell>
+  )
+}
+
 const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <PublicHome />,
+  },
   {
     path: '/login',
     element: <Login />,
@@ -69,10 +89,15 @@ const router = createBrowserRouter([
     element: <Register />,
   },
   {
+    element: <GuestOrAuthenticated />,
+    children: [
+      { path: '/games', element: <Games /> },
+    ],
+  },
+  {
     element: <AnyRole />,
     children: [
       { path: '/features', element: <FeatureHub /> },
-      { path: '/games', element: <Games /> },
       { path: '/ai-service', element: <FeatureHub /> },
       { path: '/notifications', element: <Notifications /> },
     ],
@@ -84,7 +109,6 @@ const router = createBrowserRouter([
   {
     element: <Guard role="CUSTOMER" />,
     children: [
-      { path: '/', element: <Home /> },
       { path: '/restaurants', element: <Restaurants /> },
       { path: '/restaurants/:id', element: <RestaurantMenu /> },
       { path: '/cart', element: <CartPage /> },

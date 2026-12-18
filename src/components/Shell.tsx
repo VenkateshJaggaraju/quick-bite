@@ -1,28 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { homeFor, useAuth } from '../auth/AuthContext'
-import type { Role } from '../types'
 import logo from '../assets/quick-chaat.jpg'
-
-const NAV: Record<Role, { to: string; label: string }[]> = {
-  CUSTOMER: [
-    { to: '/cart', label: 'Cart' },
-    { to: '/orders', label: 'My orders' },
-    { to: '/restaurants', label: 'Restaurants' },
-  ],
-  RESTAURANT_OWNER: [
-    { to: '/restaurant', label: 'Incoming orders' },
-    { to: '/restaurant/menu', label: 'Menu' },
-  ],
-  DELIVERY_PARTNER: [{ to: '/delivery', label: 'Deliveries' }],
-  ADMIN: [
-    { to: '/admin', label: 'Overview' },
-    { to: '/admin/users', label: 'Users' },
-    { to: '/admin/restaurants', label: 'Restaurants' },
-  ],
-}
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -43,39 +24,40 @@ export default function Shell({ children }: { children: ReactNode }) {
       ).data.count,
   })
 
-  if (!user) return null
-
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-5">
-          <NavLink to={homeFor(user.role)} aria-label="QuickBite home" className="shrink-0">
+    <div className="min-h-screen bg-[#20201f] text-stone-100">
+      <header className="sticky top-0 z-50 border-b border-stone-700 bg-[#111111]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+          <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickBite home" className="shrink-0">
             <img src={logo} alt="QuickBite" className="h-14 w-auto object-contain" />
           </NavLink>
 
           <nav className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-base">
-            <NavLink to={homeFor(user.role)} end className={navLinkClass}>
+            <NavLink to={user ? homeFor(user.role) : '/'} end className={({ isActive }) => isActive ? 'font-semibold text-orange-500' : 'text-stone-300 hover:text-white'}>
               Home
             </NavLink>
-            <NavLink to="/games" className={navLinkClass}>
-              Games
+            <NavLink
+              to="/cart"
+              end
+              onClick={(event) => {
+                if (user && user.role !== 'CUSTOMER') event.preventDefault()
+              }}
+              aria-disabled={!!user && user.role !== 'CUSTOMER'}
+              title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
+              className={({ isActive }) => {
+                const restricted = !!user && user.role !== 'CUSTOMER'
+                return `${isActive ? 'font-semibold text-orange-500' : 'text-stone-300'} ${restricted ? 'cursor-not-allowed opacity-50' : 'hover:text-white'}`
+              }}
+            >
+              Cart
             </NavLink>
-            {NAV[user.role].map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end
-                className={navLinkClass}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink to="/features" className={navLinkClass}>
-              AI service
-            </NavLink>
+            <NavLink to="/orders" end className={navLinkClass}>My orders</NavLink>
+            <NavLink to="/restaurants" end className={navLinkClass}>Restaurants</NavLink>
+            <NavLink to="/games" className={navLinkClass}>Games</NavLink>
+            <NavLink to="/features" className={navLinkClass}>AI service</NavLink>
           </nav>
 
-          <NavLink
+          {user ? <><NavLink
             to="/notifications"
             className="text-base text-stone-600 hover:text-ink"
             aria-label="Notifications"
@@ -98,6 +80,10 @@ export default function Shell({ children }: { children: ReactNode }) {
           >
             Sign out
           </button>
+          </> : <div className="flex items-center gap-3">
+            <Link to="/login" className="rounded-md border border-stone-700 px-3 py-2 text-sm text-white hover:bg-stone-800">Login</Link>
+            <Link to="/register" className="rounded-md bg-orange-600 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-700">Sign up</Link>
+          </div>}
         </div>
       </header>
 
