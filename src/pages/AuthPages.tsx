@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
 import { api, errorMessage } from '../api/client'
 import { ErrorNote } from '../components/ui'
@@ -51,7 +51,7 @@ const SLIDES = [
   {
     title: 'Fast Local Delivery',
     description:
-      'Track your meal in real time from the kitchen to your doorstep with QuickChaat.',
+      'Track your meal in real time from the kitchen to your doorstep with QuickBite.',
   },
   {
     title: 'Exclusive Daily Deals',
@@ -153,14 +153,14 @@ function RegisterShowcase() {
     <div className="relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white md:w-[46%]">
       {/* Brand Header */}
       <div className="flex items-center justify-center gap-2.5">
-        <img src={logo} alt="QuickChaat" className="h-12 w-auto rounded bg-white object-contain" />
+        <img src={logo} alt="QuickBite" className="h-12 w-auto rounded bg-white object-contain" />
       </div>
 
       {/* Hero Copy */}
       <div className="my-auto py-8 text-center">
         <h2 className="mx-auto max-w-[260px] text-xl font-semibold leading-snug sm:text-2xl">
           Order your favorite food and let{' '}
-          <span className="font-extrabold">QuickChaat</span> deliver it for you!
+          <span className="font-extrabold">QuickBite</span> deliver it for you!
         </h2>
       </div>
 
@@ -214,8 +214,10 @@ function RegisterShowcase() {
 }
 
 export const Login = () => {
-  const { user, login, forgotPassword } = useAuth()
+  const { user, login, logout, forgotPassword } = useAuth()
   const nav = useNavigate()
+  const [searchParams] = useSearchParams()
+  const ownerLoginOnly = searchParams.get('role') === 'RESTAURANT_OWNER'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -227,6 +229,20 @@ export const Login = () => {
   const [notice, setNotice] = useState<string>()
 
   if (user) {
+    if (ownerLoginOnly && user.role !== 'RESTAURANT_OWNER') {
+      return (
+        <main className="flex min-h-screen items-center justify-center px-4">
+          <section className="max-w-md space-y-4 rounded-xl bg-white p-6 text-center shadow-xl">
+            <p role="alert" className="text-sm text-red-700">
+              You are restricted from adding restaurants. Sign in with a restaurant owner account.
+            </p>
+            <button className="login-submit" onClick={() => void logout()}>
+              Sign out
+            </button>
+          </section>
+        </main>
+      )
+    }
     return <Navigate to={homeFor(user.role)} replace />
   }
 
@@ -238,6 +254,13 @@ export const Login = () => {
 
     try {
       const loggedInUser = await login(email, password)
+      if (ownerLoginOnly && loggedInUser.role !== 'RESTAURANT_OWNER') {
+        await logout()
+        setErr(
+          'You are restricted from adding restaurants. Sign in with a restaurant owner account.',
+        )
+        return
+      }
       if (rememberMe) {
         localStorage.setItem('qb.rememberedEmail', email)
       } else {
@@ -265,6 +288,7 @@ export const Login = () => {
     setForgotSubmitting(true)
 
     try {
+      // Throws (404 "No account found...") for an unregistered email, so we stay on the login page.
       await forgotPassword(normalizedEmail)
       nav('/forgot-password', { state: { email: normalizedEmail } })
     } catch (x) {
@@ -283,10 +307,12 @@ export const Login = () => {
 
         <div className="flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900 sm:px-12">
           <div className="login-header">
-            <img src={logo} alt="QuickChaat" className="mx-auto mb-3 h-12 w-auto object-contain" />
+            <img src={logo} alt="QuickBite" className="mx-auto mb-3 h-12 w-auto object-contain" />
             <h1 className="login-title">Welcome User</h1>
             <p className="login-description">
-              Sign in to your QuickChaat account to order fresh meals and track deliveries.
+              {ownerLoginOnly
+                ? 'Sign in with your restaurant owner account to add and manage restaurants.'
+                : 'Sign in to your QuickBite account to order fresh meals and track deliveries.'}
             </p>
           </div>
 
@@ -384,6 +410,7 @@ export const Login = () => {
               {submitting ? 'Logging in...' : 'Login'}
             </button>
 
+            {!ownerLoginOnly ? <>
             <button
               type="button"
               onClick={() => beginOAuth('google')}
@@ -427,11 +454,15 @@ export const Login = () => {
               </svg>
               <span>Sign in with GitHub</span>
             </button>
+            </> : null}
           </form>
 
           <p className="mt-7 text-center text-xs text-gray-500">
             Don't have an account?{' '}
-            <Link to="/register" className="font-semibold text-amber-500 hover:text-amber-600 hover:underline">
+            <Link
+              to={ownerLoginOnly ? '/register?role=RESTAURANT_OWNER' : '/register'}
+              className="font-semibold text-amber-500 hover:text-amber-600 hover:underline"
+            >
               Sign Up
             </Link>
           </p>
@@ -444,13 +475,23 @@ export const Login = () => {
 export const Register = () => {
   const { register } = useAuth()
   const nav = useNavigate()
+  const [searchParams] = useSearchParams()
+  const requestedRole = searchParams.get('role')
+  const ownerSignupOnly = requestedRole === 'RESTAURANT_OWNER'
+  const initialRole: Role = ownerSignupOnly ? 'RESTAURANT_OWNER' : 'CUSTOMER'
 
-  const [f, setF] = useState({
+  const [f, setF] = useState<{
+    fullName: string
+    email: string
+    password: string
+    phone: string
+    role: Role
+  }>({
     fullName: '',
     email: '',
     password: '',
     phone: '',
-    role: 'CUSTOMER' as Role,
+    role: initialRole,
   })
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -490,7 +531,7 @@ export const Register = () => {
               Let's create your account and get discounts up to 50%.
             </h1>
             <p className="register-description">
-              Join QuickChaat to discover nearby kitchens and enjoy fast doorstep delivery.
+              Join QuickBite to discover nearby kitchens and enjoy fast doorstep delivery.
             </p>
           </div>
 
@@ -583,22 +624,28 @@ export const Register = () => {
               >
                 I am a
               </label>
-              <select
-                id="register-role"
-                className="register-role cursor-pointer"
-                value={f.role}
-                onChange={(e) =>
-                  setF({
-                    ...f,
-                    role: e.target.value as Role,
-                  })
-                }
-                aria-label="I am a"
-              >
-                <option value="CUSTOMER">Customer</option>
-                <option value="RESTAURANT_OWNER">Restaurant owner</option>
-                <option value="DELIVERY_PARTNER">Delivery partner</option>
-              </select>
+              {ownerSignupOnly ? (
+                <p className="rounded-md border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm font-medium text-gray-900">
+                  Restaurant owner
+                </p>
+              ) : (
+                <select
+                  id="register-role"
+                  className="register-role cursor-pointer"
+                  value={f.role}
+                  onChange={(e) =>
+                    setF({
+                      ...f,
+                      role: e.target.value as Role,
+                    })
+                  }
+                  aria-label="I am a"
+                >
+                  <option value="CUSTOMER">Customer</option>
+                  <option value="RESTAURANT_OWNER">Restaurant owner</option>
+                  <option value="DELIVERY_PARTNER">Delivery partner</option>
+                </select>
+              )}
             </div>
 
             {/* Privacy Policy & Terms Checkbox */}

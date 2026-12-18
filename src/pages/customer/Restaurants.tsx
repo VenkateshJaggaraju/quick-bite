@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api, errorMessage } from '../../api/client'
 import { ErrorNote } from '../../components/ui'
@@ -7,8 +7,10 @@ import { useAuth } from '../../auth/AuthContext'
 import type { Restaurant } from '../../types'
 
 export default function Restaurants() {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
+  const [showOwnerPrompt, setShowOwnerPrompt] = useState(false)
   const restaurants = useQuery({
     queryKey: ['restaurants'],
     queryFn: async () => (await api.get<Restaurant[]>('/api/restaurants')).data,
@@ -22,6 +24,18 @@ export default function Restaurants() {
     )
   }, [restaurants.data, search])
 
+  const continueAsOwner = async () => {
+    if (user) await logout()
+    setShowOwnerPrompt(false)
+    navigate('/login?role=RESTAURANT_OWNER')
+  }
+
+  const createOwnerAccount = async () => {
+    if (user) await logout()
+    setShowOwnerPrompt(false)
+    navigate('/register?role=RESTAURANT_OWNER')
+  }
+
   return (
     <section className="space-y-5">
       <header className="space-y-6">
@@ -30,12 +44,15 @@ export default function Restaurants() {
           <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">Discover</p>
           <h1 className="mt-1 text-2xl font-bold text-white">Restaurants</h1>
           </div>
-          <Link
-            to={user ? '/restaurant' : '/login'}
+          <button
+            type="button"
+            onClick={() => {
+              setShowOwnerPrompt(true)
+            }}
             className="shrink-0 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
           >
             Add restaurant
-          </Link>
+          </button>
         </div>
         <label className="relative block w-full max-w-xl">
           <span className="sr-only">Search for restaurant</span>
@@ -77,6 +94,55 @@ export default function Restaurants() {
           </Link>
         ))}
       </div>
+
+      {showOwnerPrompt ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowOwnerPrompt(false)
+          }}
+        >
+          <section
+            aria-labelledby="owner-prompt-title"
+            aria-modal="true"
+            className="w-full max-w-md space-y-4 rounded-xl border border-stone-700 bg-[#111] p-6 text-white shadow-2xl"
+            role="dialog"
+          >
+            <div>
+              <h2 id="owner-prompt-title" className="text-xl font-bold">
+                Are you a restaurant owner?
+              </h2>
+              <p className="mt-2 text-sm text-stone-300">
+                Restaurant owners can register a restaurant and manage incoming orders.
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-end gap-3">
+              <button
+                type="button"
+                onClick={createOwnerAccount}
+                className="rounded-lg border border-stone-600 px-4 py-2 text-sm font-semibold hover:bg-stone-800"
+              >
+                No, create an owner account
+              </button>
+              <button
+                type="button"
+                onClick={continueAsOwner}
+                className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold hover:bg-orange-700"
+              >
+                Yes, continue
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowOwnerPrompt(false)}
+              className="text-sm text-stone-400 underline hover:text-white"
+            >
+              Cancel
+            </button>
+          </section>
+        </div>
+      ) : null}
     </section>
   )
 }

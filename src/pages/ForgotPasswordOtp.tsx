@@ -1,37 +1,36 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import logo from '../assets/quick-chaat.jpg'
+
+const RESEND_SECONDS = 30
 
 const ForgotPasswordOtp = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const email = typeof location.state?.email === 'string' ? location.state.email : ''
+  // The email is only ever set by the login page AFTER the backend confirmed the account exists.
+  const email = (location.state as { email?: string } | null)?.email ?? ''
   const [otp, setOtp] = useState('')
   const [message, setMessage] = useState('')
+  const [info, setInfo] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [resending, setResending] = useState(false)
-  const [secondsLeft, setSecondsLeft] = useState(30)
+  const [cooldown, setCooldown] = useState(RESEND_SECONDS)
 
   useEffect(() => {
-    if (!email) navigate('/login', { replace: true })
-  }, [email, navigate])
+    if (cooldown <= 0) return
+    const timer = window.setTimeout(() => setCooldown((value) => value - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [cooldown])
 
-  useEffect(() => {
-    if (secondsLeft <= 0) return
-
-    const timer = window.setInterval(() => {
-      setSecondsLeft((seconds) => Math.max(seconds - 1, 0))
-    }, 1000)
-
-    return () => window.clearInterval(timer)
-  }, [secondsLeft])
-
-  if (!email) return null
+  // Opened directly (or after a refresh) without a verified email -> back to login.
+  if (!email) {
+    return <Navigate to="/login" replace />
+  }
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setMessage('')
+    setInfo('')
     setSubmitting(true)
 
     try {
@@ -46,40 +45,31 @@ const ForgotPasswordOtp = () => {
 
   const resend = async () => {
     setMessage('')
-    setResending(true)
+    setInfo('')
 
     try {
       await api.post('/api/auth/forgot-password', { email })
       setOtp('')
-      setSecondsLeft(30)
-      setMessage('A new OTP has been sent to your email.')
+      setCooldown(RESEND_SECONDS)
+      setInfo('A new code has been sent.')
     } catch (error) {
       setMessage(errorMessage(error))
-    } finally {
-      setResending(false)
     }
   }
 
   return (
     <main className="grid min-h-screen place-items-center bg-orange-50 px-6 py-10 text-stone-900">
       <section className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-orange-950/10">
-        <img src={logo} alt="QuickChaat" className="mb-4 h-12 w-auto object-contain" />
+        <img src={logo} alt="QuickBite" className="mb-4 h-12 w-auto object-contain" />
         <h1 className="text-2xl font-bold">Verify reset code</h1>
         <p className="mt-3 text-sm leading-6 text-stone-600">
-          Enter the six-digit OTP sent to <strong>{email}</strong>.
+          Enter the six-digit OTP sent to your email address.
         </p>
 
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="reset-email" className="mb-1.5 block text-sm font-medium">Email</label>
-            <input
-              id="reset-email"
-              type="email"
-              readOnly
-              value={email}
-              className="w-full rounded-lg border border-stone-300 bg-stone-100 px-3 py-2.5 text-stone-600 outline-none"
-            />
-          </div>
+          <p className="text-sm text-stone-600">
+            Code sent to <span className="font-medium text-stone-900">{email}</span>
+          </p>
           <div>
             <label htmlFor="reset-otp" className="mb-1.5 block text-sm font-medium">OTP</label>
             <input
@@ -95,7 +85,8 @@ const ForgotPasswordOtp = () => {
               className="w-full rounded-lg border border-stone-300 px-3 py-2.5 tracking-[0.3em] outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
             />
           </div>
-          {message && <p role="status" className="text-sm text-red-700">{message}</p>}
+          {message && <p role="alert" className="text-sm text-red-700">{message}</p>}
+          {info && <p role="status" className="text-sm text-green-700">{info}</p>}
           <button
             type="submit"
             disabled={submitting}
@@ -105,16 +96,16 @@ const ForgotPasswordOtp = () => {
           </button>
         </form>
 
-        <button
-          type="button"
-          onClick={resend}
-          disabled={resending || secondsLeft > 0}
-          className="mt-4 w-full text-sm font-medium text-orange-700 hover:underline disabled:cursor-not-allowed disabled:text-stone-400 disabled:no-underline"
-        >
-          {resending ? 'Sending…' : secondsLeft > 0 ? `Resend OTP in ${secondsLeft}s` : 'Resend OTP'}
-        </button>
-
         <p className="mt-5 text-center text-sm text-stone-600">
+          <button
+            type="button"
+            onClick={resend}
+            disabled={cooldown > 0}
+            className="font-medium text-orange-700 hover:underline disabled:cursor-not-allowed disabled:opacity-60 disabled:no-underline"
+          >
+            {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
+          </button>
+          <span className="mx-2">·</span>
           <Link to="/login" className="font-medium text-orange-700 hover:underline">Back to login</Link>
         </p>
       </section>

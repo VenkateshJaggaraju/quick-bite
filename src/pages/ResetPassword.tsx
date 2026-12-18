@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import logo from '../assets/quick-chaat.jpg'
 
@@ -14,11 +14,10 @@ const ResetPassword = () => {
   const [message, setMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
-  useEffect(() => {
-    if (!email || !otp) navigate('/login', { replace: true })
-  }, [email, navigate, otp])
-
-  if (!email || !otp) return null
+  // Only reachable after the OTP step succeeded.
+  if (!email || !otp) {
+    return <Navigate to="/login" replace />
+  }
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -32,7 +31,11 @@ const ResetPassword = () => {
     setSubmitting(true)
 
     try {
-      await api.post('/api/auth/reset-password', { email, otp, newPassword })
+      await api.post('/api/auth/reset-password', {
+        email,
+        otp,
+        newPassword,
+      })
       navigate('/login', { replace: true, state: { resetComplete: true } })
     } catch (error) {
       setMessage(errorMessage(error))

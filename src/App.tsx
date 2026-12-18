@@ -107,9 +107,14 @@ const router = createBrowserRouter([
   { path: '/forgot-password', element: <ForgotPasswordOtp /> },
   { path: '/reset-password', element: <ResetPassword /> },
   {
-    element: <Guard role="CUSTOMER" />,
+    element: <GuestOrAuthenticated />,
     children: [
       { path: '/restaurants', element: <Restaurants /> },
+    ],
+  },
+  {
+    element: <Guard role="CUSTOMER" />,
+    children: [
       { path: '/restaurants/:id', element: <RestaurantMenu /> },
       { path: '/cart', element: <CartPage /> },
       { path: '/orders', element: <MyOrders /> },
