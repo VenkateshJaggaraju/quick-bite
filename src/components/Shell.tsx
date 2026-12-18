@@ -28,8 +28,8 @@ export default function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[#20201f] text-stone-100">
       <header className="sticky top-0 z-50 border-b border-stone-700 bg-[#111111]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
-          <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickBite home" className="shrink-0">
-            <img src={logo} alt="QuickBite" className="h-14 w-auto object-contain" />
+          <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickChaat home" className="shrink-0">
+            <img src={logo} alt="QuickChaat" className="h-14 w-auto object-contain" />
           </NavLink>
 
           <nav className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-base">

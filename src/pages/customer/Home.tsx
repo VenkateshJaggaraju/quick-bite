@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <section className="min-h-[calc(100vh-100px)]">
       <div className="mb-4">
-        <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">QuickBite picks</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">QuickChaat picks</p>
         <h1 className="mt-1 text-2xl font-bold text-white">Good food, delivered</h1>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">

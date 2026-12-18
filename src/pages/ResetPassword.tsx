@@ -44,7 +44,7 @@ const ResetPassword = () => {
   return (
     <main className="grid min-h-screen place-items-center bg-orange-50 px-6 py-10 text-stone-900">
       <section className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-orange-950/10">
-        <img src={logo} alt="QuickBite" className="mb-4 h-12 w-auto object-contain" />
+        <img src={logo} alt="QuickChaat" className="mb-4 h-12 w-auto object-contain" />
         <h1 className="text-2xl font-bold">Create a new password</h1>
         <p className="mt-3 text-sm leading-6 text-stone-600">
           Choose a new password and enter it again to confirm.

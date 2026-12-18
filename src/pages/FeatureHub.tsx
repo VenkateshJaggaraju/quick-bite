@@ -184,7 +184,7 @@ export default function FeatureHub() {
     <div className="space-y-8">
       <section className="rounded-3xl bg-gradient-to-r from-orange-600 to-amber-500 p-7 text-white shadow-sm">
         <p className="text-sm font-semibold uppercase tracking-widest text-orange-100">
-          QuickBite Innovation Hub
+          QuickChaat Innovation Hub
         </p>
         <h1 className="mt-2 text-3xl font-bold">
           Food, smarter. Waste less. Deliver better.
@@ -479,7 +479,7 @@ export default function FeatureHub() {
                 className="rounded-xl bg-stone-50 p-3"
               >
                 <p className="font-semibold">
-                  {String(record.title ?? 'Saved QuickBite item')}
+                  {String(record.title ?? 'Saved QuickChaat item')}
                 </p>
                 <p className="text-sm text-stone-600">
                   {String(record.description ?? '')}

@@ -33,9 +33,9 @@ export default function OAuthCallback() {
 
   return (
     <main className="mx-auto mt-16 max-w-md space-y-4 p-4">
-      <img src={logo} alt="QuickBite" className="h-12 w-auto object-contain" />
+      <img src={logo} alt="QuickChaat" className="h-12 w-auto object-contain" />
       <h1 className="text-xl font-semibold">Completing sign-in</h1>
-      {error ? <ErrorNote msg={error} /> : <p>Please wait while QuickBite signs you in…</p>}
+      {error ? <ErrorNote msg={error} /> : <p>Please wait while QuickChaat signs you in…</p>}
     </main>
   )
 }

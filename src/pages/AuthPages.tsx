@@ -51,7 +51,7 @@ const SLIDES = [
   {
     title: 'Fast Local Delivery',
     description:
-      'Track your meal in real time from the kitchen to your doorstep with QuickBite.',
+      'Track your meal in real time from the kitchen to your doorstep with QuickChaat.',
   },
   {
     title: 'Exclusive Daily Deals',
@@ -153,14 +153,14 @@ function RegisterShowcase() {
     <div className="relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white md:w-[46%]">
       {/* Brand Header */}
       <div className="flex items-center justify-center gap-2.5">
-        <img src={logo} alt="QuickBite" className="h-12 w-auto rounded bg-white object-contain" />
+        <img src={logo} alt="QuickChaat" className="h-12 w-auto rounded bg-white object-contain" />
       </div>
 
       {/* Hero Copy */}
       <div className="my-auto py-8 text-center">
         <h2 className="mx-auto max-w-[260px] text-xl font-semibold leading-snug sm:text-2xl">
           Order your favorite food and let{' '}
-          <span className="font-extrabold">QuickBite</span> deliver it for you!
+          <span className="font-extrabold">QuickChaat</span> deliver it for you!
         </h2>
       </div>
 
@@ -283,10 +283,10 @@ export const Login = () => {
 
         <div className="flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900 sm:px-12">
           <div className="login-header">
-            <img src={logo} alt="QuickBite" className="mx-auto mb-3 h-12 w-auto object-contain" />
+            <img src={logo} alt="QuickChaat" className="mx-auto mb-3 h-12 w-auto object-contain" />
             <h1 className="login-title">Welcome User</h1>
             <p className="login-description">
-              Sign in to your QuickBite account to order fresh meals and track deliveries.
+              Sign in to your QuickChaat account to order fresh meals and track deliveries.
             </p>
           </div>
 
@@ -490,7 +490,7 @@ export const Register = () => {
               Let's create your account and get discounts up to 50%.
             </h1>
             <p className="register-description">
-              Join QuickBite to discover nearby kitchens and enjoy fast doorstep delivery.
+              Join QuickChaat to discover nearby kitchens and enjoy fast doorstep delivery.
             </p>
           </div>
 
