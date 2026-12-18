@@ -29,7 +29,8 @@ public class RestaurantController {
     }
 
     @PostMapping("/api/restaurants/filter")
-    public PageResponse<RestaurantResponse> list(@AuthenticationPrincipal AuthUser user, @RequestBody(required = false) RestaurantSearchRequest request, Pageable pageable) {
+    public PageResponse<RestaurantResponse> list(@AuthenticationPrincipal AuthUser user,
+                                                 @RequestBody(required = false) RestaurantSearchRequest request, Pageable pageable) {
         RestaurantSearchRequest filters = request == null ? new RestaurantSearchRequest(null, null, null, null) : request;
         return restaurantService.search(user, filters.q(), filters.cuisine(), filters.open(), filters.approval(), pageable);
     }
@@ -37,6 +38,12 @@ public class RestaurantController {
     @PostMapping("/api/restaurants/search")
     public PageResponse<RestaurantResponse> search(@AuthenticationPrincipal AuthUser user, @RequestBody RestaurantSearchRequest request, Pageable pageable) {
         return restaurantService.search(user, request.q(), request.cuisine(), request.open(), request.approval(), pageable);
+    }
+
+    @GetMapping("/api/restaurants/customer")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public PageResponse<RestaurantResponse> allForCustomer(@AuthenticationPrincipal AuthUser user, Pageable pageable) {
+        return restaurantService.search(user, null, null, null, null, pageable);
     }
 
     @PostMapping("/api/restaurants/nearby")
