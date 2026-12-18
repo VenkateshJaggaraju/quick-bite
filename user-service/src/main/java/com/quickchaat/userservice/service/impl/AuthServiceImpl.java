@@ -224,7 +224,8 @@ public class AuthServiceImpl implements AuthService {
                     .toBodilessEntity();
         } catch (Exception e) {
             redis.delete(List.of(resetOtpKey(email), resetCooldownKey(email)));
-            log.warn("Unable to send password reset email: {}", e.getMessage());
+//            log.warn("Unable to send password reset email: {}", e.getMessage());
+            log.warn("Unable to send password reset email: {}", e);
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send password reset email");
         }
     }
