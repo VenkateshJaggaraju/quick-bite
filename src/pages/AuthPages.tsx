@@ -214,7 +214,7 @@ function RegisterShowcase() {
 }
 
 export const Login = () => {
-  const { user, login } = useAuth()
+  const { user, login, forgotPassword } = useAuth()
   const nav = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -222,7 +222,9 @@ export const Login = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [forgotSubmitting, setForgotSubmitting] = useState(false)
   const [err, setErr] = useState<string>()
+  const [notice, setNotice] = useState<string>()
 
   if (user) {
     return <Navigate to={homeFor(user.role)} replace />
@@ -231,6 +233,7 @@ export const Login = () => {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setErr(undefined)
+    setNotice(undefined)
     setSubmitting(true)
 
     try {
@@ -245,6 +248,29 @@ export const Login = () => {
       setErr(errorMessage(x))
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const requestPasswordReset = async () => {
+    const normalizedEmail = email.trim()
+
+    setErr(undefined)
+    setNotice(undefined)
+
+    if (!normalizedEmail) {
+      setErr('Enter your email address first.')
+      return
+    }
+
+    setForgotSubmitting(true)
+
+    try {
+      await forgotPassword(normalizedEmail)
+      nav('/forgot-password', { state: { email: normalizedEmail } })
+    } catch (x) {
+      setErr(errorMessage(x))
+    } finally {
+      setForgotSubmitting(false)
     }
   }
 
@@ -337,12 +363,22 @@ export const Login = () => {
                 <span>Remember Me</span>
               </label>
 
-              <Link to="/login" className="login-forgot">
-                Recover Password
-              </Link>
+              <button
+                type="button"
+                onClick={requestPasswordReset}
+                disabled={forgotSubmitting}
+                className="login-forgot cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {forgotSubmitting ? 'Sending...' : 'Forgot Password'}
+              </button>
             </div>
 
             <ErrorNote msg={err} />
+            {notice && (
+              <p role="status" className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
+                {notice}
+              </p>
+            )}
 
             <button type="submit" disabled={submitting} className="login-submit">
               {submitting ? 'Logging in...' : 'Login'}

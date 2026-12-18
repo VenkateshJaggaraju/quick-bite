@@ -7,6 +7,7 @@ interface AuthContextValue {
   user: User | null
   completeAuth: (auth: AuthResponse) => User
   login: (email: string, password: string) => Promise<User>
+  forgotPassword: (email: string) => Promise<{ message?: string }>
   register: (input: {
     email: string
     password: string
@@ -53,6 +54,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         password,
       })
       return acceptAuth(response.data)
+    },
+
+    forgotPassword: async (email) => {
+      const response = await api.post<{ message?: string }>(
+        '/api/auth/forgot-password',
+        { email },
+      )
+      return response.data ?? {}
     },
 
     register: async (input) => {

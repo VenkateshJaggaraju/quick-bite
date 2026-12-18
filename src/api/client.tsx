@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { isAxiosError } from 'axios'
 import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import type { AuthResponse } from '../types'
 
@@ -78,7 +78,22 @@ api.interceptors.response.use(undefined, async (error: AxiosError) => {
 })
 
 export const errorMessage = (error: unknown): string => {
-  if (error instanceof Error) {
+  if (isAxiosError(error)) {
+    if (!error.response) {
+      return 'Cannot reach the server. Please try again.'
+    }
+
+    const data = error.response.data as
+      | { message?: unknown; detail?: unknown }
+      | string
+      | undefined
+
+    // Backend sends {message} from some endpoints and Spring ProblemDetail {detail} from others.
+    const backend = typeof data === 'string' ? data : (data?.message ?? data?.detail)
+    if (typeof backend === 'string' && backend.trim()) {
+      return backend
+    }
+  } else if (error instanceof Error) {
     return error.message
   }
 
