@@ -1,3 +1,4 @@
+import '../../styles/Restaurants.css'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -6,14 +7,46 @@ import { ErrorNote } from '../../components/ui'
 import { useAuth } from '../../auth/AuthContext'
 import type { Restaurant } from '../../types'
 
+function restaurantListFrom(payload: unknown): Restaurant[] {
+  if (Array.isArray(payload)) return payload as Restaurant[]
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('The customer restaurants API returned an invalid response.')
+  }
+
+  const response = payload as {
+    content?: unknown
+    restaurants?: unknown
+    data?: unknown
+    items?: unknown
+  }
+  for (const value of [
+    response.content,
+    response.restaurants,
+    response.data,
+    response.items,
+  ]) {
+    if (value === undefined || value === null) continue
+    try {
+      return restaurantListFrom(value)
+    } catch {
+      // Continue through common response wrappers such as { data: { content: [] } }.
+    }
+  }
+
+  throw new Error('The customer restaurants API response has no restaurant list.')
+}
+
 export default function Restaurants() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [showOwnerPrompt, setShowOwnerPrompt] = useState(false)
   const restaurants = useQuery({
-    queryKey: ['restaurants'],
-    queryFn: async () => (await api.get<Restaurant[]>('/api/restaurants')).data,
+    queryKey: ['restaurants', 'customer'],
+    queryFn: async () => {
+      const response = await api.get<unknown>('/api/restaurants/customer')
+      return restaurantListFrom(response.data)
+    },
   })
   const filtered = useMemo(() => {
     const term = search.trim().toLocaleLowerCase()
@@ -37,33 +70,33 @@ export default function Restaurants() {
   }
 
   return (
-    <section className="space-y-5">
-      <header className="space-y-6">
-        <div className="flex items-center justify-between gap-4">
+    <section className="restaurants-utility-1">
+      <header className="restaurants-utility-2">
+        <div className="restaurants-utility-3">
           <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">Discover</p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Restaurants</h1>
+          <p className="restaurants-utility-4">Discover</p>
+          <h1 className="restaurants-utility-5">Restaurants</h1>
           </div>
           <button
             type="button"
             onClick={() => {
               setShowOwnerPrompt(true)
             }}
-            className="shrink-0 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+            className="restaurants-utility-6"
           >
             Add restaurant
           </button>
         </div>
-        <label className="relative block w-full max-w-xl">
-          <span className="sr-only">Search for restaurant</span>
+        <label className="restaurants-utility-7">
+          <span className="restaurants-utility-8">Search for restaurant</span>
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search for restaurant"
-            className="h-20 w-full rounded-2xl border-[3px] border-black bg-white px-6 pr-16 text-lg text-black placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="restaurants-utility-9"
           />
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="pointer-events-none absolute right-6 top-1/2 h-7 w-7 -translate-y-1/2 text-black">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="restaurants-utility-10">
             <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="2.5" />
             <path d="m16 16 5 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
@@ -71,33 +104,42 @@ export default function Restaurants() {
       </header>
 
       <ErrorNote msg={restaurants.isError ? errorMessage(restaurants.error) : undefined} />
-      {restaurants.isLoading ? <p className="text-stone-300">Loading restaurants…</p> : null}
+      {restaurants.isLoading ? <p className="restaurants-utility-11">Loading restaurants…</p> : null}
       {!restaurants.isLoading && !restaurants.isError && filtered.length === 0 ? (
-        <p className="text-stone-300">No restaurants found.</p>
+        <p className="restaurants-utility-11">No restaurants found.</p>
       ) : null}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="restaurants-utility-12">
         {filtered.map((restaurant) => (
-          <Link
+          <article
             key={restaurant.id}
-            to={`/restaurants/${restaurant.id}`}
-            className="overflow-hidden rounded-xl border border-stone-700 bg-[#111] transition hover:border-orange-500"
+            className="restaurants-utility-13"
           >
             {restaurant.imageUrl ? (
-              <img src={restaurant.imageUrl} alt="" className="h-40 w-full object-cover" />
+              <img src={restaurant.imageUrl} alt="" className="restaurants-utility-14" />
             ) : null}
-            <div className="p-4">
-              <h2 className="font-semibold text-white">{restaurant.name}</h2>
-              {restaurant.cuisine ? <p className="mt-1 text-sm text-stone-400">{restaurant.cuisine}</p> : null}
-              {restaurant.address ? <p className="mt-1 text-sm text-stone-400">{restaurant.address}</p> : null}
-              <p className="mt-2 text-sm text-orange-400">{restaurant.open ? 'Open' : 'Closed'}</p>
+            <div className="restaurants-utility-15">
+              <h2 className="restaurants-utility-16">{restaurant.name}</h2>
+              {restaurant.cuisine ? <p className="restaurants-utility-17">{restaurant.cuisine}</p> : null}
+              {restaurant.address ? <p className="restaurants-utility-17">{restaurant.address}</p> : null}
+              <p className="restaurants-utility-18">{restaurant.open ? 'Open' : 'Closed'}</p>
+              {restaurant.approvalStatus === 'APPROVED' ? (
+                <div className="restaurants-utility-19">
+                  <Link
+                    to={`/restaurants/${restaurant.id}`}
+                    className="restaurants-utility-20"
+                  >
+                    Menu
+                  </Link>
+                </div>
+              ) : null}
             </div>
-          </Link>
+          </article>
         ))}
       </div>
 
       {showOwnerPrompt ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
+          className="restaurants-utility-21"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setShowOwnerPrompt(false)
@@ -106,29 +148,29 @@ export default function Restaurants() {
           <section
             aria-labelledby="owner-prompt-title"
             aria-modal="true"
-            className="w-full max-w-md space-y-4 rounded-xl border border-stone-700 bg-[#111] p-6 text-white shadow-2xl"
+            className="restaurants-utility-22"
             role="dialog"
           >
             <div>
-              <h2 id="owner-prompt-title" className="text-xl font-bold">
+              <h2 id="owner-prompt-title" className="restaurants-utility-23">
                 Are you a restaurant owner?
               </h2>
-              <p className="mt-2 text-sm text-stone-300">
+              <p className="restaurants-utility-24">
                 Restaurant owners can register a restaurant and manage incoming orders.
               </p>
             </div>
-            <div className="flex flex-wrap justify-end gap-3">
+            <div className="restaurants-utility-25">
               <button
                 type="button"
                 onClick={createOwnerAccount}
-                className="rounded-lg border border-stone-600 px-4 py-2 text-sm font-semibold hover:bg-stone-800"
+                className="restaurants-utility-26"
               >
                 No, create an owner account
               </button>
               <button
                 type="button"
                 onClick={continueAsOwner}
-                className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold hover:bg-orange-700"
+                className="restaurants-utility-27"
               >
                 Yes, continue
               </button>
@@ -136,7 +178,7 @@ export default function Restaurants() {
             <button
               type="button"
               onClick={() => setShowOwnerPrompt(false)}
-              className="text-sm text-stone-400 underline hover:text-white"
+              className="restaurants-utility-28"
             >
               Cancel
             </button>

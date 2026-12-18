@@ -1,3 +1,4 @@
+import '../styles/AuthPages.css'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
@@ -11,31 +12,6 @@ import logo from '../assets/quick-chaat.jpg'
 import '../styles/auth.css'
 import '../styles/login.css'
 import '../styles/register.css'
-
-const LOGIN_INPUT_CLASS = [
-  'w-full rounded border border-gray-200 bg-gray-100',
-                    'py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400',
-                    'focus:border-amber-400 focus:bg-white focus:outline-none',
-].join(' ')
-
-const REGISTER_INPUT_CLASS = [
-  'w-full rounded-md border border-gray-200 bg-gray-100',
-                    'px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400',
-                    'outline-none transition focus:border-orange-500 focus:bg-white',
-                    'focus:ring-2 focus:ring-orange-100',
-].join(' ')
-
-const OAUTH_BUTTON_CLASS = [
-  'flex w-full items-center justify-center gap-2.5 rounded',
-                    'border border-gray-300 bg-white py-2.5 px-4 text-xs font-medium',
-                    'text-gray-700 transition hover:bg-gray-50 cursor-pointer',
-].join(' ')
-
-const REGISTER_OAUTH_BUTTON_CLASS = [
-  'flex w-full items-center justify-center gap-2.5 rounded-md',
-                    'border border-gray-200 bg-white py-2.5 px-4 text-xs font-medium',
-                    'text-gray-700 transition hover:bg-gray-50 cursor-pointer',
-].join(' ')
 
 const beginOAuth = (provider: 'google' | 'github') => {
   const baseUrl = (api.defaults.baseURL ?? window.location.origin).replace(/\/$/, '')
@@ -66,12 +42,12 @@ function FoodShowcase() {
 
   return (
     <div
-      className="relative flex flex-col items-center justify-between bg-gradient-to-b from-amber-400 via-amber-500 to-orange-500 px-8 py-10 text-white md:w-1/2"
+      className="authpages-utility-1"
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 320 240"
-        className="mt-2 h-52 w-full max-w-[300px] drop-shadow-xl sm:h-60"
+        className="authpages-utility-2"
       >
         <circle cx="58" cy="56" r="24" fill="none" stroke="#f97316" strokeWidth="10" opacity="0.65" />
         <path
@@ -123,23 +99,22 @@ function FoodShowcase() {
         <rect x="124" y="143" width="14" height="5" rx="2.5" transform="rotate(-12 124 143)" fill="#fef3c7" />
       </svg>
 
-      <div className="mt-6 text-center max-w-xs">
-        <h2 className="text-xl font-bold tracking-tight text-gray-900">
+      <div className="authpages-utility-3">
+        <h2 className="authpages-utility-4">
           {current.title}
         </h2>
-        <p className="mt-2 text-xs leading-relaxed text-amber-950/80">
+        <p className="authpages-utility-5">
           {current.description}
         </p>
 
-        <div className="mt-5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Showcase slides">
+        <div className="authpages-utility-6" role="tablist" aria-label="Showcase slides">
           {SLIDES.map((slide, idx) => (
             <button
               key={slide.title}
               type="button"
               onClick={() => setActiveSlide(idx)}
               aria-label={`Show slide ${idx + 1}: ${slide.title}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === activeSlide ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
-                }`}
+              className={`auth-slide-dot ${idx === activeSlide ? 'auth-slide-dot--active' : 'auth-slide-dot--inactive'}`}
             />
           ))}
         </div>
@@ -150,26 +125,26 @@ function FoodShowcase() {
 
 function RegisterShowcase() {
   return (
-    <div className="relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white md:w-[46%]">
+    <div className="authpages-utility-7">
       {/* Brand Header */}
-      <div className="flex items-center justify-center gap-2.5">
-        <img src={logo} alt="QuickBite" className="h-12 w-auto rounded bg-white object-contain" />
+      <div className="authpages-utility-8">
+        <img src={logo} alt="QuickBite" className="authpages-utility-9" />
       </div>
 
       {/* Hero Copy */}
-      <div className="my-auto py-8 text-center">
-        <h2 className="mx-auto max-w-[260px] text-xl font-semibold leading-snug sm:text-2xl">
+      <div className="authpages-utility-10">
+        <h2 className="authpages-utility-11">
           Order your favorite food and let{' '}
-          <span className="font-extrabold">QuickBite</span> deliver it for you!
+          <span className="authpages-utility-12">QuickBite</span> deliver it for you!
         </h2>
       </div>
 
       {/* Healthy Meal Bowl Illustration */}
-      <div className="mx-auto mt-2 w-full max-w-[320px] translate-y-2">
+      <div className="authpages-utility-13">
         <svg
           aria-hidden="true"
           viewBox="0 0 320 175"
-          className="h-40 w-full drop-shadow-2xl sm:h-44"
+          className="authpages-utility-14"
         >
           <path
             d="M24 58 C24 128, 86 164, 160 164 C234 164, 296 128, 296 58 Z"
@@ -231,9 +206,9 @@ export const Login = () => {
   if (user) {
     if (ownerLoginOnly && user.role !== 'RESTAURANT_OWNER') {
       return (
-        <main className="flex min-h-screen items-center justify-center px-4">
-          <section className="max-w-md space-y-4 rounded-xl bg-white p-6 text-center shadow-xl">
-            <p role="alert" className="text-sm text-red-700">
+        <main className="authpages-utility-15">
+          <section className="authpages-utility-16">
+            <p role="alert" className="authpages-utility-17">
               You are restricted from adding restaurants. Sign in with a restaurant owner account.
             </p>
             <button className="login-submit" onClick={() => void logout()}>
@@ -299,15 +274,15 @@ export const Login = () => {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 text-gray-900">
+    <main className="authpages-utility-18">
       <MotionBackground variant="login" />
 
-      <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl shadow-stone-900/10 md:flex-row">
+      <section className="authpages-utility-19">
         <FoodShowcase />
 
-        <div className="flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900 sm:px-12">
+        <div className="authpages-utility-20">
           <div className="login-header">
-            <img src={logo} alt="QuickBite" className="mx-auto mb-3 h-12 w-auto object-contain" />
+            <img src={logo} alt="QuickBite" className="authpages-utility-21" />
             <h1 className="login-title">Welcome User</h1>
             <p className="login-description">
               {ownerLoginOnly
@@ -317,8 +292,8 @@ export const Login = () => {
           </div>
 
           <form onSubmit={submit} className="login-form">
-            <div className="relative">
-              <label htmlFor="login-email" className="sr-only">
+            <div className="authpages-utility-22">
+              <label htmlFor="login-email" className="authpages-utility-23">
                 Email Id
               </label>
               <input
@@ -329,21 +304,21 @@ export const Login = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className={LOGIN_INPUT_CLASS}
+                className="auth-login-input"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+                className="authpages-utility-24"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </span>
             </div>
 
-            <div className="relative">
-              <label htmlFor="login-password" className="sr-only">
+            <div className="authpages-utility-22">
+              <label htmlFor="login-password" className="authpages-utility-23">
                 Password
               </label>
               <input
@@ -354,21 +329,21 @@ export const Login = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className={LOGIN_INPUT_CLASS}
+                className="auth-login-input"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-gray-700 cursor-pointer"
+                className="authpages-utility-26"
               >
                 {showPassword ? (
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
                 ) : (
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M3 3l18 18" />
                     <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
                     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
@@ -384,7 +359,7 @@ export const Login = () => {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-gray-300 accent-amber-500 cursor-pointer"
+                  className="authpages-utility-27"
                 />
                 <span>Remember Me</span>
               </label>
@@ -393,7 +368,7 @@ export const Login = () => {
                 type="button"
                 onClick={requestPasswordReset}
                 disabled={forgotSubmitting}
-                className="login-forgot cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                className="login-forgot authpages-utility-28"
               >
                 {forgotSubmitting ? 'Sending...' : 'Forgot Password'}
               </button>
@@ -401,7 +376,7 @@ export const Login = () => {
 
             <ErrorNote msg={err} />
             {notice && (
-              <p role="status" className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
+              <p role="status" className="authpages-utility-29">
                 {notice}
               </p>
             )}
@@ -414,9 +389,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => beginOAuth('google')}
-              className={OAUTH_BUTTON_CLASS}
+              className="auth-oauth-button"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="authpages-utility-25" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
@@ -439,9 +414,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => beginOAuth('github')}
-              className={OAUTH_BUTTON_CLASS}
+              className="auth-oauth-button"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg className="authpages-utility-25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d={[
                     'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24',
@@ -457,11 +432,11 @@ export const Login = () => {
             </> : null}
           </form>
 
-          <p className="mt-7 text-center text-xs text-gray-500">
+          <p className="authpages-utility-30">
             Don't have an account?{' '}
             <Link
               to={ownerLoginOnly ? '/register?role=RESTAURANT_OWNER' : '/register'}
-              className="font-semibold text-amber-500 hover:text-amber-600 hover:underline"
+              className="authpages-utility-31"
             >
               Sign Up
             </Link>
@@ -518,14 +493,14 @@ export const Register = () => {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 text-gray-900">
+    <main className="authpages-utility-18">
       <MotionBackground variant="register" />
 
-      <section className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15 md:flex-row">
+      <section className="authpages-utility-32">
         <RegisterShowcase />
 
         {/* Right Form Panel */}
-        <div className="flex flex-1 flex-col justify-center bg-white px-7 py-9 text-gray-900 sm:px-12">
+        <div className="authpages-utility-33">
           <div className="register-header">
             <h1 className="register-title">
               Let's create your account and get discounts up to 50%.
@@ -540,7 +515,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-name"
-                className="mb-1 block text-xs font-medium text-gray-800"
+                className="authpages-utility-34"
               >
                 Full name
               </label>
@@ -552,7 +527,7 @@ export const Register = () => {
                 value={f.fullName}
                 onChange={(e) => setF({ ...f, fullName: e.target.value })}
                 required
-                className={REGISTER_INPUT_CLASS}
+                className="auth-register-input"
               />
             </div>
 
@@ -560,7 +535,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-email"
-                className="mb-1 block text-xs font-medium text-gray-800"
+                className="authpages-utility-34"
               >
                 Email
               </label>
@@ -572,7 +547,7 @@ export const Register = () => {
                 value={f.email}
                 onChange={(e) => setF({ ...f, email: e.target.value })}
                 required
-                className={REGISTER_INPUT_CLASS}
+                className="auth-register-input"
               />
             </div>
 
@@ -580,7 +555,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-phone"
-                className="mb-1 block text-xs font-medium text-gray-800"
+                className="authpages-utility-34"
               >
                 Phone number
               </label>
@@ -591,7 +566,7 @@ export const Register = () => {
                 autoComplete="tel"
                 value={f.phone}
                 onChange={(e) => setF({ ...f, phone: e.target.value })}
-                className={REGISTER_INPUT_CLASS}
+                className="auth-register-input"
               />
             </div>
 
@@ -599,7 +574,7 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-password"
-                className="mb-1 block text-xs font-medium text-gray-800"
+                className="authpages-utility-34"
               >
                 Password
               </label>
@@ -612,7 +587,7 @@ export const Register = () => {
                 value={f.password}
                 onChange={(e) => setF({ ...f, password: e.target.value })}
                 required
-                className={REGISTER_INPUT_CLASS}
+                className="auth-register-input"
               />
             </div>
 
@@ -620,18 +595,18 @@ export const Register = () => {
             <div>
               <label
                 htmlFor="register-role"
-                className="mb-1 block text-xs font-medium text-gray-800"
+                className="authpages-utility-34"
               >
                 I am a
               </label>
               {ownerSignupOnly ? (
-                <p className="rounded-md border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm font-medium text-gray-900">
+                <p className="authpages-utility-35">
                   Restaurant owner
                 </p>
               ) : (
                 <select
                   id="register-role"
-                  className="register-role cursor-pointer"
+                  className="register-role authpages-utility-36"
                   value={f.role}
                   onChange={(e) =>
                     setF({
@@ -649,20 +624,20 @@ export const Register = () => {
             </div>
 
             {/* Privacy Policy & Terms Checkbox */}
-            <label className="flex items-start gap-2.5 pt-1 text-[11px] leading-snug text-gray-500 cursor-pointer select-none">
+            <label className="authpages-utility-37">
               <input
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-gray-300 accent-orange-500 cursor-pointer"
+                className="authpages-utility-38"
               />
               <span>
                 I have read the{' '}
-                <Link to="/register" className="text-sky-500 hover:underline">
+                <Link to="/register" className="authpages-utility-39">
                   Privacy Policy
                 </Link>{' '}
                 and agree to the{' '}
-                <Link to="/register" className="text-sky-500 hover:underline">
+                <Link to="/register" className="authpages-utility-39">
                   Terms of Service
                 </Link>
                 .
@@ -686,9 +661,9 @@ export const Register = () => {
               onClick={() =>
                 setErr('Google sign-up is not configured yet. Please fill in your details to register.')
               }
-              className={REGISTER_OAUTH_BUTTON_CLASS}
+              className="auth-register-oauth-button"
             >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="authpages-utility-25" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"
@@ -713,7 +688,7 @@ export const Register = () => {
           {/* Footer Sign In Link */}
           <p className="register-terms">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-sky-500 hover:underline">
+            <Link to="/login" className="authpages-utility-40">
               Sign in
             </Link>
           </p>

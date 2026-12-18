@@ -1,3 +1,4 @@
+import '../../styles/RestaurantMenu.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
@@ -42,10 +43,10 @@ export default function RestaurantMenu() {
   )
 
   return (
-    <div className="space-y-6">
+    <div className="restaurantmenu-utility-1">
       <div>
-        <h1 className="text-2xl font-bold">{restaurant.data?.name}</h1>
-        <p className="text-stone-600">{restaurant.data?.cuisine}</p>
+        <h1 className="restaurantmenu-utility-2">{restaurant.data?.name}</h1>
+        <p className="restaurantmenu-utility-3">{restaurant.data?.cuisine}</p>
       </div>
 
       <ErrorNote
@@ -54,19 +55,19 @@ export default function RestaurantMenu() {
 
       {groupedMenu.map(([category, items]) => (
         <section key={category}>
-          <h2 className="mb-2 text-lg font-semibold">{category}</h2>
-          <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+          <h2 className="restaurantmenu-utility-4">{category}</h2>
+          <ul className="restaurantmenu-utility-5">
             {items.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-4 p-4"
+                className="restaurantmenu-utility-6"
               >
                 <div>
-                  <p className="font-medium">{item.name}</p>
-                  <p className="text-sm text-stone-500">
+                  <p className="restaurantmenu-utility-7">{item.name}</p>
+                  <p className="restaurantmenu-utility-8">
                     {item.description}
                   </p>
-                  <p className="text-sm">{money(item.price)}</p>
+                  <p className="restaurantmenu-utility-9">{money(item.price)}</p>
                 </div>
                 <button
                   className="btn"

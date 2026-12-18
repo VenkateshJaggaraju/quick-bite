@@ -1,3 +1,4 @@
+import '../styles/Notifications.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { Empty } from '../components/ui'
@@ -36,7 +37,7 @@ export default function Notifications() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="notifications-utility-1">
       <button
         className="btn-ghost"
         onClick={() => markAllRead.mutate()}
@@ -50,13 +51,11 @@ export default function Notifications() {
           onClick={() =>
             !notification.read && markOneRead.mutate(notification.id)
           }
-          className={`card block w-full text-left ${
-            notification.read ? 'opacity-60' : 'border-brand'
-          }`}
+          className={`card notification-item ${notification.read ? 'notification-item--read' : 'notification-item--unread'}`}
         >
-          <p className="font-medium">{notification.title}</p>
-          <p className="text-sm text-stone-600">{notification.body}</p>
-          <p className="mt-1 text-xs text-stone-400">
+          <p className="notifications-utility-2">{notification.title}</p>
+          <p className="notifications-utility-3">{notification.body}</p>
+          <p className="notifications-utility-4">
             {new Date(notification.createdAt).toLocaleString()}
           </p>
         </button>

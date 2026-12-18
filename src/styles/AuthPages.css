@@ -1,0 +1,259 @@
+@reference "./index.css";
+
+.auth-login-input {
+  @apply w-full rounded border border-gray-200 bg-gray-100 py-2.5 pl-3.5 pr-10 text-sm text-gray-900 placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:outline-none;
+}
+
+.auth-register-input {
+  @apply w-full rounded-md border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-100;
+}
+
+.auth-oauth-button {
+  @apply flex w-full items-center justify-center gap-2.5 rounded border border-gray-300 bg-white px-4 py-2.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer;
+}
+
+.auth-register-oauth-button {
+  @apply flex w-full items-center justify-center gap-2.5 rounded-md border border-gray-200 bg-white px-4 py-2.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer;
+}
+
+.auth-slide-dot {
+  @apply h-1.5 rounded-full transition-all cursor-pointer;
+}
+
+.auth-slide-dot--active {
+  @apply w-5 bg-white;
+}
+
+.auth-slide-dot--inactive {
+  @apply w-1.5 bg-white/60 hover:bg-white/80;
+}
+
+.authpages-utility-1 {
+  @apply relative flex flex-col items-center justify-between bg-gradient-to-b from-amber-400 via-amber-500 to-orange-500 px-8 py-10 text-white;
+}
+@media (width >= 48rem) {
+  .authpages-utility-1 {
+    @apply w-1/2;
+  }
+}
+
+.authpages-utility-2 {
+  @apply mt-2 h-52 w-full max-w-[300px] drop-shadow-xl;
+}
+@media (width >= 40rem) {
+  .authpages-utility-2 {
+    @apply h-60;
+  }
+}
+
+.authpages-utility-3 {
+  @apply mt-6 text-center max-w-xs;
+}
+
+.authpages-utility-4 {
+  @apply text-xl font-bold tracking-tight text-gray-900;
+}
+
+.authpages-utility-5 {
+  @apply mt-2 text-xs leading-relaxed text-amber-950/80;
+}
+
+.authpages-utility-6 {
+  @apply mt-5 flex items-center justify-center gap-1.5;
+}
+
+.authpages-utility-7 {
+  @apply relative flex flex-col justify-between overflow-hidden bg-orange-500 px-8 pt-8 pb-0 text-white;
+}
+@media (width >= 48rem) {
+  .authpages-utility-7 {
+    @apply w-[46%];
+  }
+}
+
+.authpages-utility-8 {
+  @apply flex items-center justify-center gap-2.5;
+}
+
+.authpages-utility-9 {
+  @apply h-12 w-auto rounded bg-white object-contain;
+}
+
+.authpages-utility-10 {
+  @apply my-auto py-8 text-center;
+}
+
+.authpages-utility-11 {
+  @apply mx-auto max-w-[260px] text-xl font-semibold leading-snug;
+}
+@media (width >= 40rem) {
+  .authpages-utility-11 {
+    @apply text-2xl;
+  }
+}
+
+.authpages-utility-12 {
+  @apply font-extrabold;
+}
+
+.authpages-utility-13 {
+  @apply mx-auto mt-2 w-full max-w-[320px] translate-y-2;
+}
+
+.authpages-utility-14 {
+  @apply h-40 w-full drop-shadow-2xl;
+}
+@media (width >= 40rem) {
+  .authpages-utility-14 {
+    @apply h-44;
+  }
+}
+
+.authpages-utility-15 {
+  @apply flex min-h-screen items-center justify-center px-4;
+}
+
+.authpages-utility-16 {
+  @apply max-w-md space-y-4 rounded-xl bg-white p-6 text-center shadow-xl;
+}
+
+.authpages-utility-17 {
+  @apply text-sm text-red-700;
+}
+
+.authpages-utility-18 {
+  @apply relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 text-gray-900;
+}
+
+.authpages-utility-19 {
+  @apply relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl shadow-stone-900/10;
+}
+@media (width >= 48rem) {
+  .authpages-utility-19 {
+    @apply flex-row;
+  }
+}
+
+.authpages-utility-20 {
+  @apply flex flex-1 flex-col justify-center bg-white px-7 py-10 text-gray-900;
+}
+@media (width >= 40rem) {
+  .authpages-utility-20 {
+    @apply px-12;
+  }
+}
+
+.authpages-utility-21 {
+  @apply mx-auto mb-3 h-12 w-auto object-contain;
+}
+
+.authpages-utility-22 {
+  @apply relative;
+}
+
+.authpages-utility-23 {
+  @apply sr-only;
+}
+
+.authpages-utility-24 {
+  @apply pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500;
+}
+
+.authpages-utility-25 {
+  @apply h-4 w-4;
+}
+
+.authpages-utility-26 {
+  @apply absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-gray-500 cursor-pointer;
+}
+@variant hover {
+  .authpages-utility-26 {
+    @apply text-gray-700;
+  }
+}
+
+.authpages-utility-27 {
+  @apply h-3.5 w-3.5 rounded border-gray-300 accent-amber-500 cursor-pointer;
+}
+
+.authpages-utility-28 {
+  @apply cursor-pointer;
+}
+@variant disabled {
+  .authpages-utility-28 {
+    @apply cursor-not-allowed opacity-60;
+  }
+}
+
+.authpages-utility-29 {
+  @apply rounded-md bg-green-50 px-3 py-2 text-sm text-green-700;
+}
+
+.authpages-utility-30 {
+  @apply mt-7 text-center text-xs text-gray-500;
+}
+
+.authpages-utility-31 {
+  @apply font-semibold text-amber-500;
+}
+@variant hover {
+  .authpages-utility-31 {
+    @apply text-amber-600 underline;
+  }
+}
+
+.authpages-utility-32 {
+  @apply relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-orange-950/15;
+}
+@media (width >= 48rem) {
+  .authpages-utility-32 {
+    @apply flex-row;
+  }
+}
+
+.authpages-utility-33 {
+  @apply flex flex-1 flex-col justify-center bg-white px-7 py-9 text-gray-900;
+}
+@media (width >= 40rem) {
+  .authpages-utility-33 {
+    @apply px-12;
+  }
+}
+
+.authpages-utility-34 {
+  @apply mb-1 block text-xs font-medium text-gray-800;
+}
+
+.authpages-utility-35 {
+  @apply rounded-md border border-orange-200 bg-orange-50 px-3.5 py-2.5 text-sm font-medium text-gray-900;
+}
+
+.authpages-utility-36 {
+  @apply cursor-pointer;
+}
+
+.authpages-utility-37 {
+  @apply flex items-start gap-2.5 pt-1 text-[11px] leading-snug text-gray-500 cursor-pointer select-none;
+}
+
+.authpages-utility-38 {
+  @apply mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-gray-300 accent-orange-500 cursor-pointer;
+}
+
+.authpages-utility-39 {
+  @apply text-sky-500;
+}
+@variant hover {
+  .authpages-utility-39 {
+    @apply underline;
+  }
+}
+
+.authpages-utility-40 {
+  @apply font-medium text-sky-500;
+}
+@variant hover {
+  .authpages-utility-40 {
+    @apply underline;
+  }
+}

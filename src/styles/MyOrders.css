@@ -1,0 +1,30 @@
+@reference "./index.css";
+
+.myorders-utility-1 {
+  @apply space-y-3;
+}
+
+.myorders-utility-2 {
+  @apply flex items-center justify-between;
+}
+@variant hover {
+  .myorders-utility-2 {
+    @apply border-brand;
+  }
+}
+
+.myorders-utility-3 {
+  @apply font-medium;
+}
+
+.myorders-utility-4 {
+  @apply text-sm text-stone-500;
+}
+
+.myorders-utility-5 {
+  @apply flex items-center gap-3;
+}
+
+.myorders-utility-6 {
+  @apply text-sm;
+}

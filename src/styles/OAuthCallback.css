@@ -1,0 +1,13 @@
+@reference "./index.css";
+
+.oauthcallback-utility-1 {
+  @apply mx-auto mt-16 max-w-md space-y-4 p-4;
+}
+
+.oauthcallback-utility-2 {
+  @apply h-12 w-auto object-contain;
+}
+
+.oauthcallback-utility-3 {
+  @apply text-xl font-semibold;
+}

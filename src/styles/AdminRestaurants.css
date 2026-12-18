@@ -1,0 +1,25 @@
+@reference "./index.css";
+
+.adminrestaurants-utility-1 {
+  @apply space-y-3;
+}
+
+.adminrestaurants-utility-2 {
+  @apply max-w-44;
+}
+
+.adminrestaurants-utility-3 {
+  @apply flex items-center justify-between;
+}
+
+.adminrestaurants-utility-4 {
+  @apply font-medium;
+}
+
+.adminrestaurants-utility-5 {
+  @apply text-sm text-stone-500;
+}
+
+.adminrestaurants-utility-6 {
+  @apply flex gap-2;
+}

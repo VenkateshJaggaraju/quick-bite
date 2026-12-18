@@ -1,0 +1,37 @@
+@reference "./index.css";
+
+.restaurantmenu-utility-1 {
+  @apply space-y-6;
+}
+
+.restaurantmenu-utility-2 {
+  @apply text-2xl font-bold;
+}
+
+.restaurantmenu-utility-3 {
+  @apply text-stone-600;
+}
+
+.restaurantmenu-utility-4 {
+  @apply mb-2 text-lg font-semibold;
+}
+
+.restaurantmenu-utility-5 {
+  @apply divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white;
+}
+
+.restaurantmenu-utility-6 {
+  @apply flex items-center justify-between gap-4 p-4;
+}
+
+.restaurantmenu-utility-7 {
+  @apply font-medium;
+}
+
+.restaurantmenu-utility-8 {
+  @apply text-sm text-stone-500;
+}
+
+.restaurantmenu-utility-9 {
+  @apply text-sm;
+}

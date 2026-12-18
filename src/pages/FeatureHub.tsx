@@ -1,3 +1,4 @@
+import '../styles/FeatureHub.css'
 import { useState } from 'react'
 import { api, errorMessage } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
@@ -181,19 +182,19 @@ export default function FeatureHub() {
   )
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-3xl bg-gradient-to-r from-orange-600 to-amber-500 p-7 text-white shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-widest text-orange-100">
+    <div className="featurehub-utility-1">
+      <section className="featurehub-utility-2">
+        <p className="featurehub-utility-3">
           QuickChaat Innovation Hub
         </p>
-        <h1 className="mt-2 text-3xl font-bold">
+        <h1 className="featurehub-utility-4">
           Food, smarter. Waste less. Deliver better.
         </h1>
-        <p className="mt-3 max-w-3xl text-orange-50">
+        <p className="featurehub-utility-5">
           New tools for customers, restaurant owners, delivery partners and
           operations admins — alongside your existing account and OAuth login.
         </p>
-        <p className="mt-4 text-sm text-orange-100">
+        <p className="featurehub-utility-6">
           Signed in as {user?.fullName} · {user?.role}
         </p>
       </section>
@@ -201,39 +202,39 @@ export default function FeatureHub() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          className="featurehub-utility-7"
         >
           {error}
         </div>
       )}
       {notice && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+        <div className="featurehub-utility-8">
           {notice}
         </div>
       )}
 
-      <section className="grid gap-5 lg:grid-cols-2">
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h2 className="text-xl font-bold">AI Smart Meal Planner</h2>
-          <p className="mt-1 text-sm text-stone-600">
+      <section className="featurehub-utility-9">
+        <article className="featurehub-utility-10">
+          <h2 className="featurehub-utility-11">AI Smart Meal Planner</h2>
+          <p className="featurehub-utility-12">
             Get budget and preference-aware meal suggestions.
           </p>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <label className="text-sm">
+          <div className="featurehub-utility-13">
+            <label className="featurehub-utility-14">
               Budget (₹)
               <input
-                className="field mt-1"
+                className="field featurehub-utility-15"
                 value={budget}
                 onChange={(event) => setBudget(event.target.value)}
                 type="number"
                 min="1"
               />
             </label>
-            <label className="text-sm">
+            <label className="featurehub-utility-14">
               Diet
               <select
-                className="field mt-1"
+                className="field featurehub-utility-15"
                 value={diet}
                 onChange={(event) => setDiet(event.target.value)}
               >
@@ -243,10 +244,10 @@ export default function FeatureHub() {
                 <option value="non-vegetarian">Non-vegetarian</option>
               </select>
             </label>
-            <label className="text-sm">
+            <label className="featurehub-utility-14">
               Mood
               <select
-                className="field mt-1"
+                className="field featurehub-utility-15"
                 value={mood}
                 onChange={(event) => setMood(event.target.value)}
               >
@@ -259,7 +260,7 @@ export default function FeatureHub() {
           </div>
 
           <button
-            className="btn-primary mt-4"
+            className="btn-primary featurehub-utility-16"
             disabled={busy}
             onClick={recommend}
           >
@@ -267,43 +268,43 @@ export default function FeatureHub() {
           </button>
 
           {meal && (
-            <div className="mt-4 space-y-2">
+            <div className="featurehub-utility-17">
               {meal.recommendations.map((recommendation, index) => (
-                <div key={index} className="rounded-xl bg-orange-50 p-3">
-                  <div className="flex justify-between font-semibold">
+                <div key={index} className="featurehub-utility-18">
+                  <div className="featurehub-utility-19">
                     <span>{recommendation.dish}</span>
                     <span>₹{recommendation.estimatedPrice}</span>
                   </div>
-                  <p className="text-xs text-stone-600">
+                  <p className="featurehub-utility-20">
                     {recommendation.diet} · {recommendation.reason}
                   </p>
                 </div>
               ))}
-              <p className="text-xs text-stone-500">{meal.disclaimer}</p>
+              <p className="featurehub-utility-21">{meal.disclaimer}</p>
             </div>
           )}
         </article>
 
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h2 className="text-xl font-bold">Transparent Pricing</h2>
-          <p className="mt-1 text-sm text-stone-600">
+        <article className="featurehub-utility-10">
+          <h2 className="featurehub-utility-11">Transparent Pricing</h2>
+          <p className="featurehub-utility-12">
             Break down customer charges and restaurant payout estimate.
           </p>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className="text-sm">
+          <div className="featurehub-utility-22">
+            <label className="featurehub-utility-14">
               Food subtotal (₹)
               <input
-                className="field mt-1"
+                className="field featurehub-utility-15"
                 type="number"
                 value={subtotal}
                 onChange={(event) => setSubtotal(event.target.value)}
               />
             </label>
-            <label className="text-sm">
+            <label className="featurehub-utility-14">
               Discount (₹)
               <input
-                className="field mt-1"
+                className="field featurehub-utility-15"
                 type="number"
                 value={discount}
                 onChange={(event) => setDiscount(event.target.value)}
@@ -311,7 +312,7 @@ export default function FeatureHub() {
             </label>
           </div>
           <button
-            className="btn-primary mt-4"
+            className="btn-primary featurehub-utility-16"
             disabled={busy}
             onClick={calculateQuote}
           >
@@ -319,7 +320,7 @@ export default function FeatureHub() {
           </button>
 
           {quote && (
-            <div className="mt-4 rounded-xl bg-stone-50 p-4 text-sm">
+            <div className="featurehub-utility-23">
               <p>Food: ₹{quote.subtotal.toFixed(2)}</p>
               <p>
                 Delivery: ₹{quote.deliveryFee.toFixed(2)} · Platform: ₹
@@ -329,10 +330,10 @@ export default function FeatureHub() {
                 Tax: ₹{quote.tax.toFixed(2)} · Discount: −₹
                 {quote.discount.toFixed(2)}
               </p>
-              <p className="mt-2 text-lg font-bold">
+              <p className="featurehub-utility-24">
                 Total: ₹{quote.total.toFixed(2)}
               </p>
-              <p className="text-xs text-stone-500">
+              <p className="featurehub-utility-21">
                 Restaurant net estimate before restaurant-side taxes: ₹
                 {quote.restaurantNetBeforeRestaurantTaxes.toFixed(2)}
               </p>
@@ -340,21 +341,21 @@ export default function FeatureHub() {
           )}
         </article>
 
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h2 className="text-xl font-bold">Restaurant Demand Assistant</h2>
-          <p className="mt-1 text-sm text-stone-600">
+        <article className="featurehub-utility-10">
+          <h2 className="featurehub-utility-11">Restaurant Demand Assistant</h2>
+          <p className="featurehub-utility-12">
             Estimate tomorrow&apos;s order volume from recent daily sales.
           </p>
-          <label className="mt-4 block text-sm">
+          <label className="featurehub-utility-25">
             Daily orders, comma-separated
             <input
-              className="field mt-1"
+              className="field featurehub-utility-15"
               value={sales}
               onChange={(event) => setSales(event.target.value)}
             />
           </label>
           <button
-            className="btn-primary mt-4"
+            className="btn-primary featurehub-utility-16"
             disabled={
               busy ||
               !['RESTAURANT_OWNER', 'ADMIN'].includes(user?.role ?? '')
@@ -365,29 +366,29 @@ export default function FeatureHub() {
           </button>
 
           {forecast && (
-            <div className="mt-4 rounded-xl bg-violet-50 p-4">
-              <p className="text-2xl font-bold">
+            <div className="featurehub-utility-26">
+              <p className="featurehub-utility-27">
                 {forecast.forecastTomorrow} orders
               </p>
-              <p className="text-sm">
+              <p className="featurehub-utility-14">
                 Prep buffer: {forecast.suggestedPrepBuffer} · baseline{' '}
                 {forecast.baselineDailyOrders.toFixed(1)}
               </p>
-              <p className="mt-2 text-xs text-stone-500">
+              <p className="featurehub-utility-28">
                 {forecast.model}. {forecast.disclaimer}
               </p>
             </div>
           )}
         </article>
 
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h2 className="text-xl font-bold">Smart Delivery Batch</h2>
-          <p className="mt-1 text-sm text-stone-600">
+        <article className="featurehub-utility-10">
+          <h2 className="featurehub-utility-11">Smart Delivery Batch</h2>
+          <p className="featurehub-utility-12">
             Try nearest-first sequencing for a batch. Live traffic/GPS routing
             is a future provider integration.
           </p>
           <button
-            className="btn-primary mt-4"
+            className="btn-primary featurehub-utility-16"
             disabled={
               busy ||
               !['DELIVERY_PARTNER', 'ADMIN'].includes(user?.role ?? '')
@@ -399,18 +400,18 @@ export default function FeatureHub() {
         </article>
       </section>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <h2 className="text-xl font-bold">Food Rescue & Group Orders</h2>
-        <p className="mt-1 text-sm text-stone-600">
+      <section className="featurehub-utility-10">
+        <h2 className="featurehub-utility-11">Food Rescue & Group Orders</h2>
+        <p className="featurehub-utility-12">
           Create persistent surplus-food offers, charity donations, office group
           orders or saved restaurant/delivery snapshots.
         </p>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <label className="text-sm">
+        <div className="featurehub-utility-29">
+          <label className="featurehub-utility-14">
             Feature category
             <select
-              className="field mt-1"
+              className="field featurehub-utility-15"
               value={category}
               onChange={(event) => {
                 setCategory(event.target.value)
@@ -424,28 +425,28 @@ export default function FeatureHub() {
               ))}
             </select>
           </label>
-          <label className="text-sm">
+          <label className="featurehub-utility-14">
             Title / meal / group name
             <input
-              className="field mt-1"
+              className="field featurehub-utility-15"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="e.g. 10 surplus lunch boxes"
             />
           </label>
-          <label className="text-sm">
+          <label className="featurehub-utility-14">
             Description / pickup time / details
             <input
-              className="field mt-1"
+              className="field featurehub-utility-15"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="Add useful details"
             />
           </label>
-          <label className="text-sm">
+          <label className="featurehub-utility-14">
             Price / budget (₹)
             <input
-              className="field mt-1"
+              className="field featurehub-utility-15"
               type="number"
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
@@ -454,7 +455,7 @@ export default function FeatureHub() {
           </label>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="featurehub-utility-30">
           <button
             className="btn-primary"
             disabled={busy || !title.trim()}
@@ -463,7 +464,7 @@ export default function FeatureHub() {
             {featureTypes.find((feature) => feature.key === category)?.action}
           </button>
           <button
-            className="btn-ghost border border-stone-200"
+            className="btn-ghost featurehub-utility-31"
             disabled={busy}
             onClick={() => loadRecords()}
           >
@@ -472,19 +473,19 @@ export default function FeatureHub() {
         </div>
 
         {records.length > 0 && (
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="featurehub-utility-29">
             {records.map((record, index) => (
               <div
                 key={String(record.id ?? index)}
-                className="rounded-xl bg-stone-50 p-3"
+                className="featurehub-utility-32"
               >
-                <p className="font-semibold">
+                <p className="featurehub-utility-33">
                   {String(record.title ?? 'Saved QuickChaat item')}
                 </p>
-                <p className="text-sm text-stone-600">
+                <p className="featurehub-utility-34">
                   {String(record.description ?? '')}
                 </p>
-                <p className="mt-1 text-xs text-stone-500">
+                <p className="featurehub-utility-35">
                   ₹{String(record.amount ?? 0)} ·{' '}
                   {String(record.status ?? 'OPEN')} ·{' '}
                   {String(record.createdAt ?? '')}
@@ -495,7 +496,7 @@ export default function FeatureHub() {
         )}
       </section>
 
-      <p className="text-xs text-stone-500">
+      <p className="featurehub-utility-21">
         Prototype notes: meal recommendations and demand forecasts currently use
         transparent heuristic logic, not a connected LLM or trained ML model.
         Production rollout should add service-level authorization, tenant

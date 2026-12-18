@@ -1,3 +1,4 @@
+import '../styles/OAuthCallback.css'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { homeFor, useAuth } from '../auth/AuthContext'
@@ -32,9 +33,9 @@ export default function OAuthCallback() {
   }, [completeAuth, navigate])
 
   return (
-    <main className="mx-auto mt-16 max-w-md space-y-4 p-4">
-      <img src={logo} alt="QuickChaat" className="h-12 w-auto object-contain" />
-      <h1 className="text-xl font-semibold">Completing sign-in</h1>
+    <main className="oauthcallback-utility-1">
+      <img src={logo} alt="QuickChaat" className="oauthcallback-utility-2" />
+      <h1 className="oauthcallback-utility-3">Completing sign-in</h1>
       {error ? <ErrorNote msg={error} /> : <p>Please wait while QuickChaat signs you in…</p>}
     </main>
   )

@@ -1,3 +1,4 @@
+import '../../styles/AdminUsers.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api } from '../../api/client'
@@ -33,10 +34,10 @@ export default function AdminUsers() {
   })
 
   return (
-    <div className="space-y-3">
-      <div className="flex gap-2">
+    <div className="adminusers-utility-1">
+      <div className="adminusers-utility-2">
         <input
-          className="input max-w-xs"
+          className="input adminusers-utility-3"
           placeholder="Search name or email"
           value={search}
           onChange={(event) => {
@@ -45,7 +46,7 @@ export default function AdminUsers() {
           }}
         />
         <select
-          className="input max-w-44"
+          className="input adminusers-utility-4"
           value={role}
           onChange={(event) => {
             setRole(event.target.value as Role | '')
@@ -61,11 +62,11 @@ export default function AdminUsers() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 text-stone-500">
+      <div className="adminusers-utility-5">
+        <table className="adminusers-utility-6">
+          <thead className="adminusers-utility-7">
             <tr>
-              <th className="p-3">Name</th>
+              <th className="adminusers-utility-8">Name</th>
               <th>Email</th>
               <th>Role</th>
               <th>Status</th>
@@ -74,12 +75,12 @@ export default function AdminUsers() {
           </thead>
           <tbody>
             {users.data?.content.map((user) => (
-              <tr key={user.id} className="border-b border-stone-100">
-                <td className="p-3">{user.fullName}</td>
+              <tr key={user.id} className="adminusers-utility-9">
+                <td className="adminusers-utility-8">{user.fullName}</td>
                 <td>{user.email}</td>
                 <td>{user.role}</td>
                 <td>{user.active ? 'Active' : 'Deactivated'}</td>
-                <td className="pr-3 text-right">
+                <td className="adminusers-utility-10">
                   {user.role !== 'ADMIN' && (
                     <button
                       className="btn-ghost"
@@ -96,7 +97,7 @@ export default function AdminUsers() {
       </div>
 
       {users.data && (
-        <div className="flex items-center gap-3 text-sm">
+        <div className="adminusers-utility-11">
           <button
             className="btn-ghost"
             disabled={page === 0}

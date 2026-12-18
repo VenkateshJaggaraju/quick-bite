@@ -1,0 +1,33 @@
+@reference "./index.css";
+
+.status-badge {
+  @apply rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+.status-badge--cancelled {
+  @apply bg-red-100 text-red-800;
+}
+
+.status-badge--delivered {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-badge--out-for-delivery {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.status-badge--preparing {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.status-badge--default {
+  @apply bg-stone-100 text-stone-700;
+}
+
+.ui-utility-1 {
+  @apply text-center text-stone-500;
+}
+
+.ui-utility-2 {
+  @apply rounded-md bg-red-50 px-3 py-2 text-sm text-red-700;
+}

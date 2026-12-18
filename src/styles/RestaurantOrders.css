@@ -1,0 +1,37 @@
+@reference "./index.css";
+
+.restaurantorders-utility-1 {
+  @apply max-w-md space-y-3;
+}
+
+.restaurantorders-utility-2 {
+  @apply font-semibold;
+}
+
+.restaurantorders-utility-3 {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.restaurantorders-utility-4 {
+  @apply space-y-4;
+}
+
+.restaurantorders-utility-5 {
+  @apply flex items-center justify-between;
+}
+
+.restaurantorders-utility-6 {
+  @apply text-sm text-stone-500;
+}
+
+.restaurantorders-utility-7 {
+  @apply flex items-center justify-between gap-4;
+}
+
+.restaurantorders-utility-8 {
+  @apply font-medium;
+}
+
+.restaurantorders-utility-9 {
+  @apply flex items-center gap-2;
+}

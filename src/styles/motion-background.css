@@ -1,4 +1,4 @@
-@reference "../index.css";
+@reference "./index.css";
 
 /* Isolated background layer strictly behind the z-10 auth card */
 .qb-motion-bg {

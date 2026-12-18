@@ -1,0 +1,90 @@
+@reference "./index.css";
+
+.shell-nav-link {
+  @apply text-stone-300 hover:text-white;
+}
+
+.shell-nav-link--active {
+  @apply font-semibold text-orange-500;
+}
+
+.shell-nav-link--restricted {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.shell-utility-1 {
+  @apply min-h-screen bg-[#20201f] text-stone-100;
+}
+
+.shell-utility-2 {
+  @apply sticky top-0 z-50 border-b border-stone-700 bg-[#111111];
+}
+
+.shell-utility-3 {
+  @apply mx-auto flex w-full flex-wrap items-center gap-x-10 gap-y-3 px-8 py-4;
+}
+@media (width >= 80rem) {
+  .shell-utility-3 {
+    @apply px-14;
+  }
+}
+
+.shell-utility-4 {
+  @apply shrink-0;
+}
+
+.shell-utility-5 {
+  @apply h-14 w-auto object-contain;
+}
+
+.shell-utility-6 {
+  @apply flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-base;
+}
+
+.shell-utility-7 {
+  @apply text-base text-stone-600;
+}
+@variant hover {
+  .shell-utility-7 {
+    @apply text-ink;
+  }
+}
+
+.shell-utility-8 {
+  @apply ml-1 rounded-full bg-brand px-1.5 text-xs text-white;
+}
+
+.shell-utility-9 {
+  @apply text-base text-stone-500;
+}
+
+.shell-utility-10 {
+  @apply flex items-center gap-3;
+}
+
+.shell-utility-11 {
+  @apply rounded-md border border-stone-700 px-3 py-2 text-sm text-white;
+}
+@variant hover {
+  .shell-utility-11 {
+    @apply bg-stone-800;
+  }
+}
+
+.shell-utility-12 {
+  @apply rounded-md bg-orange-600 px-3 py-2 text-sm font-semibold text-white;
+}
+@variant hover {
+  .shell-utility-12 {
+    @apply bg-orange-700;
+  }
+}
+
+.shell-utility-13 {
+  @apply mx-auto w-full px-8 py-8;
+}
+@media (width >= 80rem) {
+  .shell-utility-13 {
+    @apply px-14;
+  }
+}

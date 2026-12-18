@@ -1,3 +1,4 @@
+import '../../styles/MenuManager.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
@@ -100,7 +101,7 @@ export default function MenuManager() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="menumanager-utility-1">
       <ErrorNote
         msg={
           mutationWithError
@@ -109,16 +110,16 @@ export default function MenuManager() {
         }
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="menumanager-utility-2">
         <form
           onSubmit={(event) => {
             event.preventDefault()
             addCategory.mutate()
           }}
-          className="card space-y-2"
+          className="card menumanager-utility-3"
         >
-          <h2 className="font-semibold">New category</h2>
-          <div className="flex gap-2">
+          <h2 className="menumanager-utility-4">New category</h2>
+          <div className="menumanager-utility-5">
             <input
               className="input"
               placeholder="e.g. Starters"
@@ -130,8 +131,8 @@ export default function MenuManager() {
           </div>
         </form>
 
-        <form onSubmit={submitItem} className="card space-y-2">
-          <h2 className="font-semibold">New item</h2>
+        <form onSubmit={submitItem} className="card menumanager-utility-3">
+          <h2 className="menumanager-utility-4">New item</h2>
           <input
             className="input"
             placeholder="Name"
@@ -149,7 +150,7 @@ export default function MenuManager() {
               setForm({ ...form, description: event.target.value })
             }
           />
-          <div className="flex gap-2">
+          <div className="menumanager-utility-5">
             <input
               className="input"
               placeholder="Price"
@@ -180,17 +181,17 @@ export default function MenuManager() {
         </form>
       </div>
 
-      <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+      <ul className="menumanager-utility-6">
         {menu.data?.map((item) => (
           <li
             key={item.id}
-            className="flex items-center justify-between gap-2 p-4"
+            className="menumanager-utility-7"
           >
             <span>
               {item.name} · {money(item.price)}{' '}
-              <span className="text-xs text-stone-400">{item.category}</span>
+              <span className="menumanager-utility-8">{item.category}</span>
             </span>
-            <span className="flex gap-2">
+            <span className="menumanager-utility-5">
               <button
                 className="btn-ghost"
                 onClick={() => toggleAvailability.mutate(item)}

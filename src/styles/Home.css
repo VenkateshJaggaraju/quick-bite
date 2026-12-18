@@ -1,0 +1,51 @@
+@reference "./index.css";
+
+.home-utility-1 {
+  @apply min-h-[calc(100vh-100px)];
+}
+
+.home-utility-2 {
+  @apply mb-4;
+}
+
+.home-utility-3 {
+  @apply text-sm font-semibold uppercase tracking-wider text-orange-500;
+}
+
+.home-utility-4 {
+  @apply mt-1 text-2xl font-bold text-white;
+}
+
+.home-utility-5 {
+  @apply grid gap-4;
+}
+@media (width >= 40rem) {
+  .home-utility-5 {
+    @apply grid-cols-3;
+  }
+}
+
+.home-utility-6 {
+  @apply overflow-hidden rounded-xl border border-stone-700 bg-[#111111] shadow-sm;
+}
+
+.home-utility-7 {
+  @apply h-44 w-full object-cover;
+}
+@media (width >= 40rem) {
+  .home-utility-7 {
+    @apply h-44;
+  }
+}
+
+.home-utility-8 {
+  @apply p-4;
+}
+
+.home-utility-9 {
+  @apply font-semibold text-stone-100;
+}
+
+.home-utility-10 {
+  @apply mt-1 text-sm text-stone-400;
+}

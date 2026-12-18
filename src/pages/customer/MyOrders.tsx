@@ -1,3 +1,4 @@
+import '../../styles/MyOrders.css'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -23,20 +24,20 @@ export default function MyOrders() {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="myorders-utility-1">
       {data?.content.map((order) => (
         <Link
           key={order.id}
           to={`/orders/${order.id}`}
-          className="card flex items-center justify-between hover:border-brand"
+          className="card myorders-utility-2"
         >
           <div>
-            <p className="font-medium">
+            <p className="myorders-utility-3">
               {order.items
                 .map((item) => `${item.quantity}× ${item.name}`)
                 .join(', ')}
             </p>
-            <p className="text-sm text-stone-500">
+            <p className="myorders-utility-4">
               {new Date(order.createdAt).toLocaleString()} ·{' '}
               {money(order.total)}
             </p>
@@ -46,7 +47,7 @@ export default function MyOrders() {
       ))}
 
       {data && data.totalPages > 1 && (
-        <div className="flex items-center gap-3">
+        <div className="myorders-utility-5">
           <button
             className="btn-ghost"
             disabled={page === 0}
@@ -54,7 +55,7 @@ export default function MyOrders() {
           >
             Previous
           </button>
-          <span className="text-sm">
+          <span className="myorders-utility-6">
             Page {page + 1} of {data.totalPages}
           </span>
           <button

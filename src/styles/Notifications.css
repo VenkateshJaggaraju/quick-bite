@@ -1,0 +1,29 @@
+@reference "./index.css";
+
+.notification-item {
+  @apply block w-full text-left;
+}
+
+.notification-item--read {
+  @apply opacity-60;
+}
+
+.notification-item--unread {
+  @apply border-brand;
+}
+
+.notifications-utility-1 {
+  @apply space-y-3;
+}
+
+.notifications-utility-2 {
+  @apply font-medium;
+}
+
+.notifications-utility-3 {
+  @apply text-sm text-stone-600;
+}
+
+.notifications-utility-4 {
+  @apply mt-1 text-xs text-stone-400;
+}

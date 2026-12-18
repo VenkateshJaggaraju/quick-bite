@@ -1,3 +1,4 @@
+import '../../styles/AdminRestaurants.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api } from '../../api/client'
@@ -33,9 +34,9 @@ export default function AdminRestaurants() {
   })
 
   return (
-    <div className="space-y-3">
+    <div className="adminrestaurants-utility-1">
       <select
-        className="input max-w-44"
+        className="input adminrestaurants-utility-2"
         value={approval}
         onChange={(event) => setApproval(event.target.value)}
         aria-label="Approval status"
@@ -52,16 +53,16 @@ export default function AdminRestaurants() {
       {restaurants.data?.content.map((restaurant) => (
         <div
           key={restaurant.id}
-          className="card flex items-center justify-between"
+          className="card adminrestaurants-utility-3"
         >
           <div>
-            <p className="font-medium">{restaurant.name}</p>
-            <p className="text-sm text-stone-500">
+            <p className="adminrestaurants-utility-4">{restaurant.name}</p>
+            <p className="adminrestaurants-utility-5">
               {restaurant.cuisine} · {restaurant.address}
             </p>
           </div>
 
-          <div className="flex gap-2">
+          <div className="adminrestaurants-utility-6">
             {restaurant.approvalStatus !== 'APPROVED' && (
               <button
                 className="btn"

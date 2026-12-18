@@ -1,3 +1,4 @@
+import '../../styles/Home.css'
 import biryaniImage from '../../assets/biryani-combo.avif'
 import barbequeImage from '../../assets/bourbique.jpeg'
 import muttonImage from '../../assets/mutton-bone.avif'
@@ -10,18 +11,18 @@ const FEATURED_DISHES = [
 
 export default function Home() {
   return (
-    <section className="min-h-[calc(100vh-100px)]">
-      <div className="mb-4">
-        <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">QuickChaat picks</p>
-        <h1 className="mt-1 text-2xl font-bold text-white">Good food, delivered</h1>
+    <section className="home-utility-1">
+      <div className="home-utility-2">
+        <p className="home-utility-3">QuickChaat picks</p>
+        <h1 className="home-utility-4">Good food, delivered</h1>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="home-utility-5">
         {FEATURED_DISHES.map((dish) => (
-          <article key={dish.name} className="overflow-hidden rounded-xl border border-stone-700 bg-[#111111] shadow-sm">
-            <img src={dish.image} alt={dish.name} className="h-44 w-full object-cover sm:h-44" />
-            <div className="p-4">
-              <h2 className="font-semibold text-stone-100">{dish.name}</h2>
-              <p className="mt-1 text-sm text-stone-400">{dish.detail}</p>
+          <article key={dish.name} className="home-utility-6">
+            <img src={dish.image} alt={dish.name} className="home-utility-7" />
+            <div className="home-utility-8">
+              <h2 className="home-utility-9">{dish.name}</h2>
+              <p className="home-utility-10">{dish.detail}</p>
             </div>
           </article>
         ))}

@@ -1,3 +1,4 @@
+import '../../styles/Deliveries.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
@@ -77,8 +78,8 @@ export default function Deliveries() {
     }
 
     return (
-      <form onSubmit={submit} className="card max-w-sm space-y-3">
-        <h2 className="font-semibold">Set up your delivery profile</h2>
+      <form onSubmit={submit} className="card deliveries-utility-1">
+        <h2 className="deliveries-utility-2">Set up your delivery profile</h2>
         <select
           className="input"
           value={vehicle}
@@ -104,9 +105,9 @@ export default function Deliveries() {
   if (!partner.data) return <p>Loading…</p>
 
   return (
-    <div className="space-y-4">
-      <div className="card flex items-center justify-between">
-        <p className="font-medium">
+    <div className="deliveries-utility-3">
+      <div className="card deliveries-utility-4">
+        <p className="deliveries-utility-5">
           {partner.data.available ? 'You are online' : 'You are offline'}
         </p>
         <button className="btn" onClick={() => toggleAvailability.mutate()}>
@@ -124,18 +125,18 @@ export default function Deliveries() {
         return (
           <div
             key={delivery.id}
-            className="card flex items-center justify-between gap-3"
+            className="card deliveries-utility-6"
           >
             <div>
-              <p className="font-medium">
+              <p className="deliveries-utility-5">
                 Order {delivery.orderId.slice(0, 8)}
               </p>
-              <p className="text-sm text-stone-500">
+              <p className="deliveries-utility-7">
                 {delivery.pickupAddress} → {delivery.dropAddress}
               </p>
             </div>
 
-            <div className="flex gap-2">
+            <div className="deliveries-utility-8">
               {action ? (
                 <button
                   className="btn"
@@ -149,7 +150,7 @@ export default function Deliveries() {
                   {action.label}
                 </button>
               ) : (
-                <span className="text-sm text-stone-500">
+                <span className="deliveries-utility-7">
                   {delivery.status}
                 </span>
               )}

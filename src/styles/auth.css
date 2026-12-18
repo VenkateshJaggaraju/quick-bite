@@ -1,4 +1,4 @@
-@reference "../index.css";
+@reference "./index.css";
 
 /* QuickChaat auth page styles — plain CSS, no Tailwind build required */
 .auth-page {

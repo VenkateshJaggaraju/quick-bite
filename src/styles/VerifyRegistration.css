@@ -1,0 +1,78 @@
+@reference "./index.css";
+
+.verifyregistration-utility-1 {
+  @apply grid min-h-screen place-items-center bg-orange-50 px-6 py-10 text-stone-900;
+}
+
+.verifyregistration-utility-2 {
+  @apply w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-orange-950/10;
+}
+
+.verifyregistration-utility-3 {
+  @apply mb-4 h-12 w-auto object-contain;
+}
+
+.verifyregistration-utility-4 {
+  @apply text-2xl font-bold;
+}
+
+.verifyregistration-utility-5 {
+  @apply mt-3 text-sm leading-6 text-stone-600;
+}
+
+.verifyregistration-utility-6 {
+  @apply mt-6 space-y-4;
+}
+
+.verifyregistration-utility-7 {
+  @apply mb-1.5 block text-sm font-medium;
+}
+
+.verifyregistration-utility-8 {
+  @apply w-full rounded-lg border border-stone-300 px-3 py-2.5 outline-none;
+}
+@variant focus {
+  .verifyregistration-utility-8 {
+    @apply border-orange-500 ring-2 ring-orange-100;
+  }
+}
+
+.verifyregistration-utility-9 {
+  @apply w-full rounded-lg border border-stone-300 px-3 py-2.5 tracking-[0.3em] outline-none;
+}
+@variant focus {
+  .verifyregistration-utility-9 {
+    @apply border-orange-500 ring-2 ring-orange-100;
+  }
+}
+
+.verifyregistration-utility-10 {
+  @apply text-sm text-red-700;
+}
+
+.verifyregistration-utility-11 {
+  @apply w-full rounded-lg bg-orange-600 px-4 py-3 font-semibold text-white transition;
+}
+@variant hover {
+  .verifyregistration-utility-11 {
+    @apply bg-orange-700;
+  }
+}
+@variant disabled {
+  .verifyregistration-utility-11 {
+    @apply cursor-not-allowed opacity-60;
+  }
+}
+
+.verifyregistration-utility-12 {
+  @apply mt-5 text-center text-sm text-stone-600;
+}
+
+.verifyregistration-utility-13 {
+  @apply font-medium text-orange-700;
+}
+@variant hover {
+  .verifyregistration-utility-13 {
+    @apply underline;
+  }
+}

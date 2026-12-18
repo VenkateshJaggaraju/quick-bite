@@ -1,0 +1,41 @@
+@reference "./index.css";
+
+.cartpage-utility-1 {
+  @apply space-y-4;
+}
+
+.cartpage-utility-2 {
+  @apply divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white;
+}
+
+.cartpage-utility-3 {
+  @apply flex items-center justify-between gap-4 p-4;
+}
+
+.cartpage-utility-4 {
+  @apply font-medium;
+}
+
+.cartpage-utility-5 {
+  @apply text-sm text-stone-500;
+}
+
+.cartpage-utility-6 {
+  @apply flex items-center gap-2;
+}
+
+.cartpage-utility-7 {
+  @apply w-6 text-center;
+}
+
+.cartpage-utility-8 {
+  @apply space-y-3;
+}
+
+.cartpage-utility-9 {
+  @apply flex justify-between font-semibold;
+}
+
+.cartpage-utility-10 {
+  @apply w-full;
+}

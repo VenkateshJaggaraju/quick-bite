@@ -1,3 +1,4 @@
+import '../styles/ResetPassword.css'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
@@ -45,17 +46,17 @@ const ResetPassword = () => {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-orange-50 px-6 py-10 text-stone-900">
-      <section className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl shadow-orange-950/10">
-        <img src={logo} alt="QuickChaat" className="mb-4 h-12 w-auto object-contain" />
-        <h1 className="text-2xl font-bold">Create a new password</h1>
-        <p className="mt-3 text-sm leading-6 text-stone-600">
+    <main className="resetpassword-utility-1">
+      <section className="resetpassword-utility-2">
+        <img src={logo} alt="QuickChaat" className="resetpassword-utility-3" />
+        <h1 className="resetpassword-utility-4">Create a new password</h1>
+        <p className="resetpassword-utility-5">
           Choose a new password and enter it again to confirm.
         </p>
 
-        <form onSubmit={submit} className="mt-6 space-y-4">
+        <form onSubmit={submit} className="resetpassword-utility-6">
           <div>
-            <label htmlFor="new-password" className="mb-1.5 block text-sm font-medium">New password</label>
+            <label htmlFor="new-password" className="resetpassword-utility-7">New password</label>
             <input
               id="new-password"
               type="password"
@@ -64,11 +65,11 @@ const ResetPassword = () => {
               required
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2.5 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              className="resetpassword-utility-8"
             />
           </div>
           <div>
-            <label htmlFor="confirm-password" className="mb-1.5 block text-sm font-medium">Re-enter password</label>
+            <label htmlFor="confirm-password" className="resetpassword-utility-7">Re-enter password</label>
             <input
               id="confirm-password"
               type="password"
@@ -77,21 +78,21 @@ const ResetPassword = () => {
               required
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2.5 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              className="resetpassword-utility-8"
             />
           </div>
-          {message && <p role="alert" className="text-sm text-red-700">{message}</p>}
+          {message && <p role="alert" className="resetpassword-utility-9">{message}</p>}
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-orange-600 px-4 py-3 font-semibold text-white transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="resetpassword-utility-10"
           >
             {submitting ? 'Updating…' : 'Update password'}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-stone-600">
-          <Link to="/login" className="font-medium text-orange-700 hover:underline">Back to login</Link>
+        <p className="resetpassword-utility-11">
+          <Link to="/login" className="resetpassword-utility-12">Back to login</Link>
         </p>
       </section>
     </main>

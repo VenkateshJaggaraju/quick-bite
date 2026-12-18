@@ -1,0 +1,33 @@
+@reference "./index.css";
+
+.deliveries-utility-1 {
+  @apply max-w-sm space-y-3;
+}
+
+.deliveries-utility-2 {
+  @apply font-semibold;
+}
+
+.deliveries-utility-3 {
+  @apply space-y-4;
+}
+
+.deliveries-utility-4 {
+  @apply flex items-center justify-between;
+}
+
+.deliveries-utility-5 {
+  @apply font-medium;
+}
+
+.deliveries-utility-6 {
+  @apply flex items-center justify-between gap-3;
+}
+
+.deliveries-utility-7 {
+  @apply text-sm text-stone-500;
+}
+
+.deliveries-utility-8 {
+  @apply flex gap-2;
+}

@@ -1,3 +1,4 @@
+import '../../styles/AdminOverview.css'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../../api/client'
 import type { Page, User } from '../../types'
@@ -33,19 +34,19 @@ export default function AdminOverview() {
 
   const Stat = ({ label, value }: { label: string; value?: number }) => (
     <div className="card">
-      <p className="text-sm text-stone-500">{label}</p>
-      <p className="text-3xl font-bold">{value ?? '–'}</p>
+      <p className="adminoverview-utility-1">{label}</p>
+      <p className="adminoverview-utility-2">{value ?? '–'}</p>
     </div>
   )
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-3">
+    <div className="adminoverview-utility-3">
+      <div className="adminoverview-utility-4">
         <Stat label="Users" value={totalUsers.data} />
         <Stat label="Restaurant owners" value={restaurantOwners.data} />
         <Stat label="Delivery partners" value={deliveryPartners.data} />
       </div>
-      <p className="text-sm text-stone-500">
+      <p className="adminoverview-utility-1">
         Order, revenue and restaurant-approval analytics arrive in phase 2 with
         the restaurant service and an analytics read model.
       </p>

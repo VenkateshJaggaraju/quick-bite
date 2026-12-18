@@ -1,3 +1,4 @@
+import '../../styles/OrderTracking.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import { api, errorMessage } from '../../api/client'
@@ -68,30 +69,26 @@ export default function OrderTracking() {
   const currentStep = FLOW.indexOf(currentOrder.status)
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">
+    <div className="ordertracking-utility-1">
+      <div className="ordertracking-utility-2">
+        <h1 className="ordertracking-utility-3">
           Order {currentOrder.id.slice(0, 8)}
         </h1>
         <StatusBadge status={currentOrder.status} />
       </div>
 
       {currentOrder.status === 'CANCELLED' && (
-        <p className="card text-red-800">
+        <p className="card ordertracking-utility-4">
           Cancelled: {currentOrder.cancelReason}
         </p>
       )}
 
       {currentOrder.status !== 'CANCELLED' && (
-        <ol className="card space-y-1.5 text-sm">
+        <ol className="card ordertracking-utility-5">
           {FLOW.map((status, index) => (
             <li
               key={status}
-              className={
-                index <= currentStep
-                  ? 'font-medium text-brand'
-                  : 'text-stone-400'
-              }
+              className={index <= currentStep ? 'tracking-step--current' : 'tracking-step--upcoming'}
             >
               {index < currentStep ? '✓' : index === currentStep ? '●' : '○'}{' '}
               {status.replaceAll('_', ' ').toLowerCase()}
@@ -101,14 +98,14 @@ export default function OrderTracking() {
       )}
 
       {currentOrder.status === 'PAYMENT_PENDING' && payment.data && (
-        <div className="card space-y-2">
+        <div className="card ordertracking-utility-6">
           <p>
             Pay {money(currentOrder.total)} to confirm your order.{' '}
-            <span className="text-stone-500">
+            <span className="ordertracking-utility-7">
               (Mock provider: choose the outcome.)
             </span>
           </p>
-          <div className="flex gap-2">
+          <div className="ordertracking-utility-8">
             <button className="btn" onClick={() => pay.mutate(true)}>
               Pay now
             </button>
@@ -119,10 +116,10 @@ export default function OrderTracking() {
         </div>
       )}
 
-      <div className="card text-sm">
-        <p className="mb-1 font-medium">Timeline</p>
+      <div className="card ordertracking-utility-9">
+        <p className="ordertracking-utility-10">Timeline</p>
         {tracking.data?.timeline.map((event, index) => (
-          <p key={index} className="text-stone-600">
+          <p key={index} className="ordertracking-utility-11">
             {new Date(event.at).toLocaleTimeString()} —{' '}
             {event.note ?? event.status}
           </p>

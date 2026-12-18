@@ -1,3 +1,4 @@
+import '../../styles/RestaurantOrders.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
@@ -40,8 +41,8 @@ function RegisterRestaurant() {
   }
 
   return (
-    <form onSubmit={submit} className="card max-w-md space-y-3">
-      <h2 className="font-semibold">Register your restaurant</h2>
+    <form onSubmit={submit} className="card restaurantorders-utility-1">
+      <h2 className="restaurantorders-utility-2">Register your restaurant</h2>
       <input
         className="input"
         placeholder="Restaurant name"
@@ -62,7 +63,7 @@ function RegisterRestaurant() {
         onChange={(event) => setForm({ ...form, address: event.target.value })}
         required
       />
-      <div className="grid grid-cols-2 gap-2">
+      <div className="restaurantorders-utility-3">
         <input
           className="input"
           placeholder="Latitude"
@@ -153,11 +154,11 @@ export default function RestaurantOrders() {
     ) ?? []
 
   return (
-    <div className="space-y-4">
-      <div className="card flex items-center justify-between">
+    <div className="restaurantorders-utility-4">
+      <div className="card restaurantorders-utility-5">
         <div>
-          <p className="font-semibold">{restaurant.name}</p>
-          <p className="text-sm text-stone-500">
+          <p className="restaurantorders-utility-2">{restaurant.name}</p>
+          <p className="restaurantorders-utility-6">
             Approval: {restaurant.approvalStatus.toLowerCase()}
           </p>
         </div>
@@ -191,20 +192,20 @@ export default function RestaurantOrders() {
         return (
           <div
             key={order.id}
-            className="card flex items-center justify-between gap-4"
+            className="card restaurantorders-utility-7"
           >
             <div>
-              <p className="font-medium">
+              <p className="restaurantorders-utility-8">
                 {order.items
                   .map((item) => `${item.quantity}× ${item.name}`)
                   .join(', ')}
               </p>
-              <p className="text-sm text-stone-500">
+              <p className="restaurantorders-utility-6">
                 {money(order.total)} · {order.deliveryAddress}
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="restaurantorders-utility-9">
               <StatusBadge status={order.status} />
               {next && (
                 <button

@@ -1,0 +1,45 @@
+@reference "./index.css";
+
+.adminusers-utility-1 {
+  @apply space-y-3;
+}
+
+.adminusers-utility-2 {
+  @apply flex gap-2;
+}
+
+.adminusers-utility-3 {
+  @apply max-w-xs;
+}
+
+.adminusers-utility-4 {
+  @apply max-w-44;
+}
+
+.adminusers-utility-5 {
+  @apply overflow-x-auto rounded-lg border border-stone-200 bg-white;
+}
+
+.adminusers-utility-6 {
+  @apply w-full text-left text-sm;
+}
+
+.adminusers-utility-7 {
+  @apply border-b border-stone-200 text-stone-500;
+}
+
+.adminusers-utility-8 {
+  @apply p-3;
+}
+
+.adminusers-utility-9 {
+  @apply border-b border-stone-100;
+}
+
+.adminusers-utility-10 {
+  @apply pr-3 text-right;
+}
+
+.adminusers-utility-11 {
+  @apply flex items-center gap-3 text-sm;
+}

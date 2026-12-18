@@ -1,3 +1,4 @@
+import '../../styles/CartPage.css'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -47,21 +48,21 @@ export default function CartPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+    <div className="cartpage-utility-1">
+      <ul className="cartpage-utility-2">
         {cart.data.items.map((item) => (
           <li
             key={item.menuItemId}
-            className="flex items-center justify-between gap-4 p-4"
+            className="cartpage-utility-3"
           >
             <div>
-              <p className="font-medium">{item.name}</p>
-              <p className="text-sm text-stone-500">
+              <p className="cartpage-utility-4">{item.name}</p>
+              <p className="cartpage-utility-5">
                 {money(item.unitPrice)} each
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="cartpage-utility-6">
               <button
                 className="btn-ghost"
                 aria-label="Decrease"
@@ -76,7 +77,7 @@ export default function CartPage() {
               >
                 −
               </button>
-              <span className="w-6 text-center">{item.quantity}</span>
+              <span className="cartpage-utility-7">{item.quantity}</span>
               <button
                 className="btn-ghost"
                 aria-label="Increase"
@@ -100,8 +101,8 @@ export default function CartPage() {
         ))}
       </ul>
 
-      <div className="card space-y-3">
-        <p className="flex justify-between font-semibold">
+      <div className="card cartpage-utility-8">
+        <p className="cartpage-utility-9">
           <span>Subtotal</span>
           <span>{money(cart.data.subtotal)}</span>
         </p>
@@ -116,7 +117,7 @@ export default function CartPage() {
           msg={placeOrder.isError ? errorMessage(placeOrder.error) : undefined}
         />
         <button
-          className="btn w-full"
+          className="btn cartpage-utility-10"
           disabled={!address.trim() || placeOrder.isPending}
           onClick={() => placeOrder.mutate()}
         >

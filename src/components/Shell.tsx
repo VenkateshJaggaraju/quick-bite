@@ -1,3 +1,4 @@
+import '../styles/Shell.css'
 import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
@@ -6,9 +7,7 @@ import { homeFor, useAuth } from '../auth/AuthContext'
 import logo from '../assets/quick-chaat.jpg'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  isActive
-    ? 'font-semibold text-brand'
-    : 'text-stone-600 hover:text-ink'
+  isActive ? 'shell-nav-link--active' : 'shell-nav-link'
 
 export default function Shell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
@@ -25,15 +24,15 @@ export default function Shell({ children }: { children: ReactNode }) {
   })
 
   return (
-    <div className="min-h-screen bg-[#20201f] text-stone-100">
-      <header className="sticky top-0 z-50 border-b border-stone-700 bg-[#111111]">
-        <div className="mx-auto flex w-full flex-wrap items-center gap-x-10 gap-y-3 px-8 py-4 xl:px-14">
-          <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickChaat home" className="shrink-0">
-            <img src={logo} alt="QuickChaat" className="h-14 w-auto object-contain" />
+    <div className="shell-utility-1">
+      <header className="shell-utility-2">
+        <div className="shell-utility-3">
+          <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickChaat home" className="shell-utility-4">
+            <img src={logo} alt="QuickChaat" className="shell-utility-5" />
           </NavLink>
 
-          <nav className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 text-base">
-            <NavLink to={user ? homeFor(user.role) : '/'} end className={({ isActive }) => isActive ? 'font-semibold text-orange-500' : 'text-stone-300 hover:text-white'}>
+          <nav className="shell-utility-6">
+            <NavLink to={user ? homeFor(user.role) : '/'} end className={({ isActive }) => isActive ? 'shell-nav-link--active' : 'shell-nav-link'}>
               Home
             </NavLink>
             <NavLink
@@ -46,31 +45,35 @@ export default function Shell({ children }: { children: ReactNode }) {
               title={user && user.role !== 'CUSTOMER' ? 'Cart is available to customers only' : undefined}
               className={({ isActive }) => {
                 const restricted = !!user && user.role !== 'CUSTOMER'
-                return `${isActive ? 'font-semibold text-orange-500' : 'text-stone-300'} ${restricted ? 'cursor-not-allowed opacity-50' : 'hover:text-white'}`
+                return `${isActive ? 'shell-nav-link--active' : 'shell-nav-link'} ${restricted ? 'shell-nav-link--restricted' : ''}`
               }}
             >
               Cart
             </NavLink>
             <NavLink to="/orders" end className={navLinkClass}>My orders</NavLink>
-            <NavLink to="/restaurants" end className={navLinkClass}>Restaurants</NavLink>
+            {(!user || user.role === 'CUSTOMER') && (
+              <NavLink to="/restaurants" end className={navLinkClass}>
+                Restaurants
+              </NavLink>
+            )}
             <NavLink to="/games" className={navLinkClass}>Games</NavLink>
             <NavLink to="/features" className={navLinkClass}>AI service</NavLink>
           </nav>
 
           {user ? <><NavLink
             to="/notifications"
-            className="text-base text-stone-600 hover:text-ink"
+            className="shell-utility-7"
             aria-label="Notifications"
           >
             Alerts
             {unread.data ? (
-              <span className="ml-1 rounded-full bg-brand px-1.5 text-xs text-white">
+              <span className="shell-utility-8">
                 {unread.data}
               </span>
             ) : null}
           </NavLink>
 
-          <span className="text-base text-stone-500">{user.fullName}</span>
+          <span className="shell-utility-9">{user.fullName}</span>
           <button
             className="btn-ghost"
             onClick={async () => {
@@ -80,14 +83,14 @@ export default function Shell({ children }: { children: ReactNode }) {
           >
             Sign out
           </button>
-          </> : <div className="flex items-center gap-3">
-            <Link to="/login" className="rounded-md border border-stone-700 px-3 py-2 text-sm text-white hover:bg-stone-800">Login</Link>
-            <Link to="/register" className="rounded-md bg-orange-600 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-700">Sign up</Link>
+          </> : <div className="shell-utility-10">
+            <Link to="/login" className="shell-utility-11">Login</Link>
+            <Link to="/register" className="shell-utility-12">Sign up</Link>
           </div>}
         </div>
       </header>
 
-      <main className="mx-auto w-full px-8 py-8 xl:px-14">{children}</main>
+      <main className="shell-utility-13">{children}</main>
     </div>
   )
 }
