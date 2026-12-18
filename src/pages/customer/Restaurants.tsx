@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api, errorMessage } from '../../api/client'
 import { ErrorNote } from '../../components/ui'
+import { useAuth } from '../../auth/AuthContext'
 import type { Restaurant } from '../../types'
 
 export default function Restaurants() {
+  const { user } = useAuth()
   const [search, setSearch] = useState('')
   const restaurants = useQuery({
     queryKey: ['restaurants'],
@@ -22,12 +24,20 @@ export default function Restaurants() {
 
   return (
     <section className="space-y-5">
-      <header className="space-y-5">
-        <div>
+      <header className="space-y-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-orange-500">Discover</p>
           <h1 className="mt-1 text-2xl font-bold text-white">Restaurants</h1>
+          </div>
+          <Link
+            to={user ? '/restaurant' : '/login'}
+            className="shrink-0 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+          >
+            Add restaurant
+          </Link>
         </div>
-        <label className="relative block w-full">
+        <label className="relative block w-full max-w-xl">
           <span className="sr-only">Search for restaurant</span>
           <input
             type="search"

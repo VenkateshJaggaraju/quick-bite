@@ -27,7 +27,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[#20201f] text-stone-100">
       <header className="sticky top-0 z-50 border-b border-stone-700 bg-[#111111]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+        <div className="mx-auto flex w-full flex-wrap items-center gap-x-10 gap-y-3 px-8 py-4 xl:px-14">
           <NavLink to={user ? homeFor(user.role) : '/'} aria-label="QuickChaat home" className="shrink-0">
             <img src={logo} alt="QuickChaat" className="h-14 w-auto object-contain" />
           </NavLink>
@@ -87,7 +87,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <main className="mx-auto w-full px-8 py-8 xl:px-14">{children}</main>
     </div>
   )
 }
