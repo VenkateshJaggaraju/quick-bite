@@ -29,7 +29,8 @@ public interface RestaurantService {
 
     public List<RestaurantResponse> mine(Long ownerId);
 
-    public PageResponse<RestaurantResponse> search(AuthUser caller, String q, String cuisine, Boolean open, Approval approval, Pageable pageable);
+    public PageResponse<RestaurantResponse> search(AuthUser caller, String q, String cuisine,
+                                                   Boolean open, Approval approval, Pageable pageable);
 
     public List<RestaurantResponse> nearby(double lat, double lng, double radiusKm, int limit);
 

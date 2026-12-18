@@ -11,6 +11,8 @@ import org.mapstruct.BeanMapping;
 @Mapper(componentModel = "spring")
 public interface RestaurantMapper {
     @Mapping(target = "distanceKm", ignore = true)
+    @Mapping(target = "latitude", expression = "java(com.quickchaat.restaurant.util.CoordinateFormatter.formatLatitude(r.getLatitude()))")
+    @Mapping(target = "longitude", expression = "java(com.quickchaat.restaurant.util.CoordinateFormatter.formatLongitude(r.getLongitude()))")
     RestaurantResponse toResponse(Restaurant r);
 
     @Mapping(target = "id", ignore = true)

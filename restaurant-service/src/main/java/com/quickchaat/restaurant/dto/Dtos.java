@@ -24,7 +24,7 @@ public final class Dtos {
     }
 
     public record RestaurantResponse(Long id, Long ownerId, String name, String cuisine, String address,
-                                     Double latitude, Double longitude,
+                                     String latitude, String longitude,
                                      String imageUrl, boolean open, Approval approvalStatus, Double distanceKm) {
         public RestaurantResponse withDistance(double d) {
             return new RestaurantResponse(id, ownerId, name, cuisine, address, latitude, longitude, imageUrl, open, approvalStatus,
