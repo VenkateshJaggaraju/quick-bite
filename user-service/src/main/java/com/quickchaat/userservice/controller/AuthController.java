@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -45,8 +47,16 @@ public class AuthController {
 
     @PostMapping("/forgot-password")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public void forgotPassword(@Valid @RequestBody ForgotPasswordRequest request){
+    public Map<String, String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request){
+        // Unknown email -> ApiException 404, so the client never reaches the OTP page for a wrong address.
         authService.forgotPassword(request.email());
+        return java.util.Map.of("message", "Password reset code sent");
+    }
+
+    @PostMapping("/verify-reset-otp")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void verifyResetOtp(@Valid @RequestBody VerifyResetOtpRequest request){
+        authService.verifyResetOtp(request);
     }
 
     @PostMapping("/reset-password")

@@ -27,6 +27,8 @@ import java.security.SecureRandom;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.client.RestClient;
 
+import java.util.List;
+
 @Service
 @Slf4j
 public class AuthServiceImpl implements AuthService {
@@ -131,11 +133,17 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthResponse login(LoginRequest request) {
-        Users user = userRepository.findByEmailIgnoreCase(request.email())
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
+        // Accounts only exist after the registration OTP was confirmed, so a row in `users`
+        // means the email has been verified. An unknown email is reported as such.
+        Users user = userRepository.findByEmailIgnoreCase(request.email().trim())
+                .orElseThrow(() -> ApiException.notFound("No account found with this email. Please register first."));
 
-        if (user.getPasswordHash() == null || !encoder.matches(request.password(), user.getPasswordHash()))
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
+        if (user.getPasswordHash() == null)
+            throw new ApiException(HttpStatus.UNAUTHORIZED,
+                    "This account uses Google/GitHub sign-in. Use that, or reset your password to set one.");
+
+        if (!encoder.matches(request.password(), user.getPasswordHash()))
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Incorrect password");
 
         if (!user.isActive())
             throw ApiException.forbidden("Account deactivated");
@@ -170,37 +178,102 @@ public class AuthServiceImpl implements AuthService {
                 .ifPresent(refreshToken -> refreshToken.setRevoked(true));
     }
 
+    private static final Duration RESET_TTL = Duration.ofMinutes(10);
+    private static final Duration RESET_RESEND_COOLDOWN = Duration.ofSeconds(30);
+    private static final int RESET_MAX_ATTEMPTS = 5;
+
+    private static String resetOtpKey(String email) {
+        return "pwd-reset:otp:" + email;
+    }
+
+    private static String resetAttemptsKey(String email) {
+        return "pwd-reset:attempts:" + email;
+    }
+
+    private static String resetCooldownKey(String email) {
+        return "pwd-reset:cooldown:" + email;
+    }
+
     @Override
-    public void forgotPassword(String email) {
-        userRepository.findByEmailIgnoreCase(email).ifPresent(user -> {
-            String token = UUID.randomUUID().toString();
+    public void forgotPassword(String rawEmail) {
+        String email = rawEmail.trim().toLowerCase();
 
-            redis.opsForValue()
-                    .set("pwd-reset:" + token,
-                            String.valueOf(user.getId()),
-                            Duration.ofMinutes(30)
-                    );
+        // 1. The email must belong to a registered account BEFORE any code is created or sent.
+        Users user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> ApiException.notFound("No account found with this email"));
 
-            // Phase 2: publish PasswordResetRequested -> Notification Service sends the email.
-            log.info("DEV ONLY - password reset token for {}: {}", email, token);
-        });
+        // 2. Basic resend throttle.
+        Boolean allowed = redis.opsForValue().setIfAbsent(resetCooldownKey(email), "1", RESET_RESEND_COOLDOWN);
+        if (!Boolean.TRUE.equals(allowed))
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Please wait a few seconds before requesting another code");
+
+        String otp = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+
+        try {
+            redis.opsForValue().set(resetOtpKey(email), otp, RESET_TTL);
+            redis.delete(resetAttemptsKey(email));
+
+            restClientBuilder.build().post().uri(notificationEmailUrl)
+                    .body(java.util.Map.of(
+                            "to", user.getEmail().trim().toLowerCase(),
+                            "subject", "QuickChaat password reset code",
+                            "body", "Your QuickChaat password reset code is " + otp
+                                    + ". It expires in 10 minutes. If you did not request this, ignore this email."
+                    ))
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (Exception e) {
+            redis.delete(List.of(resetOtpKey(email), resetCooldownKey(email)));
+            log.warn("Unable to send password reset email: {}", e.getMessage());
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Unable to send password reset email");
+        }
+    }
+
+    @Override
+    public void verifyResetOtp(VerifyResetOtpRequest request) {
+        checkResetOtp(request.email().trim().toLowerCase(), request.otp());
     }
 
     @Override
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
+        String email = request.email().trim().toLowerCase();
 
-        String id = redis.opsForValue().getAndDelete("pwd-reset:" + request.token());
+        checkResetOtp(email, request.otp());
 
-        if (id == null)
-            throw ApiException.badRequest("Invalid or expired token");
-
-        Users user = userRepository.findById(Long.valueOf(id))
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        Users user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> ApiException.notFound("No account found with this email"));
 
         user.setPasswordHash(encoder.encode(request.newPassword()));
-
         refreshTokenRepository.revokeAllForUser(user.getId());
+
+        // Code is single-use.
+        redis.delete(java.util.List.of(resetOtpKey(email), resetAttemptsKey(email), resetCooldownKey(email)));
+    }
+
+    /**
+     * Validates the reset OTP for this email without consuming it; locks the code after too many wrong tries.
+     */
+    private void checkResetOtp(String email, String otp) {
+        String expected = redis.opsForValue().get(resetOtpKey(email));
+
+        if (expected == null)
+            throw ApiException.badRequest("Invalid or expired verification code");
+
+        boolean match = java.security.MessageDigest.isEqual(
+                expected.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                otp.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+
+        if (!match) {
+            Long attempts = redis.opsForValue().increment(resetAttemptsKey(email));
+            if (attempts != null && attempts == 1)
+                redis.expire(resetAttemptsKey(email), RESET_TTL);
+            if (attempts != null && attempts >= RESET_MAX_ATTEMPTS) {
+                redis.delete(resetOtpKey(email));
+                throw ApiException.badRequest("Too many wrong attempts. Please request a new code");
+            }
+            throw ApiException.badRequest("Invalid or expired verification code");
+        }
     }
 
     private AuthResponse issue(Users user) {

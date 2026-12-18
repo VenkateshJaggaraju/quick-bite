@@ -18,5 +18,7 @@ public interface AuthService {
 
     void forgotPassword(@Email @NotBlank String email);
 
+    void verifyResetOtp(@Valid VerifyResetOtpRequest request);
+
     void resetPassword(@Valid ResetPasswordRequest request);
 }

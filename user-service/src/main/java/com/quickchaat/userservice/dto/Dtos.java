@@ -39,8 +39,13 @@ public final class Dtos {
     public record ForgotPasswordRequest(@Email @NotBlank String email) {
     }
 
-    public record ResetPasswordRequest(@NotBlank String token,
-                                       @Size(min = 8, max = 72) String newPassword) {
+    public record VerifyResetOtpRequest(@Email @NotBlank String email,
+                                        @NotBlank @Size(min = 6, max = 6) String otp) {
+    }
+
+    public record ResetPasswordRequest(@Email @NotBlank String email,
+                                       @NotBlank @Size(min = 6, max = 6) String otp,
+                                       @NotBlank @Size(min = 8, max = 72) String newPassword) {
     }
 
     public record UpdateProfileRequest(@NotBlank String fullName) {
